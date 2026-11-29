@@ -8609,5 +8609,32 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("YesCreateTestAccounts", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete account.
+        /// </summary>
+        public static string DeleteAccountTitle {
+            get {
+                return ResourceManager.GetString("DeleteAccountTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do you really want to delete the account '{0}' with all its characters, items and vault? This can't be undone..
+        /// </summary>
+        public static string DeleteAccountQuestion {
+            get {
+                return ResourceManager.GetString("DeleteAccountQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The account '{0}' was deleted..
+        /// </summary>
+        public static string AccountDeleted {
+            get {
+                return ResourceManager.GetString("AccountDeleted", resourceCulture);
+            }
+        }
     }
 }
