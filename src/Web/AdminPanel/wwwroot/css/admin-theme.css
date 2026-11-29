@@ -169,6 +169,16 @@ a {
     flex-direction: column;
   }
 
+  /* The menu list takes the remaining height of the sidebar and scrolls when expanded groups make it taller. */
+  .sidebar > nav > div:not(.top-row) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mu-color-border) transparent;
+  }
+
   .content {
     margin-bottom: var(--mu-frame-inset);
   }
