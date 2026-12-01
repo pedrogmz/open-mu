@@ -854,6 +854,8 @@
   </data>
   <data name="AddCraftingBonusPercentageAttributePlugInBase_Name" xml:space="preserve"><value>Attribut für den Bonus der Erfolgsrate beim Kombinieren hinzufügen</value></data>
   <data name="AddCraftingBonusPercentageAttributePlugInBase_Description" xml:space="preserve"><value>Fügt das Attribut hinzu, das die Prozentpunkte festlegt, die zur Erfolgsrate beim Kombinieren von Gegenständen addiert werden.</value></data>
+  <data name="AddPartyExperienceBonusAttributesPlugInBase_Name" xml:space="preserve"><value>Attribute für den Erfahrungsbonus von Gruppen hinzufügen</value></data>
+  <data name="AddPartyExperienceBonusAttributesPlugInBase_Description" xml:space="preserve"><value>Fügt die Attribute hinzu, die die Gruppenerfahrung festlegen (den Multiplikator für jedes zusätzliche Gruppenmitglied und einen Bonus für Set-Gruppen), mit Standardwerten, welche die aktuelle Gruppenerfahrung beibehalten: 1,05 für jedes zusätzliche Mitglied und kein Bonus für Set-Gruppen. Vorhandene Werte werden nicht geändert.</value></data>
   <data name="FixSeedSphereMaximumItemLevelUpdatePlugIn_Name" xml:space="preserve"><value>Maximale Gegenstandsstufe der Seed Spheres korrigieren</value></data>
   <data name="FixSeedSphereMaximumItemLevelUpdatePlugIn_Description" xml:space="preserve"><value>Diese Aktualisierung setzt die maximale Gegenstandsstufe der Seed Spheres auf die höchste Optionsnummer ihres Elements. Die Gegenstandsstufe einer Seed Sphere bestimmt ihre Option, daher konnten Seed Spheres mit einer anderen als der ersten Option nicht erstellt werden, z. B. mit dem Item-Chatbefehl.</value></data>
   <data name="SetIntroducedGameVersionsPlugInBase_Name" xml:space="preserve">
@@ -953,6 +955,12 @@
   </data>
   <data name="AddHitShockSettingsPlugIn_Description" xml:space="preserve">
     <value>Fügt die globalen Einstellungen für Treffer-Schock-Chance und Schadensschwelle sowie die Uniria-Kennzeichnung hinzu, damit Spieler mit ausgerüsteter Uniria keinen Treffer-Schock erleiden.</value>
+  </data>
+  <data name="UpdateWingAndPetHitTollsPlugIn_Name" xml:space="preserve">
+    <value>Flügel- und Begleiter-Zoll aktualisieren</value>
+  </data>
+  <data name="UpdateWingAndPetHitTollsPlugIn_Description" xml:space="preserve">
+    <value>Aktualisiert Flugattribute für Flügel, Trefferabzüge für Begleiter und fertigkeitsabhängige Trefferabzüge für Season Six.</value>
   </data>
   <data name="AddSealItemDropRateUpdatePlugIn_Name" xml:space="preserve">
     <value>Item-Droprate der Siegel hinzufügen</value>
