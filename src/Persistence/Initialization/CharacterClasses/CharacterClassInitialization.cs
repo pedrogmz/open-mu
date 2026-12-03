@@ -63,6 +63,8 @@ internal partial class CharacterClassInitialization : InitializerBase
 
         var fistMaster = this.CreateFistMaster();
         this.CreateRageFighter(CharacterClassNumber.RageFighter, LocalizedString.FromResource(() => CharacterClassNames.RageFighter), false, fistMaster, true);
+
+        this.AddNewSeasonClasses();
     }
 
     private StatAttributeDefinition CreateStatAttributeDefinition(AttributeDefinition attribute, int value, bool increasableByPlayer)

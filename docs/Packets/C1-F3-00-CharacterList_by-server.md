@@ -71,3 +71,6 @@ The flags to unlock the specified character classes for the creation of new char
 | 2 | DarkLord | Unlocks the dark lord class. |
 | 4 | MagicGladiator | Unlocks the magic gladiator class. |
 | 8 | RageFighter | Unlocks the rage fighter class. |
+| 16 | GrowLancer | Unlocks the grow lancer class. |
+| 32 | RuneWizard | Unlocks the rune wizard class. |
+| 64 | IllusionKnight | Unlocks the illusion knight class. |

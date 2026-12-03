@@ -215,6 +215,51 @@
           <Description>Value for the fist master character class.</Description>
           <Value>25</Value>
         </EnumValue>
+        <EnumValue>
+          <Name>GrowLancer</Name>
+          <Description>Value for the grow lancer character class.</Description>
+          <Value>28</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>MirageLancer</Name>
+          <Description>Value for the mirage lancer character class.</Description>
+          <Value>30</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>ShiningLancer</Name>
+          <Description>Value for the shining lancer character class.</Description>
+          <Value>31</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>RuneWizard</Name>
+          <Description>Value for the rune wizard character class.</Description>
+          <Value>32</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>RuneSpellMaster</Name>
+          <Description>Value for the rune spell master character class.</Description>
+          <Value>34</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>GrandRuneMaster</Name>
+          <Description>Value for the grand rune master character class.</Description>
+          <Value>35</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>IllusionKnight</Name>
+          <Description>Value for the illusion knight character class.</Description>
+          <Value>36</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>MirageKnight</Name>
+          <Description>Value for the mirage knight character class.</Description>
+          <Value>38</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>IllusionMaster</Name>
+          <Description>Value for the illusion master character class.</Description>
+          <Value>39</Value>
+        </EnumValue>
       </Values>
     </Enum>
     <Enum>

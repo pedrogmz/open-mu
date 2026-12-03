@@ -318,6 +318,7 @@
   * [C1 F3 00 - CharacterList075 (by server)](C1-F3-00-CharacterList075_by-server.md)
   * [C1 F3 00 - CharacterList095 (by server)](C1-F3-00-CharacterList095_by-server.md)
   * [C1 F3 01 - CharacterCreationSuccessful (by server)](C1-F3-01-CharacterCreationSuccessful_by-server.md)
+  * [C1 F3 01 - CharacterCreationSuccessfulExtended (by server)](C1-F3-01-CharacterCreationSuccessfulExtended_by-server.md)
   * [C1 F3 01 - CharacterCreationFailed (by server)](C1-F3-01-CharacterCreationFailed_by-server.md)
   * [C1 F3 02 - CharacterDeleteResponse (by server)](C1-F3-02-CharacterDeleteResponse_by-server.md)
   * [C3 F3 03 - CharacterInformation (by server)](C3-F3-03-CharacterInformation_by-server.md)

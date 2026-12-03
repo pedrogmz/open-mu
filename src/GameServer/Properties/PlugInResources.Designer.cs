@@ -8297,5 +8297,41 @@ namespace MUnique.OpenMU.GameServer.Properties {
 
         /// <summary>Gets the localized JewelBankDepositAllRequestHandlerPlugIn_Description text.</summary>
         public static string JewelBankDepositAllRequestHandlerPlugIn_Description => ResourceManager.GetString("JewelBankDepositAllRequestHandlerPlugIn_Description", resourceCulture)!;
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Created Character (Extended).
+        /// </summary>
+        public static string ShowCreatedCharacterExtendedPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ShowCreatedCharacterExtendedPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The extended implementation of the IShowCreatedCharacterPlugIn which sends the c.
+        /// </summary>
+        public static string ShowCreatedCharacterExtendedPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ShowCreatedCharacterExtendedPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Legacy Quest Reward (Extended).
+        /// </summary>
+        public static string LegacyQuestRewardExtendedPlugIn_Name {
+            get {
+                return ResourceManager.GetString("LegacyQuestRewardExtendedPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The extended implementation of the ILegacyQuestRewardPlugIn which sends the new .
+        /// </summary>
+        public static string LegacyQuestRewardExtendedPlugIn_Description {
+            get {
+                return ResourceManager.GetString("LegacyQuestRewardExtendedPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

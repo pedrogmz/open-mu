@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -20,4 +20,13 @@
   <data name="DimensionMaster" xml:space="preserve"><value>召唤巫师</value></data>
   <data name="RageFighter" xml:space="preserve"><value>格斗家</value></data>
   <data name="FistMaster" xml:space="preserve"><value>格斗大师</value></data>
+  <data name="GrowLancer" xml:space="preserve"><value>梦幻骑士</value></data>
+  <data name="MirageLancer" xml:space="preserve"><value>幻象骑士</value></data>
+  <data name="ShiningLancer" xml:space="preserve"><value>光辉骑士</value></data>
+  <data name="RuneWizard" xml:space="preserve"><value>符文法师</value></data>
+  <data name="RuneSpellMaster" xml:space="preserve"><value>符文魔导师</value></data>
+  <data name="GrandRuneMaster" xml:space="preserve"><value>符文大师</value></data>
+  <data name="IllusionKnight" xml:space="preserve"><value>幻影骑士</value></data>
+  <data name="MirageKnight" xml:space="preserve"><value>幻象剑士</value></data>
+  <data name="IllusionMaster" xml:space="preserve"><value>幻影大师</value></data>
 </root>

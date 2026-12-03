@@ -2414,4 +2414,22 @@
   <data name="InitialItem_ExcellentOptions_Description" xml:space="preserve">
     <value>The excellent options as bit mask: 1, 2, 4, 8, 16 and 32 are the first to sixth excellent option; add them up to combine them. 0 means no excellent option.</value>
   </data>
+  <data name="UnlockGrowLancerAtLevel200_Name" xml:space="preserve">
+    <value>UnlockGrowLancerAtLevel200</value>
+  </data>
+  <data name="UnlockGrowLancerAtLevel200_Description" xml:space="preserve">
+    <value>Unlocks the Grow Lancer character class as soon as the first character of an account reaches level 200.</value>
+  </data>
+  <data name="UnlockRuneWizardAtLevel1_Name" xml:space="preserve">
+    <value>UnlockRuneWizardAtLevel1</value>
+  </data>
+  <data name="UnlockRuneWizardAtLevel1_Description" xml:space="preserve">
+    <value>Unlocks the Rune Wizard character class as soon as the first character of an account reaches level 1.</value>
+  </data>
+  <data name="UnlockIllusionKnightAtLevel1_Name" xml:space="preserve">
+    <value>UnlockIllusionKnightAtLevel1</value>
+  </data>
+  <data name="UnlockIllusionKnightAtLevel1_Description" xml:space="preserve">
+    <value>Unlocks the Illusion Knight character class as soon as the first character of an account reaches level 1.</value>
+  </data>
 </root>

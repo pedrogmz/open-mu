@@ -20,4 +20,31 @@
   <data name="DimensionMaster" xml:space="preserve"><value>Dimension Master</value></data>
   <data name="RageFighter" xml:space="preserve"><value>Rage Fighter</value></data>
   <data name="FistMaster" xml:space="preserve"><value>Fist Master</value></data>
+  <data name="GrowLancer" xml:space="preserve">
+    <value>Grow Lancer</value>
+  </data>
+  <data name="MirageLancer" xml:space="preserve">
+    <value>Mirage Lancer</value>
+  </data>
+  <data name="ShiningLancer" xml:space="preserve">
+    <value>Shining Lancer</value>
+  </data>
+  <data name="RuneWizard" xml:space="preserve">
+    <value>Rune Wizard</value>
+  </data>
+  <data name="RuneSpellMaster" xml:space="preserve">
+    <value>Rune Spell Master</value>
+  </data>
+  <data name="GrandRuneMaster" xml:space="preserve">
+    <value>Grand Rune Master</value>
+  </data>
+  <data name="IllusionKnight" xml:space="preserve">
+    <value>Illusion Knight</value>
+  </data>
+  <data name="MirageKnight" xml:space="preserve">
+    <value>Mirage Knight</value>
+  </data>
+  <data name="IllusionMaster" xml:space="preserve">
+    <value>Illusion Master</value>
+  </data>
 </root>

@@ -66,4 +66,10 @@ internal static class BotClassNumbers
 
     /// <summary>The Fist Master class number.</summary>
     internal const byte FistMasterNumber = 25;
+
+    /// <summary>
+    /// The Grow Lancer class number, the first one of the classes of later seasons.
+    /// Bots don't play these classes yet, because they have no skills and items so far.
+    /// </summary>
+    internal const byte GrowLancerNumber = 28;
 }

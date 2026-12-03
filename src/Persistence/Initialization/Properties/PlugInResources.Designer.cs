@@ -3103,5 +3103,23 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized AddTalismanOfMobilityUpdatePlugIn_Name text.</summary>
         public static string AddTalismanOfMobilityUpdatePlugIn_Name => ResourceManager.GetString("AddTalismanOfMobilityUpdatePlugIn_Name", resourceCulture)!;
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add grow lancer, rune wizard and illusion knight.
+        /// </summary>
+        public static string AddNewSeasonClassesUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassesUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the character classes grow lancer, rune wizard and illusion kni.
+        /// </summary>
+        public static string AddNewSeasonClassesUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassesUpdatePlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

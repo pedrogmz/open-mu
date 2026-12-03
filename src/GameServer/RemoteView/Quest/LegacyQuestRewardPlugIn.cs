@@ -46,10 +46,10 @@ public class LegacyQuestRewardPlugIn : ILegacyQuestRewardPlugIn
                 await this._player.Connection.SendLegacyQuestRewardAsync(receiverId, LegacyQuestReward.QuestRewardType.LevelUpPoints, (byte)value).ConfigureAwait(false);
                 break;
             case QuestRewardType.CharacterEvolutionFirstToSecond:
-                await this._player.Connection.SendLegacyQuestRewardAsync(receiverId, LegacyQuestReward.QuestRewardType.CharacterEvolutionFirstToSecond, (byte)(this._player.SelectedCharacter!.CharacterClass!.Number << 3)).ConfigureAwait(false);
+                await this._player.Connection.SendLegacyQuestRewardAsync(receiverId, LegacyQuestReward.QuestRewardType.CharacterEvolutionFirstToSecond, this.GetEvolutionClassValue(player)).ConfigureAwait(false);
                 break;
             case QuestRewardType.CharacterEvolutionSecondToThird:
-                await this._player.Connection.SendLegacyQuestRewardAsync(receiverId, LegacyQuestReward.QuestRewardType.CharacterEvolutionSecondToThird, (byte)(this._player.SelectedCharacter!.CharacterClass!.Number << 3)).ConfigureAwait(false);
+                await this._player.Connection.SendLegacyQuestRewardAsync(receiverId, LegacyQuestReward.QuestRewardType.CharacterEvolutionSecondToThird, this.GetEvolutionClassValue(player)).ConfigureAwait(false);
                 break;
             case QuestRewardType.Attribute:
                 if (attributeReward == Stats.IsSkillComboAvailable)
@@ -69,5 +69,15 @@ public class LegacyQuestRewardPlugIn : ILegacyQuestRewardPlugIn
                 this._player.Logger.LogDebug("Unknown quest rewardType: {0}", rewardType);
                 break;
         }
+    }
+
+    /// <summary>
+    /// Gets the value of the evolution reward: the new class of the player who completed the quest.
+    /// </summary>
+    /// <param name="player">The player who completed the quest.</param>
+    /// <returns>The class number, shifted by three bits as the original clients expect it.</returns>
+    protected virtual byte GetEvolutionClassValue(Player player)
+    {
+        return (byte)((player.SelectedCharacter?.CharacterClass?.Number ?? 0) << 3);
     }
 }

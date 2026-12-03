@@ -48,3 +48,12 @@ Defines the values which are used for the character classes on client side.
 | 23 | DimensionMaster | Value for the dimension master character class. |
 | 24 | RageFighter | Value for the rage fighter character class. |
 | 25 | FistMaster | Value for the fist master character class. |
+| 28 | GrowLancer | Value for the grow lancer character class. |
+| 30 | MirageLancer | Value for the mirage lancer character class. |
+| 31 | ShiningLancer | Value for the shining lancer character class. |
+| 32 | RuneWizard | Value for the rune wizard character class. |
+| 34 | RuneSpellMaster | Value for the rune spell master character class. |
+| 35 | GrandRuneMaster | Value for the grand rune master character class. |
+| 36 | IllusionKnight | Value for the illusion knight character class. |
+| 38 | MirageKnight | Value for the mirage knight character class. |
+| 39 | IllusionMaster | Value for the illusion master character class. |

@@ -221,5 +221,86 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("Summoner", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grow Lancer.
+        /// </summary>
+        public static string GrowLancer {
+            get {
+                return ResourceManager.GetString("GrowLancer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mirage Lancer.
+        /// </summary>
+        public static string MirageLancer {
+            get {
+                return ResourceManager.GetString("MirageLancer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shining Lancer.
+        /// </summary>
+        public static string ShiningLancer {
+            get {
+                return ResourceManager.GetString("ShiningLancer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rune Wizard.
+        /// </summary>
+        public static string RuneWizard {
+            get {
+                return ResourceManager.GetString("RuneWizard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rune Spell Master.
+        /// </summary>
+        public static string RuneSpellMaster {
+            get {
+                return ResourceManager.GetString("RuneSpellMaster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grand Rune Master.
+        /// </summary>
+        public static string GrandRuneMaster {
+            get {
+                return ResourceManager.GetString("GrandRuneMaster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Knight.
+        /// </summary>
+        public static string IllusionKnight {
+            get {
+                return ResourceManager.GetString("IllusionKnight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mirage Knight.
+        /// </summary>
+        public static string MirageKnight {
+            get {
+                return ResourceManager.GetString("MirageKnight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Master.
+        /// </summary>
+        public static string IllusionMaster {
+            get {
+                return ResourceManager.GetString("IllusionMaster", resourceCulture);
+            }
+        }
     }
 }

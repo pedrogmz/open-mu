@@ -224,6 +224,51 @@ using static System.Buffers.Binary.BinaryPrimitives;    /// <summary>
         /// Value for the fist master character class.
         /// </summary>
             FistMaster = 25,
+
+        /// <summary>
+        /// Value for the grow lancer character class.
+        /// </summary>
+            GrowLancer = 28,
+
+        /// <summary>
+        /// Value for the mirage lancer character class.
+        /// </summary>
+            MirageLancer = 30,
+
+        /// <summary>
+        /// Value for the shining lancer character class.
+        /// </summary>
+            ShiningLancer = 31,
+
+        /// <summary>
+        /// Value for the rune wizard character class.
+        /// </summary>
+            RuneWizard = 32,
+
+        /// <summary>
+        /// Value for the rune spell master character class.
+        /// </summary>
+            RuneSpellMaster = 34,
+
+        /// <summary>
+        /// Value for the grand rune master character class.
+        /// </summary>
+            GrandRuneMaster = 35,
+
+        /// <summary>
+        /// Value for the illusion knight character class.
+        /// </summary>
+            IllusionKnight = 36,
+
+        /// <summary>
+        /// Value for the mirage knight character class.
+        /// </summary>
+            MirageKnight = 38,
+
+        /// <summary>
+        /// Value for the illusion master character class.
+        /// </summary>
+            IllusionMaster = 39,
     }
 
     /// <summary>
