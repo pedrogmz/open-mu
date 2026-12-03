@@ -2050,5 +2050,275 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("RunePhrase", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obsidian.
+        /// </summary>
+        public static string Obsidian {
+            get {
+                return ResourceManager.GetString("Obsidian", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrath.
+        /// </summary>
+        public static string Wrath {
+            get {
+                return ResourceManager.GetString("Wrath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Burst.
+        /// </summary>
+        public static string Burst {
+            get {
+                return ResourceManager.GetString("Burst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Haste.
+        /// </summary>
+        public static string Haste {
+            get {
+                return ResourceManager.GetString("Haste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Avatar.
+        /// </summary>
+        public static string IllusionAvatar {
+            get {
+                return ResourceManager.GetString("IllusionAvatar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Blade.
+        /// </summary>
+        public static string IllusionBlade {
+            get {
+                return ResourceManager.GetString("IllusionBlade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spin Step Strengthener.
+        /// </summary>
+        public static string SpinStepStrengthener {
+            get {
+                return ResourceManager.GetString("SpinStepStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Harsh Strike Strengthener.
+        /// </summary>
+        public static string HarshStrikeStrengthener {
+            get {
+                return ResourceManager.GetString("HarshStrikeStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spin Step Mastery.
+        /// </summary>
+        public static string SpinStepMastery {
+            get {
+                return ResourceManager.GetString("SpinStepMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Harsh Strike Mastery.
+        /// </summary>
+        public static string HarshStrikeMastery {
+            get {
+                return ResourceManager.GetString("HarshStrikeMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obsidian Strengthener.
+        /// </summary>
+        public static string ObsidianStrengthener {
+            get {
+                return ResourceManager.GetString("ObsidianStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Pin Strengthener.
+        /// </summary>
+        public static string MagicPinStrengthener {
+            get {
+                return ResourceManager.GetString("MagicPinStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Breche Strengthener.
+        /// </summary>
+        public static string BrecheStrengthener {
+            get {
+                return ResourceManager.GetString("BrecheStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrath Strengthener.
+        /// </summary>
+        public static string WrathStrengthener {
+            get {
+                return ResourceManager.GetString("WrathStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runic Spear Strengthener.
+        /// </summary>
+        public static string RunicSpearStrengthener {
+            get {
+                return ResourceManager.GetString("RunicSpearStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Strengthener.
+        /// </summary>
+        public static string MagicArrowStrengthener {
+            get {
+                return ResourceManager.GetString("MagicArrowStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Mastery.
+        /// </summary>
+        public static string MagicArrowMastery {
+            get {
+                return ResourceManager.GetString("MagicArrowMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Burst Strengthener.
+        /// </summary>
+        public static string BurstStrengthener {
+            get {
+                return ResourceManager.GetString("BurstStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Haste Strengthener.
+        /// </summary>
+        public static string HasteStrengthener {
+            get {
+                return ResourceManager.GetString("HasteStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Burst Mastery.
+        /// </summary>
+        public static string BurstMastery {
+            get {
+                return ResourceManager.GetString("BurstMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Haste Mastery.
+        /// </summary>
+        public static string HasteMastery {
+            get {
+                return ResourceManager.GetString("HasteMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Strengthener.
+        /// </summary>
+        public static string ChargeSlashStrengthener {
+            get {
+                return ResourceManager.GetString("ChargeSlashStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Mastery.
+        /// </summary>
+        public static string ChargeSlashMastery {
+            get {
+                return ResourceManager.GetString("ChargeSlashMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wind Glaive Strengthener.
+        /// </summary>
+        public static string WindGlaiveStrengthener {
+            get {
+                return ResourceManager.GetString("WindGlaiveStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wind Glaive Mastery.
+        /// </summary>
+        public static string WindGlaiveMastery {
+            get {
+                return ResourceManager.GetString("WindGlaiveMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Blade Strengthener.
+        /// </summary>
+        public static string IllusionBladeStrengthener {
+            get {
+                return ResourceManager.GetString("IllusionBladeStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Blade Mastery.
+        /// </summary>
+        public static string IllusionBladeMastery {
+            get {
+                return ResourceManager.GetString("IllusionBladeMastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Avatar Strengthener.
+        /// </summary>
+        public static string IllusionAvatarStrengthener {
+            get {
+                return ResourceManager.GetString("IllusionAvatarStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Blade Strengthener.
+        /// </summary>
+        public static string BladeStrengthener {
+            get {
+                return ResourceManager.GetString("BladeStrengthener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Blade Mastery.
+        /// </summary>
+        public static string BladeMastery {
+            get {
+                return ResourceManager.GetString("BladeMastery", resourceCulture);
+            }
+        }
     }
 }

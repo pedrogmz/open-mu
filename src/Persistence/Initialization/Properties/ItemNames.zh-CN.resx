@@ -2826,4 +2826,16 @@
   <data name="BladeStormOrb" xml:space="preserve">
     <value>剑刃风暴宝珠</value>
   </data>
+  <data name="ObsidianScroll" xml:space="preserve">
+    <value>黑曜石卷轴</value>
+  </data>
+  <data name="WrathScroll" xml:space="preserve">
+    <value>愤怒卷轴</value>
+  </data>
+  <data name="IllusionBladeBead" xml:space="preserve">
+    <value>幻影之刃宝珠</value>
+  </data>
+  <data name="IllusionAvatarBead" xml:space="preserve">
+    <value>幻影化身宝珠</value>
+  </data>
 </root>

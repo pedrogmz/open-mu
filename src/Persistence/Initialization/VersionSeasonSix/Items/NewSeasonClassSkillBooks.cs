@@ -34,6 +34,44 @@ internal class NewSeasonClassSkillBooks : InitializerBase
     /// <inheritdoc/>
     public override void Initialize()
     {
+        this.CreateAttackSkillBooks();
+        this.CreateBuffSkillBooks();
+    }
+
+    /// <summary>
+    /// Adds the skill books to an existing configuration, if they don't exist yet.
+    /// </summary>
+    /// <returns>The added skill books.</returns>
+    internal IReadOnlyList<ItemDefinition> AddNewSeasonClassSkillBooks()
+    {
+        if (this.GameConfiguration.Items.Any(item => item.Group == 12 && item.Number == 271))
+        {
+            return [];
+        }
+
+        var existingItems = this.GameConfiguration.Items.ToHashSet();
+        this.CreateAttackSkillBooks();
+        return this.GameConfiguration.Items.Where(item => !existingItems.Contains(item)).ToList();
+    }
+
+    /// <summary>
+    /// Adds the books of the buff skills, which come with the master skill trees, to an existing configuration, if they don't exist yet.
+    /// </summary>
+    /// <returns>The added skill books.</returns>
+    internal IReadOnlyList<ItemDefinition> AddNewSeasonClassBuffSkillBooks()
+    {
+        if (this.GameConfiguration.Items.Any(item => item.Group == 12 && item.Number == 272))
+        {
+            return [];
+        }
+
+        var existingItems = this.GameConfiguration.Items.ToHashSet();
+        this.CreateBuffSkillBooks();
+        return this.GameConfiguration.Items.Where(item => !existingItems.Contains(item)).ToList();
+    }
+
+    private void CreateAttackSkillBooks()
+    {
         // Grow Lancer
         this.CreateBook(12, 271, SkillNumber.SpinStep, 2, LocalizedString.FromResource(() => ItemNames.SpinStepScroll), 53, 0, 0, 150, 0, 100000, CharacterClasses.AllGrowLancers);
         this.CreateBook(12, 273, SkillNumber.MagicPin, 2, LocalizedString.FromResource(() => ItemNames.MagicPinScroll), 80, 0, 200, 200, 0, 200000, CharacterClasses.AllGrowLancers);
@@ -56,20 +94,15 @@ internal class NewSeasonClassSkillBooks : InitializerBase
         this.CreateBook(12, 91, SkillNumber.BladeStorm, 1, LocalizedString.FromResource(() => ItemNames.BladeStormOrb), 100, 400, 0, 1150, 0, 900000, CharacterClasses.IllusionMaster);
     }
 
-    /// <summary>
-    /// Adds the skill books to an existing configuration, if they don't exist yet.
-    /// </summary>
-    /// <returns>The added skill books.</returns>
-    internal IReadOnlyList<ItemDefinition> AddNewSeasonClassSkillBooks()
+    private void CreateBuffSkillBooks()
     {
-        if (this.GameConfiguration.Items.Any(item => item.Group == 12 && item.Number == 271))
-        {
-            return [];
-        }
+        // Grow Lancer
+        this.CreateBook(12, 272, SkillNumber.Obsidian, 2, LocalizedString.FromResource(() => ItemNames.ObsidianScroll), 74, 0, 0, 0, 200, 120000, CharacterClasses.AllGrowLancers);
+        this.CreateBook(12, 276, SkillNumber.Wrath, 2, LocalizedString.FromResource(() => ItemNames.WrathScroll), 66, 0, 200, 200, 0, 120000, CharacterClasses.AllGrowLancers);
 
-        var existingItems = this.GameConfiguration.Items.ToHashSet();
-        this.Initialize();
-        return this.GameConfiguration.Items.Where(item => !existingItems.Contains(item)).ToList();
+        // Illusion Knight
+        this.CreateBook(12, 87, SkillNumber.IllusionBlade, 1, LocalizedString.FromResource(() => ItemNames.IllusionBladeBead), 15, 25, 0, 0, 0, 10000, CharacterClasses.AllIllusionKnights);
+        this.CreateBook(12, 88, SkillNumber.IllusionAvatar, 1, LocalizedString.FromResource(() => ItemNames.IllusionAvatarBead), 90, 0, 0, 900, 0, 15000, CharacterClasses.MirageKnightAndIllusionMaster);
     }
 
     private void CreateBook(byte group, short number, SkillNumber skillNumber, byte height, LocalizedString name, byte dropLevel, int levelRequirement, int strengthRequirement, int agilityRequirement, int energyRequirement, int money, CharacterClasses characterClasses)

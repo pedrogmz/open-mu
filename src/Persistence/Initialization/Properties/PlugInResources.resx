@@ -590,4 +590,10 @@
   <data name="AddNewSeasonClassQuestsUpdatePlugIn_Description" xml:space="preserve">
     <value>This update adds the quests of Priestess Sebina (second class, level 150) and Marlon (hero status, level 220) for the classes grow lancer, rune wizard and illusion knight. The quests of Apostle Devin for the third class apply to these classes already.</value>
   </data>
+  <data name="AddNewSeasonClassMasterTreesUpdatePlugIn_Name" xml:space="preserve">
+    <value>Add master skill trees of grow lancer, rune wizard and illusion knight</value>
+  </data>
+  <data name="AddNewSeasonClassMasterTreesUpdatePlugIn_Description" xml:space="preserve">
+    <value>This update adds the buff skills and the master skill trees (ranks 1 to 5) of the classes grow lancer, rune wizard and illusion knight, the books of the buff skills, and the buff skills of the rune wizard as rewards of its class evolution quests. The third classes can learn the common master skills of season 6 as well.</value>
+  </data>
 </root>

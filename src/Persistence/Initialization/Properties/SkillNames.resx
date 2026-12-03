@@ -870,4 +870,94 @@
   <data name="RunePhrase" xml:space="preserve">
     <value>Rune Phrase</value>
   </data>
+  <data name="Obsidian" xml:space="preserve">
+    <value>Obsidian</value>
+  </data>
+  <data name="Wrath" xml:space="preserve">
+    <value>Wrath</value>
+  </data>
+  <data name="Burst" xml:space="preserve">
+    <value>Burst</value>
+  </data>
+  <data name="Haste" xml:space="preserve">
+    <value>Haste</value>
+  </data>
+  <data name="IllusionAvatar" xml:space="preserve">
+    <value>Illusion Avatar</value>
+  </data>
+  <data name="IllusionBlade" xml:space="preserve">
+    <value>Illusion Blade</value>
+  </data>
+  <data name="SpinStepStrengthener" xml:space="preserve">
+    <value>Spin Step Strengthener</value>
+  </data>
+  <data name="HarshStrikeStrengthener" xml:space="preserve">
+    <value>Harsh Strike Strengthener</value>
+  </data>
+  <data name="SpinStepMastery" xml:space="preserve">
+    <value>Spin Step Mastery</value>
+  </data>
+  <data name="HarshStrikeMastery" xml:space="preserve">
+    <value>Harsh Strike Mastery</value>
+  </data>
+  <data name="ObsidianStrengthener" xml:space="preserve">
+    <value>Obsidian Strengthener</value>
+  </data>
+  <data name="MagicPinStrengthener" xml:space="preserve">
+    <value>Magic Pin Strengthener</value>
+  </data>
+  <data name="BrecheStrengthener" xml:space="preserve">
+    <value>Breche Strengthener</value>
+  </data>
+  <data name="WrathStrengthener" xml:space="preserve">
+    <value>Wrath Strengthener</value>
+  </data>
+  <data name="RunicSpearStrengthener" xml:space="preserve">
+    <value>Runic Spear Strengthener</value>
+  </data>
+  <data name="MagicArrowStrengthener" xml:space="preserve">
+    <value>Magic Arrow Strengthener</value>
+  </data>
+  <data name="MagicArrowMastery" xml:space="preserve">
+    <value>Magic Arrow Mastery</value>
+  </data>
+  <data name="BurstStrengthener" xml:space="preserve">
+    <value>Burst Strengthener</value>
+  </data>
+  <data name="HasteStrengthener" xml:space="preserve">
+    <value>Haste Strengthener</value>
+  </data>
+  <data name="BurstMastery" xml:space="preserve">
+    <value>Burst Mastery</value>
+  </data>
+  <data name="HasteMastery" xml:space="preserve">
+    <value>Haste Mastery</value>
+  </data>
+  <data name="ChargeSlashStrengthener" xml:space="preserve">
+    <value>Charge Slash Strengthener</value>
+  </data>
+  <data name="ChargeSlashMastery" xml:space="preserve">
+    <value>Charge Slash Mastery</value>
+  </data>
+  <data name="WindGlaiveStrengthener" xml:space="preserve">
+    <value>Wind Glaive Strengthener</value>
+  </data>
+  <data name="WindGlaiveMastery" xml:space="preserve">
+    <value>Wind Glaive Mastery</value>
+  </data>
+  <data name="IllusionBladeStrengthener" xml:space="preserve">
+    <value>Illusion Blade Strengthener</value>
+  </data>
+  <data name="IllusionBladeMastery" xml:space="preserve">
+    <value>Illusion Blade Mastery</value>
+  </data>
+  <data name="IllusionAvatarStrengthener" xml:space="preserve">
+    <value>Illusion Avatar Strengthener</value>
+  </data>
+  <data name="BladeStrengthener" xml:space="preserve">
+    <value>Blade Strengthener</value>
+  </data>
+  <data name="BladeMastery" xml:space="preserve">
+    <value>Blade Mastery</value>
+  </data>
 </root>

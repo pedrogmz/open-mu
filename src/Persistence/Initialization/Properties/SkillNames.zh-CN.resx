@@ -870,4 +870,94 @@
   <data name="RunePhrase" xml:space="preserve">
     <value>符文咒语</value>
   </data>
+  <data name="Obsidian" xml:space="preserve">
+    <value>黑曜石</value>
+  </data>
+  <data name="Wrath" xml:space="preserve">
+    <value>愤怒</value>
+  </data>
+  <data name="Burst" xml:space="preserve">
+    <value>爆发</value>
+  </data>
+  <data name="Haste" xml:space="preserve">
+    <value>急速</value>
+  </data>
+  <data name="IllusionAvatar" xml:space="preserve">
+    <value>幻影化身</value>
+  </data>
+  <data name="IllusionBlade" xml:space="preserve">
+    <value>幻影之刃</value>
+  </data>
+  <data name="SpinStepStrengthener" xml:space="preserve">
+    <value>旋转步强化</value>
+  </data>
+  <data name="HarshStrikeStrengthener" xml:space="preserve">
+    <value>猛烈打击强化</value>
+  </data>
+  <data name="SpinStepMastery" xml:space="preserve">
+    <value>旋转步精通</value>
+  </data>
+  <data name="HarshStrikeMastery" xml:space="preserve">
+    <value>猛烈打击精通</value>
+  </data>
+  <data name="ObsidianStrengthener" xml:space="preserve">
+    <value>黑曜石强化</value>
+  </data>
+  <data name="MagicPinStrengthener" xml:space="preserve">
+    <value>魔法钉强化</value>
+  </data>
+  <data name="BrecheStrengthener" xml:space="preserve">
+    <value>突破强化</value>
+  </data>
+  <data name="WrathStrengthener" xml:space="preserve">
+    <value>愤怒强化</value>
+  </data>
+  <data name="RunicSpearStrengthener" xml:space="preserve">
+    <value>符文之矛强化</value>
+  </data>
+  <data name="MagicArrowStrengthener" xml:space="preserve">
+    <value>魔法箭强化</value>
+  </data>
+  <data name="MagicArrowMastery" xml:space="preserve">
+    <value>魔法箭精通</value>
+  </data>
+  <data name="BurstStrengthener" xml:space="preserve">
+    <value>爆发强化</value>
+  </data>
+  <data name="HasteStrengthener" xml:space="preserve">
+    <value>急速强化</value>
+  </data>
+  <data name="BurstMastery" xml:space="preserve">
+    <value>爆发精通</value>
+  </data>
+  <data name="HasteMastery" xml:space="preserve">
+    <value>急速精通</value>
+  </data>
+  <data name="ChargeSlashStrengthener" xml:space="preserve">
+    <value>冲锋斩强化</value>
+  </data>
+  <data name="ChargeSlashMastery" xml:space="preserve">
+    <value>冲锋斩精通</value>
+  </data>
+  <data name="WindGlaiveStrengthener" xml:space="preserve">
+    <value>风之刃强化</value>
+  </data>
+  <data name="WindGlaiveMastery" xml:space="preserve">
+    <value>风之刃精通</value>
+  </data>
+  <data name="IllusionBladeStrengthener" xml:space="preserve">
+    <value>幻影之刃强化</value>
+  </data>
+  <data name="IllusionBladeMastery" xml:space="preserve">
+    <value>幻影之刃精通</value>
+  </data>
+  <data name="IllusionAvatarStrengthener" xml:space="preserve">
+    <value>幻影化身强化</value>
+  </data>
+  <data name="BladeStrengthener" xml:space="preserve">
+    <value>刀刃强化</value>
+  </data>
+  <data name="BladeMastery" xml:space="preserve">
+    <value>刀刃精通</value>
+  </data>
 </root>

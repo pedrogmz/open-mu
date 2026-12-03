@@ -453,6 +453,7 @@ internal partial class SkillsInitializer : SkillsInitializerBase
         this.InitializeEffects();
         this.MapSkillsToEffects();
         this.InitializeMasterSkillData();
+        this.CreateNewSeasonClassMasterTrees();
         MasterSkillPassivePowerUps.AddMissing(this.Context, this.GameConfiguration);
         this.CreateSpecialSummonMonsters();
         this.CreateSkillCombos();

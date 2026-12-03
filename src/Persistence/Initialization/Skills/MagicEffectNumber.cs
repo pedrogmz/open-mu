@@ -445,6 +445,31 @@ internal enum MagicEffectNumber : short
     /// </summary>
     IncreaseHealthStrengthener = 155,
 
+    /// <summary>
+    /// The obsidian buff effect of the grow lancer.
+    /// </summary>
+    Obsidian = 170,
+
+    /// <summary>
+    /// The wrath buff effect of the grow lancer.
+    /// </summary>
+    Wrath = 171,
+
+    /// <summary>
+    /// The burst buff effect of the rune wizard.
+    /// </summary>
+    Burst = 172,
+
+    /// <summary>
+    /// The haste buff effect of the rune wizard.
+    /// </summary>
+    Haste = 173,
+
+    /// <summary>
+    /// The illusion blade buff effect of the illusion knight.
+    /// </summary>
+    IllusionBlade = 174,
+
     // Artificial effects which are not sent to the client, starting at 200.
 
     /// <summary>

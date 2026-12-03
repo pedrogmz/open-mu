@@ -150,4 +150,19 @@
   <data name="IllusionTempleRestraint" xml:space="preserve">
     <value>Illusionstempel - Fesselung</value>
   </data>
+  <data name="ObsidianSkillEffect" xml:space="preserve">
+    <value>Fertigkeitseffekt: Obsidian</value>
+  </data>
+  <data name="WrathSkillEffect" xml:space="preserve">
+    <value>Fertigkeitseffekt: Wrath</value>
+  </data>
+  <data name="BurstSkillEffect" xml:space="preserve">
+    <value>Fertigkeitseffekt: Burst</value>
+  </data>
+  <data name="HasteSkillEffect" xml:space="preserve">
+    <value>Fertigkeitseffekt: Haste</value>
+  </data>
+  <data name="IllusionBladeSkillEffect" xml:space="preserve">
+    <value>Fertigkeitseffekt: Illusion Blade</value>
+  </data>
 </root>
