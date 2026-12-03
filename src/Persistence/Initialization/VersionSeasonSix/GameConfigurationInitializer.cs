@@ -104,6 +104,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new BuffItems(this.Context, this.GameConfiguration).Initialize();
 
         // After all items exist.
+        NewSeasonClassItems.Apply(this.GameConfiguration);
         new ItemRules(this.Context, this.GameConfiguration).Initialize();
         new CashShopInitializer(this.Context, this.GameConfiguration).Initialize();
         new ItemPriceDefinitions(this.Context, this.GameConfiguration).Initialize();

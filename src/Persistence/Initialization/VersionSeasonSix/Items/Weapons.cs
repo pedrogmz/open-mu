@@ -16,7 +16,7 @@ using MUnique.OpenMU.Persistence.Initialization.Skills;
 /// <summary>
 /// Helper class to create weapon item definitions.
 /// </summary>
-internal class Weapons : InitializerBase
+internal partial class Weapons : InitializerBase
 {
     /// <summary>
     /// The maximum item level for weapons and armors.
@@ -269,6 +269,7 @@ internal class Weapons : InitializerBase
         this.CreateWeapon(5, 33, 0, 0, 1, 4, false, LocalizedString.FromResource(() => ItemNames.ChromaticStaff), 147, 55, 57, 30, 78, 124, 0, 50, 12, 0, 0, CharacterClasses.AllWizards | CharacterClasses.AllMGs);
         this.CreateWeapon(5, 34, 0, 0, 1, 4, false, LocalizedString.FromResource(() => ItemNames.RavenStick), 147, 70, 78, 30, 98, 130, 0, 50, 14, 0, 0, CharacterClasses.AllSummoners);
         this.CreateWeapon(5, 36, 0, 0, 1, 4, false, LocalizedString.FromResource(() => ItemNames.DivineStickOfArchangel), 104, 153, 165, 30, 182, 146, 0, 55, 13, 0, 0, CharacterClasses.AllSummoners);
+        this.CreateNewSeasonClassWeapons();
 
         this.AddGuardianOptions();
     }

@@ -261,14 +261,14 @@ internal static class ItemStatProfiles
         foreach (var terms in profile.StatTerms)
         {
             var copy = context.CreateNew<ItemStatTerms>();
-            copy.AssignValuesOf(terms, gameConfiguration);
+            AssignValuesKeepingId(copy, terms, gameConfiguration);
             variant.StatTerms.Add(copy);
         }
 
         foreach (var formula in profile.RequirementFormulas)
         {
             var copy = context.CreateNew<ItemRequirementFormula>();
-            copy.AssignValuesOf(formula, gameConfiguration);
+            AssignValuesKeepingId(copy, formula, gameConfiguration);
             variant.RequirementFormulas.Add(copy);
         }
 
@@ -288,6 +288,17 @@ internal static class ItemStatProfiles
 
         gameConfiguration.ItemStatProfiles.Add(variant);
         return variant;
+    }
+
+    /// <summary>
+    /// Assigns the values of the source to the copy. The copy keeps its own id, which assigning the values would replace by the id of the source.
+    /// </summary>
+    private static void AssignValuesKeepingId<T>(T copy, T source, GameConfiguration gameConfiguration)
+        where T : class, IAssignable<T>
+    {
+        var id = copy.GetId();
+        copy.AssignValuesOf(source, gameConfiguration);
+        copy.SetGuid(id);
     }
 
     /// <summary>
@@ -311,10 +322,10 @@ internal static class ItemStatProfiles
         return (item.Group, item.Number) switch
         {
             ((byte)ItemGroups.Orbs, >= 130 and <= 135) => BuiltInItemStatProfiles.SmallWing,
-            ((byte)ItemGroups.Orbs, (>= 0 and <= 2) or 41) => BuiltInItemStatProfiles.FirstTierWing,
-            ((byte)ItemGroups.Orbs, 49 or 262) or ((byte)ItemGroups.Misc1, 30) => BuiltInItemStatProfiles.SecondTierCape,
-            ((byte)ItemGroups.Orbs, (>= 3 and <= 6) or 42 or (>= 263 and <= 265)) => BuiltInItemStatProfiles.SecondTierWing,
-            ((byte)ItemGroups.Orbs, (>= 36 and <= 40) or 43 or 50 or (>= 414 and <= 421)) => BuiltInItemStatProfiles.ThirdTierWing,
+            ((byte)ItemGroups.Orbs, (>= 0 and <= 2) or 41 or 173) => BuiltInItemStatProfiles.FirstTierWing,
+            ((byte)ItemGroups.Orbs, 49 or 262 or 269) or ((byte)ItemGroups.Misc1, 30) => BuiltInItemStatProfiles.SecondTierCape,
+            ((byte)ItemGroups.Orbs, (>= 3 and <= 6) or 42 or 174 or (>= 263 and <= 265)) => BuiltInItemStatProfiles.SecondTierWing,
+            ((byte)ItemGroups.Orbs, (>= 36 and <= 40) or 43 or 50 or 176 or 270 or 467 or (>= 414 and <= 421)) => BuiltInItemStatProfiles.ThirdTierWing,
             _ => ItemStatProfile.DefaultName,
         };
     }

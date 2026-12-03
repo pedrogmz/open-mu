@@ -1209,4 +1209,403 @@
   <data name="PhoenixSoulArmorDefenseBonusLevel15" xml:space="preserve">
     <value>Phoenix Defense Bonus (Level 15)</value>
   </data>
+  <data name="RobustArmorDefenseRateBonus" xml:space="preserve">
+    <value>Robust Defense Rate Bonus</value>
+  </data>
+  <data name="RobustArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Robust Defense Bonus (Level 10)</value>
+  </data>
+  <data name="RobustArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Robust Defense Bonus (Level 11)</value>
+  </data>
+  <data name="RobustArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Robust Defense Bonus (Level 12)</value>
+  </data>
+  <data name="RobustArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Robust Defense Bonus (Level 13)</value>
+  </data>
+  <data name="RobustArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Robust Defense Bonus (Level 14)</value>
+  </data>
+  <data name="RobustArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Robust Defense Bonus (Level 15)</value>
+  </data>
+  <data name="GruHillArmorDefenseRateBonus" xml:space="preserve">
+    <value>Gru Defense Rate Bonus</value>
+  </data>
+  <data name="GruHillArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Gru Defense Bonus (Level 10)</value>
+  </data>
+  <data name="GruHillArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Gru Defense Bonus (Level 11)</value>
+  </data>
+  <data name="GruHillArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Gru Defense Bonus (Level 12)</value>
+  </data>
+  <data name="GruHillArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Gru Defense Bonus (Level 13)</value>
+  </data>
+  <data name="GruHillArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Gru Defense Bonus (Level 14)</value>
+  </data>
+  <data name="GruHillArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Gru Defense Bonus (Level 15)</value>
+  </data>
+  <data name="PrincieArmorDefenseRateBonus" xml:space="preserve">
+    <value>Princie Defense Rate Bonus</value>
+  </data>
+  <data name="PrincieArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Princie Defense Bonus (Level 10)</value>
+  </data>
+  <data name="PrincieArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Princie Defense Bonus (Level 11)</value>
+  </data>
+  <data name="PrincieArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Princie Defense Bonus (Level 12)</value>
+  </data>
+  <data name="PrincieArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Princie Defense Bonus (Level 13)</value>
+  </data>
+  <data name="PrincieArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Princie Defense Bonus (Level 14)</value>
+  </data>
+  <data name="PrincieArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Princie Defense Bonus (Level 15)</value>
+  </data>
+  <data name="HiratArmorDefenseRateBonus" xml:space="preserve">
+    <value>Hirat Defense Rate Bonus</value>
+  </data>
+  <data name="HiratArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Hirat Defense Bonus (Level 10)</value>
+  </data>
+  <data name="HiratArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Hirat Defense Bonus (Level 11)</value>
+  </data>
+  <data name="HiratArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Hirat Defense Bonus (Level 12)</value>
+  </data>
+  <data name="HiratArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Hirat Defense Bonus (Level 13)</value>
+  </data>
+  <data name="HiratArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Hirat Defense Bonus (Level 14)</value>
+  </data>
+  <data name="HiratArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Hirat Defense Bonus (Level 15)</value>
+  </data>
+  <data name="SateArmorDefenseRateBonus" xml:space="preserve">
+    <value>Sate Defense Rate Bonus</value>
+  </data>
+  <data name="SateArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Sate Defense Bonus (Level 10)</value>
+  </data>
+  <data name="SateArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Sate Defense Bonus (Level 11)</value>
+  </data>
+  <data name="SateArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Sate Defense Bonus (Level 12)</value>
+  </data>
+  <data name="SateArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Sate Defense Bonus (Level 13)</value>
+  </data>
+  <data name="SateArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Sate Defense Bonus (Level 14)</value>
+  </data>
+  <data name="SateArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Sate Defense Bonus (Level 15)</value>
+  </data>
+  <data name="RunePadArmorDefenseRateBonus" xml:space="preserve">
+    <value>Rune Defense Rate Bonus</value>
+  </data>
+  <data name="RunePadArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 10)</value>
+  </data>
+  <data name="RunePadArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 11)</value>
+  </data>
+  <data name="RunePadArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 12)</value>
+  </data>
+  <data name="RunePadArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 13)</value>
+  </data>
+  <data name="RunePadArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 14)</value>
+  </data>
+  <data name="RunePadArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 15)</value>
+  </data>
+  <data name="RuneSpinkArmorDefenseRateBonus" xml:space="preserve">
+    <value>Rune Defense Rate Bonus</value>
+  </data>
+  <data name="RuneSpinkArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 10)</value>
+  </data>
+  <data name="RuneSpinkArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 11)</value>
+  </data>
+  <data name="RuneSpinkArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 12)</value>
+  </data>
+  <data name="RuneSpinkArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 13)</value>
+  </data>
+  <data name="RuneSpinkArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 14)</value>
+  </data>
+  <data name="RuneSpinkArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 15)</value>
+  </data>
+  <data name="RuneLegendaryArmorDefenseRateBonus" xml:space="preserve">
+    <value>Rune Defense Rate Bonus</value>
+  </data>
+  <data name="RuneLegendaryArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 10)</value>
+  </data>
+  <data name="RuneLegendaryArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 11)</value>
+  </data>
+  <data name="RuneLegendaryArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 12)</value>
+  </data>
+  <data name="RuneLegendaryArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 13)</value>
+  </data>
+  <data name="RuneLegendaryArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 14)</value>
+  </data>
+  <data name="RuneLegendaryArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 15)</value>
+  </data>
+  <data name="KanazArmorDefenseRateBonus" xml:space="preserve">
+    <value>Kanaz Defense Rate Bonus</value>
+  </data>
+  <data name="KanazArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Kanaz Defense Bonus (Level 10)</value>
+  </data>
+  <data name="KanazArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Kanaz Defense Bonus (Level 11)</value>
+  </data>
+  <data name="KanazArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Kanaz Defense Bonus (Level 12)</value>
+  </data>
+  <data name="KanazArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Kanaz Defense Bonus (Level 13)</value>
+  </data>
+  <data name="KanazArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Kanaz Defense Bonus (Level 14)</value>
+  </data>
+  <data name="KanazArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Kanaz Defense Bonus (Level 15)</value>
+  </data>
+  <data name="RuneDivineArmorDefenseRateBonus" xml:space="preserve">
+    <value>Rune Defense Rate Bonus</value>
+  </data>
+  <data name="RuneDivineArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 10)</value>
+  </data>
+  <data name="RuneDivineArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 11)</value>
+  </data>
+  <data name="RuneDivineArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 12)</value>
+  </data>
+  <data name="RuneDivineArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 13)</value>
+  </data>
+  <data name="RuneDivineArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 14)</value>
+  </data>
+  <data name="RuneDivineArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 15)</value>
+  </data>
+  <data name="RuneLightArmorDefenseRateBonus" xml:space="preserve">
+    <value>Rune Defense Rate Bonus</value>
+  </data>
+  <data name="RuneLightArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 10)</value>
+  </data>
+  <data name="RuneLightArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 11)</value>
+  </data>
+  <data name="RuneLightArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 12)</value>
+  </data>
+  <data name="RuneLightArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 13)</value>
+  </data>
+  <data name="RuneLightArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 14)</value>
+  </data>
+  <data name="RuneLightArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Rune Defense Bonus (Level 15)</value>
+  </data>
+  <data name="GraceArmorDefenseRateBonus" xml:space="preserve">
+    <value>Grace Defense Rate Bonus</value>
+  </data>
+  <data name="GraceArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Grace Defense Bonus (Level 10)</value>
+  </data>
+  <data name="GraceArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Grace Defense Bonus (Level 11)</value>
+  </data>
+  <data name="GraceArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Grace Defense Bonus (Level 12)</value>
+  </data>
+  <data name="GraceArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Grace Defense Bonus (Level 13)</value>
+  </data>
+  <data name="GraceArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Grace Defense Bonus (Level 14)</value>
+  </data>
+  <data name="GraceArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Grace Defense Bonus (Level 15)</value>
+  </data>
+  <data name="ConstantArmorDefenseRateBonus" xml:space="preserve">
+    <value>Constant Defense Rate Bonus</value>
+  </data>
+  <data name="ConstantArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Constant Defense Bonus (Level 10)</value>
+  </data>
+  <data name="ConstantArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Constant Defense Bonus (Level 11)</value>
+  </data>
+  <data name="ConstantArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Constant Defense Bonus (Level 12)</value>
+  </data>
+  <data name="ConstantArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Constant Defense Bonus (Level 13)</value>
+  </data>
+  <data name="ConstantArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Constant Defense Bonus (Level 14)</value>
+  </data>
+  <data name="ConstantArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Constant Defense Bonus (Level 15)</value>
+  </data>
+  <data name="IllusionKnightScaleArmorDefenseRateBonus" xml:space="preserve">
+    <value>Illusion Defense Rate Bonus</value>
+  </data>
+  <data name="IllusionKnightScaleArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 10)</value>
+  </data>
+  <data name="IllusionKnightScaleArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 11)</value>
+  </data>
+  <data name="IllusionKnightScaleArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 12)</value>
+  </data>
+  <data name="IllusionKnightScaleArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 13)</value>
+  </data>
+  <data name="IllusionKnightScaleArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 14)</value>
+  </data>
+  <data name="IllusionKnightScaleArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 15)</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmorDefenseRateBonus" xml:space="preserve">
+    <value>Illusion Defense Rate Bonus</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 10)</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 11)</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 12)</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 13)</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 14)</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Illusion Defense Bonus (Level 15)</value>
+  </data>
+  <data name="SteelPlateArmorDefenseRateBonus" xml:space="preserve">
+    <value>Steel Defense Rate Bonus</value>
+  </data>
+  <data name="SteelPlateArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Steel Defense Bonus (Level 10)</value>
+  </data>
+  <data name="SteelPlateArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Steel Defense Bonus (Level 11)</value>
+  </data>
+  <data name="SteelPlateArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Steel Defense Bonus (Level 12)</value>
+  </data>
+  <data name="SteelPlateArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Steel Defense Bonus (Level 13)</value>
+  </data>
+  <data name="SteelPlateArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Steel Defense Bonus (Level 14)</value>
+  </data>
+  <data name="SteelPlateArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Steel Defense Bonus (Level 15)</value>
+  </data>
+  <data name="BlackOriginArmorDefenseRateBonus" xml:space="preserve">
+    <value>Black Defense Rate Bonus</value>
+  </data>
+  <data name="BlackOriginArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Black Defense Bonus (Level 10)</value>
+  </data>
+  <data name="BlackOriginArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Black Defense Bonus (Level 11)</value>
+  </data>
+  <data name="BlackOriginArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Black Defense Bonus (Level 12)</value>
+  </data>
+  <data name="BlackOriginArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Black Defense Bonus (Level 13)</value>
+  </data>
+  <data name="BlackOriginArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Black Defense Bonus (Level 14)</value>
+  </data>
+  <data name="BlackOriginArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Black Defense Bonus (Level 15)</value>
+  </data>
+  <data name="PrimalArmorDefenseRateBonus" xml:space="preserve">
+    <value>Primal Defense Rate Bonus</value>
+  </data>
+  <data name="PrimalArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Primal Defense Bonus (Level 10)</value>
+  </data>
+  <data name="PrimalArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Primal Defense Bonus (Level 11)</value>
+  </data>
+  <data name="PrimalArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Primal Defense Bonus (Level 12)</value>
+  </data>
+  <data name="PrimalArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Primal Defense Bonus (Level 13)</value>
+  </data>
+  <data name="PrimalArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Primal Defense Bonus (Level 14)</value>
+  </data>
+  <data name="PrimalArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Primal Defense Bonus (Level 15)</value>
+  </data>
+  <data name="ApexArmorDefenseRateBonus" xml:space="preserve">
+    <value>Apex Defense Rate Bonus</value>
+  </data>
+  <data name="ApexArmorDefenseBonusLevel10" xml:space="preserve">
+    <value>Apex Defense Bonus (Level 10)</value>
+  </data>
+  <data name="ApexArmorDefenseBonusLevel11" xml:space="preserve">
+    <value>Apex Defense Bonus (Level 11)</value>
+  </data>
+  <data name="ApexArmorDefenseBonusLevel12" xml:space="preserve">
+    <value>Apex Defense Bonus (Level 12)</value>
+  </data>
+  <data name="ApexArmorDefenseBonusLevel13" xml:space="preserve">
+    <value>Apex Defense Bonus (Level 13)</value>
+  </data>
+  <data name="ApexArmorDefenseBonusLevel14" xml:space="preserve">
+    <value>Apex Defense Bonus (Level 14)</value>
+  </data>
+  <data name="ApexArmorDefenseBonusLevel15" xml:space="preserve">
+    <value>Apex Defense Bonus (Level 15)</value>
+  </data>
 </root>

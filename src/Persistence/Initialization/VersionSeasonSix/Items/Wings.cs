@@ -16,7 +16,7 @@ using MUnique.OpenMU.Persistence.Initialization.Properties;
 /// <summary>
 /// Initializer for wing items.
 /// </summary>
-public class Wings : WingsInitializerBase
+public partial class Wings : WingsInitializerBase
 {
     /// <summary>
     /// The initial damage increase of the fourth wings, in percent.
@@ -119,6 +119,9 @@ public class Wings : WingsInitializerBase
 
         // Fourth wings of season 13:
         this.CreateFourthWings(thirdWingOptions);
+
+        // Classes of later seasons:
+        this.CreateNewSeasonClassWings(secondWingOptions, thirdWingOptions);
     }
 
     /// <summary>
@@ -390,7 +393,12 @@ public class Wings : WingsInitializerBase
             40 => LocalizedString.FromResource(() => ItemOptionNames.CapeOfEmperorOptions),
             43 => LocalizedString.FromResource(() => ItemOptionNames.WingOfDimensionOptions),
             50 => LocalizedString.FromResource(() => ItemOptionNames.CapeOfOverruleOptions),
-            262 => LocalizedString.FromResource(() => ItemOptionNames.CloakOfDeathOptions),
+            262 or 176 => LocalizedString.FromResource(() => ItemOptionNames.CloakOfDeathOptions),
+            173 => LocalizedString.FromResource(() => ItemOptionNames.IronCloakOptions),
+            174 => LocalizedString.FromResource(() => ItemOptionNames.BlackCloakOptions),
+            269 => LocalizedString.FromResource(() => ItemOptionNames.CloakOfLimitOptions),
+            270 => LocalizedString.FromResource(() => ItemOptionNames.CloakOfTranscendenceOptions),
+            467 => LocalizedString.FromResource(() => ItemOptionNames.WingsOfDisillusionOptions),
             263 => LocalizedString.FromResource(() => ItemOptionNames.WingsOfChaosOptions),
             264 => LocalizedString.FromResource(() => ItemOptionNames.WingsOfMagicOptions),
             265 => LocalizedString.FromResource(() => ItemOptionNames.WingsOfLifeOptions),

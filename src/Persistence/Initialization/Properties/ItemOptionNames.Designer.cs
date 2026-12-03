@@ -867,5 +867,40 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("ChamerAncientSet", resourceCulture);
             }
         }
+
+        /// <summary>Gets IronCloakOptions from the configuration name resources.</summary>
+        public static string IronCloakOptions {
+            get {
+                return ResourceManager.GetString("IronCloakOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackCloakOptions from the configuration name resources.</summary>
+        public static string BlackCloakOptions {
+            get {
+                return ResourceManager.GetString("BlackCloakOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CloakOfLimitOptions from the configuration name resources.</summary>
+        public static string CloakOfLimitOptions {
+            get {
+                return ResourceManager.GetString("CloakOfLimitOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CloakOfTranscendenceOptions from the configuration name resources.</summary>
+        public static string CloakOfTranscendenceOptions {
+            get {
+                return ResourceManager.GetString("CloakOfTranscendenceOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WingsOfDisillusionOptions from the configuration name resources.</summary>
+        public static string WingsOfDisillusionOptions {
+            get {
+                return ResourceManager.GetString("WingsOfDisillusionOptions", resourceCulture);
+            }
+        }
     }
 }

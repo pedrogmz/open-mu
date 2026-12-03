@@ -3121,5 +3121,23 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("AddNewSeasonClassesUpdatePlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add items of grow lancer, rune wizard and illusion knight.
+        /// </summary>
+        public static string AddNewSeasonClassItemsUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassItemsUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the items of the classes grow lancer, rune wizard and illusion .
+        /// </summary>
+        public static string AddNewSeasonClassItemsUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassItemsUpdatePlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

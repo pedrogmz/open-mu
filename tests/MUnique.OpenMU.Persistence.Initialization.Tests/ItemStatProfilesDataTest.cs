@@ -202,20 +202,20 @@ internal class ItemStatProfilesDataTest
             .Select(group => $"{group.Key}: {group.Count()}");
         Assert.That(counts, Is.EqualTo(new[]
         {
-            "armor: 327",
+            "armor: 422",
             "book: 3",
             "default: 254",
-            "firstTierWing: 4",
+            "firstTierWing: 5",
             "helper: 27",
             "orb: 12",
             "sceptre: 10",
             "scroll: 36",
-            "secondTierCape: 3",
-            "secondTierWing: 8",
-            "shield: 22",
+            "secondTierCape: 4",
+            "secondTierWing: 9",
+            "shield: 29",
             "smallWing: 6",
-            "thirdTierWing: 15",
-            "weapon: 113",
+            "thirdTierWing: 18",
+            "weapon: 129",
         }));
     }
 

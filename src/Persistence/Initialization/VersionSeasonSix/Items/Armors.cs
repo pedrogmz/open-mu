@@ -14,7 +14,7 @@ using MUnique.OpenMU.Persistence.Initialization.Properties;
 /// <summary>
 /// Initializer for armor data.
 /// </summary>
-public class Armors : ArmorInitializerBase
+public partial class Armors : ArmorInitializerBase
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Armors"/> class.
@@ -348,6 +348,7 @@ public class Armors : ArmorInitializerBase
         this.CreateBoots(60, LocalizedString.FromResource(() => ItemNames.StormHardBoots), 62, 28, 0, 68, 1, 100, 0, 0, 90, 0, CharacterClasses.AllFighters);
         this.CreateBoots(61, LocalizedString.FromResource(() => ItemNames.PiercingBoots), 82, 36, 0, 82, 1, 115, 0, 0, 100, 0, CharacterClasses.AllFighters);
         this.CreateBoots(73, LocalizedString.FromResource(() => ItemNames.PhoenixSoulBoots), 119, 57, 0, 88, 380, 97, 0, 0, 0, 0, CharacterClasses.AllFighters);
+        this.CreateNewSeasonClassArmors();
 
         this.BuildSets();
         this.AddGuardianOptionsToSets();
