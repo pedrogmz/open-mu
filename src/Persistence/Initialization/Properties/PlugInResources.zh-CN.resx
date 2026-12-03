@@ -583,4 +583,28 @@
   <data name="AddEgyptMapUpdatePlugIn_Description" xml:space="preserve">
     <value>添加自定义地图埃及（编号82）、其出生点和传送列表条目，并让所有游戏服务器承载该地图。</value>
   </data>
+  <data name="AddClashForGrowLancer_Name" xml:space="preserve">
+    <value>梦幻骑士初始冲撞技能</value>
+  </data>
+  <data name="AddClashForGrowLancer_Description" xml:space="preserve">
+    <value>为新建的梦幻骑士角色添加冲撞技能。</value>
+  </data>
+  <data name="AddLanceForRuneWizard_Name" xml:space="preserve">
+    <value>符文法师初始 Lance 技能</value>
+  </data>
+  <data name="AddLanceForRuneWizard_Description" xml:space="preserve">
+    <value>为新建的符文法师角色添加 Lance 技能。</value>
+  </data>
+  <data name="AddMagicalShotForRuneWizard_Name" xml:space="preserve">
+    <value>符文法师初始魔法射击技能</value>
+  </data>
+  <data name="AddMagicalShotForRuneWizard_Description" xml:space="preserve">
+    <value>为新建的符文法师角色添加魔法射击技能。</value>
+  </data>
+  <data name="AddCrescentMoonSlashForIllusionKnight_Name" xml:space="preserve">
+    <value>幻影骑士初始半月斩</value>
+  </data>
+  <data name="AddCrescentMoonSlashForIllusionKnight_Description" xml:space="preserve">
+    <value>为新建幻影骑士添加攻城战专用的半月斩技能。</value>
+  </data>
 </root>

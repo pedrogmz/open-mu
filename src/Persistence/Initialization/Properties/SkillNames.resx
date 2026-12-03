@@ -819,4 +819,55 @@
   <data name="SummonSoldier" xml:space="preserve">
     <value>Summon Soldier</value>
   </data>
+  <data name="MagicalShot" xml:space="preserve">
+    <value>Magical Shot</value>
+  </data>
+  <data name="SpinStep" xml:space="preserve">
+    <value>Spin Step</value>
+  </data>
+  <data name="MagicPin" xml:space="preserve">
+    <value>Magic Pin</value>
+  </data>
+  <data name="Clash" xml:space="preserve">
+    <value>Clash</value>
+  </data>
+  <data name="HarshStrike" xml:space="preserve">
+    <value>Harsh Strike</value>
+  </data>
+  <data name="ShiningPeak" xml:space="preserve">
+    <value>Shining Peak</value>
+  </data>
+  <data name="Breche" xml:space="preserve">
+    <value>Breche</value>
+  </data>
+  <data name="MagicArrow" xml:space="preserve">
+    <value>Magic Arrow</value>
+  </data>
+  <data name="PlasmaBall" xml:space="preserve">
+    <value>Plasma Ball</value>
+  </data>
+  <data name="LightningStorm" xml:space="preserve">
+    <value>Lightning Storm</value>
+  </data>
+  <data name="ChargeSlash" xml:space="preserve">
+    <value>Charge Slash</value>
+  </data>
+  <data name="WindGlaive" xml:space="preserve">
+    <value>Wind Glaive</value>
+  </data>
+  <data name="BladeStorm" xml:space="preserve">
+    <value>Blade Storm</value>
+  </data>
+  <data name="Oversting" xml:space="preserve">
+    <value>Oversting</value>
+  </data>
+  <data name="WildBreath" xml:space="preserve">
+    <value>Wild Breath</value>
+  </data>
+  <data name="RunicSpear" xml:space="preserve">
+    <value>Runic Spear</value>
+  </data>
+  <data name="RunePhrase" xml:space="preserve">
+    <value>Rune Phrase</value>
+  </data>
 </root>

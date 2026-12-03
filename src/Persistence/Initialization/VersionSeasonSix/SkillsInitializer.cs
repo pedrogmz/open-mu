@@ -15,7 +15,7 @@ using MUnique.OpenMU.Persistence.Initialization.Skills;
 /// <summary>
 /// Initialization logic for <see cref="Skill"/>s.
 /// </summary>
-internal class SkillsInitializer : SkillsInitializerBase
+internal partial class SkillsInitializer : SkillsInitializerBase
 {
 #pragma warning disable SA1600 // Formula constants are documented by their name and inline skill number comment.
     internal const string Formula1204 = "(1 + (((((((level - 30) ^ 3) + 25000) / 499) / 6)))) * 10"; // 17
@@ -448,6 +448,7 @@ internal class SkillsInitializer : SkillsInitializerBase
         this.CreateSkill(SkillNumber.RecoverHPfromMonsterKills, LocalizedString.FromResource(() => SkillNames.RecoverHPFromMonsterKills), CharacterClasses.FistMaster, damage: 6, skillType: SkillType.PassiveBoost);
         this.CreateSkill(SkillNumber.IncreaseMinimumAttackPower, LocalizedString.FromResource(() => SkillNames.IncreaseMinimumAttackPower), CharacterClasses.FistMaster, damage: 22, skillType: SkillType.PassiveBoost);
         this.CreateSkill(SkillNumber.RecoverManaMonsterKills, LocalizedString.FromResource(() => SkillNames.RecoverManaMonsterKills), CharacterClasses.FistMaster, damage: 6, skillType: SkillType.PassiveBoost);
+        this.CreateNewSeasonClassSkills();
 
         this.InitializeEffects();
         this.MapSkillsToEffects();

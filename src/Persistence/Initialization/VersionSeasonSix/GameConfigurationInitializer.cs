@@ -60,6 +60,8 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new SkillsInitializer(this.Context, this.GameConfiguration).Initialize();
         new Orbs(this.Context, this.GameConfiguration).Initialize();
         new Scrolls(this.Context, this.GameConfiguration).Initialize();
+        new NewSeasonClassSkillBooks(this.Context, this.GameConfiguration).Initialize();
+        NewSeasonClassSkills.Apply(this.GameConfiguration);
         new EventTicketItems(this.Context, this.GameConfiguration).Initialize();
         new Wings(this.Context, this.GameConfiguration).Initialize();
         new Pets(this.Context, this.GameConfiguration).Initialize();

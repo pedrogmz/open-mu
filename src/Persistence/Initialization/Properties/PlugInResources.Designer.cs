@@ -3139,5 +3139,95 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("AddNewSeasonClassItemsUpdatePlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AddClashForGrowLancer.
+        /// </summary>
+        public static string AddClashForGrowLancer_Name {
+            get {
+                return ResourceManager.GetString("AddClashForGrowLancer_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds the clash skill to a created grow lancer character..
+        /// </summary>
+        public static string AddClashForGrowLancer_Description {
+            get {
+                return ResourceManager.GetString("AddClashForGrowLancer_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AddLanceForRuneWizard.
+        /// </summary>
+        public static string AddLanceForRuneWizard_Name {
+            get {
+                return ResourceManager.GetString("AddLanceForRuneWizard_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds the Lance skill to a created rune wizard character..
+        /// </summary>
+        public static string AddLanceForRuneWizard_Description {
+            get {
+                return ResourceManager.GetString("AddLanceForRuneWizard_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AddMagicalShotForRuneWizard.
+        /// </summary>
+        public static string AddMagicalShotForRuneWizard_Name {
+            get {
+                return ResourceManager.GetString("AddMagicalShotForRuneWizard_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds the magical shot skill to a created rune wizard character..
+        /// </summary>
+        public static string AddMagicalShotForRuneWizard_Description {
+            get {
+                return ResourceManager.GetString("AddMagicalShotForRuneWizard_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AddCrescentMoonSlashForIllusionKnight.
+        /// </summary>
+        public static string AddCrescentMoonSlashForIllusionKnight_Name {
+            get {
+                return ResourceManager.GetString("AddCrescentMoonSlashForIllusionKnight_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds the crescent moon slash skill (active in castle siege) to a created illusio.
+        /// </summary>
+        public static string AddCrescentMoonSlashForIllusionKnight_Description {
+            get {
+                return ResourceManager.GetString("AddCrescentMoonSlashForIllusionKnight_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add skills of grow lancer, rune wizard and illusion knight.
+        /// </summary>
+        public static string AddNewSeasonClassSkillsUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassSkillsUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the attack skills of the classes grow lancer, rune wizard and i.
+        /// </summary>
+        public static string AddNewSeasonClassSkillsUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassSkillsUpdatePlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

@@ -819,4 +819,55 @@
   <data name="SummonSoldier" xml:space="preserve">
     <value>召唤士兵</value>
   </data>
+  <data name="MagicalShot" xml:space="preserve">
+    <value>魔法射击</value>
+  </data>
+  <data name="SpinStep" xml:space="preserve">
+    <value>旋转步</value>
+  </data>
+  <data name="MagicPin" xml:space="preserve">
+    <value>魔法钉</value>
+  </data>
+  <data name="Clash" xml:space="preserve">
+    <value>冲撞</value>
+  </data>
+  <data name="HarshStrike" xml:space="preserve">
+    <value>猛烈打击</value>
+  </data>
+  <data name="ShiningPeak" xml:space="preserve">
+    <value>闪耀之峰</value>
+  </data>
+  <data name="Breche" xml:space="preserve">
+    <value>突破</value>
+  </data>
+  <data name="MagicArrow" xml:space="preserve">
+    <value>魔法箭</value>
+  </data>
+  <data name="PlasmaBall" xml:space="preserve">
+    <value>等离子球</value>
+  </data>
+  <data name="LightningStorm" xml:space="preserve">
+    <value>雷电风暴</value>
+  </data>
+  <data name="ChargeSlash" xml:space="preserve">
+    <value>冲锋斩</value>
+  </data>
+  <data name="WindGlaive" xml:space="preserve">
+    <value>风之刃</value>
+  </data>
+  <data name="BladeStorm" xml:space="preserve">
+    <value>剑刃风暴</value>
+  </data>
+  <data name="Oversting" xml:space="preserve">
+    <value>超越刺击</value>
+  </data>
+  <data name="WildBreath" xml:space="preserve">
+    <value>狂野气息</value>
+  </data>
+  <data name="RunicSpear" xml:space="preserve">
+    <value>符文之矛</value>
+  </data>
+  <data name="RunePhrase" xml:space="preserve">
+    <value>符文咒语</value>
+  </data>
 </root>

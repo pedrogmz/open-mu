@@ -82,7 +82,7 @@ internal class NewSeasonClassItemsDataTest
             Assert.That(ownItems.Count(item => item.Group <= (byte)ItemGroups.Staff), Is.EqualTo(WeaponCount));
             Assert.That(ownItems.Count(item => item.Group == (byte)ItemGroups.Shields), Is.EqualTo(ShieldCount));
             Assert.That(ownItems.Count(item => item.Group is >= (byte)ItemGroups.Helm and <= (byte)ItemGroups.Boots), Is.EqualTo(ArmorPieceCount));
-            Assert.That(ownItems.Count(item => item.Group == (byte)ItemGroups.Orbs), Is.EqualTo(WingCount));
+            Assert.That(ownItems.Count(item => item.Group == (byte)ItemGroups.Orbs && item.Skill is null), Is.EqualTo(WingCount)); // without the skill books
             Assert.That(ownItems.All(item => item.StatProfile is not null), Is.True);
 
             var armorSetGroups = gameConfiguration.ItemSetGroups.Where(set => set.AlwaysApplies && set.Items.Any(i => IsItemOfNewSeasonClasses(i.ItemDefinition!))).ToList();
