@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.GameServer.RemoteView;
 using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 using MUnique.OpenMU.Persistence.Initialization.Skills;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
@@ -164,6 +165,17 @@ internal class NewSeasonClassMasterTreesDataTest
             .Where(skill => skill.MasterDefinition?.Root is not null && skill.QualifiedCharacters.Any(c => c.Number == (int)characterClass))
             .ToList();
         Assert.That(masterSkills.Select(skill => skill.MasterDefinition!.Root).Distinct().Count(), Is.EqualTo(3), characterClass.ToString());
+
+        // The client finds the node of a master skill by its index. The indexes of the own master skills are on their rank;
+        // the shared nodes have the indexes of season 6.
+        var characterClassDefinition = gameConfiguration.CharacterClasses.Single(c => c.Number == (int)characterClass);
+        var indexes = masterSkills.ToDictionary(skill => skill, skill => skill.GetMasterSkillIndex(characterClassDefinition));
+        Assert.That(indexes.Values, Is.All.GreaterThan(0), characterClass.ToString());
+        Assert.That(indexes.Values, Is.Unique, characterClass.ToString());
+        foreach (var (skill, index) in indexes.Where(entry => OwnMasterSkills.Any(own => (short)own.Skill == entry.Key.Number)))
+        {
+            Assert.That(((index - 1) % 36 / 4) + 1, Is.EqualTo(skill.MasterDefinition!.Rank), $"{characterClass}: index of {skill.Number}");
+        }
 
         foreach (var root in masterSkills.GroupBy(skill => skill.MasterDefinition!.Root!))
         {
