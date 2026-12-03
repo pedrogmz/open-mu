@@ -231,4 +231,31 @@
   <data name="FlameOfCondor" xml:space="preserve">
     <value>Kondorflamme</value>
   </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorGrowLancer" xml:space="preserve">
+    <value>Questgegenstand 'Schriftrolle des Imperators;Ehrenring' (Grow Lancer)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorRuneWizard" xml:space="preserve">
+    <value>Questgegenstand 'Schriftrolle des Imperators;Ehrenring' (Rune Wizard)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorIllusionKnight" xml:space="preserve">
+    <value>Questgegenstand 'Schriftrolle des Imperators;Ehrenring' (Illusion Knight)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorMirageLancer" xml:space="preserve">
+    <value>Questgegenstand 'Schriftrolle des Imperators;Ehrenring' (Mirage Lancer)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorRuneSpellMaster" xml:space="preserve">
+    <value>Questgegenstand 'Schriftrolle des Imperators;Ehrenring' (Rune Spell Master)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorMirageKnight" xml:space="preserve">
+    <value>Questgegenstand 'Schriftrolle des Imperators;Ehrenring' (Mirage Knight)</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneGrowLancer" xml:space="preserve">
+    <value>Questgegenstand 'Zerbrochenes Schwert;Dunkler Stein' (Grow Lancer)</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneIllusionKnight" xml:space="preserve">
+    <value>Questgegenstand 'Zerbrochenes Schwert;Dunkler Stein' (Illusion Knight)</value>
+  </data>
+  <data name="QuestItemSoulShardOfWizardRuneWizard" xml:space="preserve">
+    <value>Questgegenstand 'Seelensplitter des Zauberers' (Rune Wizard)</value>
+  </data>
 </root>

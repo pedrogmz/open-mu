@@ -2631,5 +2631,68 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("FindTheScrollOfEmperorDarkKnight", resourceCulture);
             }
         }
+
+        /// <summary>Gets FindTheScrollOfEmperorGrowLancer from the configuration name resources.</summary>
+        public static string FindTheScrollOfEmperorGrowLancer {
+            get {
+                return ResourceManager.GetString("FindTheScrollOfEmperorGrowLancer", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets TreasuresOfMUGrowLancer from the configuration name resources.</summary>
+        public static string TreasuresOfMUGrowLancer {
+            get {
+                return ResourceManager.GetString("TreasuresOfMUGrowLancer", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets FindTheScrollOfEmperorRuneWizard from the configuration name resources.</summary>
+        public static string FindTheScrollOfEmperorRuneWizard {
+            get {
+                return ResourceManager.GetString("FindTheScrollOfEmperorRuneWizard", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets TreasuresOfMURuneWizard from the configuration name resources.</summary>
+        public static string TreasuresOfMURuneWizard {
+            get {
+                return ResourceManager.GetString("TreasuresOfMURuneWizard", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets FindTheScrollOfEmperorIllusionKnight from the configuration name resources.</summary>
+        public static string FindTheScrollOfEmperorIllusionKnight {
+            get {
+                return ResourceManager.GetString("FindTheScrollOfEmperorIllusionKnight", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets TreasuresOfMUIllusionKnight from the configuration name resources.</summary>
+        public static string TreasuresOfMUIllusionKnight {
+            get {
+                return ResourceManager.GetString("TreasuresOfMUIllusionKnight", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GainHeroStatusMirageLancer from the configuration name resources.</summary>
+        public static string GainHeroStatusMirageLancer {
+            get {
+                return ResourceManager.GetString("GainHeroStatusMirageLancer", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GainHeroStatusRuneSpellMaster from the configuration name resources.</summary>
+        public static string GainHeroStatusRuneSpellMaster {
+            get {
+                return ResourceManager.GetString("GainHeroStatusRuneSpellMaster", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GainHeroStatusMirageKnight from the configuration name resources.</summary>
+        public static string GainHeroStatusMirageKnight {
+            get {
+                return ResourceManager.GetString("GainHeroStatusMirageKnight", resourceCulture);
+            }
+        }
     }
 }

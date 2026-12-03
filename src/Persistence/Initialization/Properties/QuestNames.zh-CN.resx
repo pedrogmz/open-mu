@@ -1119,4 +1119,31 @@
   <data name="FindTheScrollOfEmperorDarkKnight" xml:space="preserve">
     <value>寻找“帝王之书”（暗黑骑士）</value>
   </data>
+  <data name="FindTheScrollOfEmperorGrowLancer" xml:space="preserve">
+    <value>寻找“帝王之书”（梦幻骑士）</value>
+  </data>
+  <data name="TreasuresOfMUGrowLancer" xml:space="preserve">
+    <value>奇迹大陆的宝物（梦幻骑士）</value>
+  </data>
+  <data name="FindTheScrollOfEmperorRuneWizard" xml:space="preserve">
+    <value>寻找“帝王之书”（符文法师）</value>
+  </data>
+  <data name="TreasuresOfMURuneWizard" xml:space="preserve">
+    <value>奇迹大陆的宝物（符文法师）</value>
+  </data>
+  <data name="FindTheScrollOfEmperorIllusionKnight" xml:space="preserve">
+    <value>寻找“帝王之书”（幻影骑士）</value>
+  </data>
+  <data name="TreasuresOfMUIllusionKnight" xml:space="preserve">
+    <value>奇迹大陆的宝物（幻影骑士）</value>
+  </data>
+  <data name="GainHeroStatusMirageLancer" xml:space="preserve">
+    <value>获得英雄资格（幻象骑士）</value>
+  </data>
+  <data name="GainHeroStatusRuneSpellMaster" xml:space="preserve">
+    <value>获得英雄资格（符文魔导师）</value>
+  </data>
+  <data name="GainHeroStatusMirageKnight" xml:space="preserve">
+    <value>获得英雄资格（幻象剑士）</value>
+  </data>
 </root>

@@ -231,4 +231,31 @@
   <data name="FlameOfCondor" xml:space="preserve">
     <value>Flame of Condor</value>
   </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorGrowLancer" xml:space="preserve">
+    <value>Quest Item 'Scroll of Emperor;Ring of Honor' (Grow Lancer)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorRuneWizard" xml:space="preserve">
+    <value>Quest Item 'Scroll of Emperor;Ring of Honor' (Rune Wizard)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorIllusionKnight" xml:space="preserve">
+    <value>Quest Item 'Scroll of Emperor;Ring of Honor' (Illusion Knight)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorMirageLancer" xml:space="preserve">
+    <value>Quest Item 'Scroll of Emperor;Ring of Honor' (Mirage Lancer)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorRuneSpellMaster" xml:space="preserve">
+    <value>Quest Item 'Scroll of Emperor;Ring of Honor' (Rune Spell Master)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorMirageKnight" xml:space="preserve">
+    <value>Quest Item 'Scroll of Emperor;Ring of Honor' (Mirage Knight)</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneGrowLancer" xml:space="preserve">
+    <value>Quest Item 'Broken Sword;Dark Stone' (Grow Lancer)</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneIllusionKnight" xml:space="preserve">
+    <value>Quest Item 'Broken Sword;Dark Stone' (Illusion Knight)</value>
+  </data>
+  <data name="QuestItemSoulShardOfWizardRuneWizard" xml:space="preserve">
+    <value>Quest Item 'Soul Shard of Wizard' (Rune Wizard)</value>
+  </data>
 </root>
