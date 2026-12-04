@@ -3229,5 +3229,23 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("AddNewSeasonClassSkillsUpdatePlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add class evolution quests of grow lancer, rune wizard and illusion knight.
+        /// </summary>
+        public static string AddNewSeasonClassQuestsUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassQuestsUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the quests of Priestess Sebina (second class, level 150) and Ma.
+        /// </summary>
+        public static string AddNewSeasonClassQuestsUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassQuestsUpdatePlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

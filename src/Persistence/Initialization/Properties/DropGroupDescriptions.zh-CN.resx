@@ -231,4 +231,31 @@
   <data name="FlameOfCondor" xml:space="preserve">
     <value>神鹰火种</value>
   </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorGrowLancer" xml:space="preserve">
+    <value>任务物品：帝王卷轴、荣誉之戒</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorRuneWizard" xml:space="preserve">
+    <value>任务物品：帝王卷轴、荣誉之戒</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorIllusionKnight" xml:space="preserve">
+    <value>任务物品：帝王卷轴、荣誉之戒</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorMirageLancer" xml:space="preserve">
+    <value>任务物品：帝王卷轴、荣誉之戒</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorRuneSpellMaster" xml:space="preserve">
+    <value>任务物品：帝王卷轴、荣誉之戒</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorMirageKnight" xml:space="preserve">
+    <value>任务物品：帝王卷轴、荣誉之戒</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneGrowLancer" xml:space="preserve">
+    <value>任务物品：断剑、黑暗之石</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneIllusionKnight" xml:space="preserve">
+    <value>任务物品：断剑、黑暗之石</value>
+  </data>
+  <data name="QuestItemSoulShardOfWizardRuneWizard" xml:space="preserve">
+    <value>任务物品：巫师灵魂碎片（符文法师）</value>
+  </data>
 </root>

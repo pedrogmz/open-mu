@@ -1119,4 +1119,31 @@
   <data name="FindTheScrollOfEmperorDarkKnight" xml:space="preserve">
     <value>Find the 'Scroll of Emperor' (Dark Knight)</value>
   </data>
+  <data name="FindTheScrollOfEmperorGrowLancer" xml:space="preserve">
+    <value>Find the 'Scroll of Emperor' (Grow Lancer)</value>
+  </data>
+  <data name="TreasuresOfMUGrowLancer" xml:space="preserve">
+    <value>Treasures of MU (Grow Lancer)</value>
+  </data>
+  <data name="FindTheScrollOfEmperorRuneWizard" xml:space="preserve">
+    <value>Find the 'Scroll of Emperor' (Rune Wizard)</value>
+  </data>
+  <data name="TreasuresOfMURuneWizard" xml:space="preserve">
+    <value>Treasures of MU (Rune Wizard)</value>
+  </data>
+  <data name="FindTheScrollOfEmperorIllusionKnight" xml:space="preserve">
+    <value>Find the 'Scroll of Emperor' (Illusion Knight)</value>
+  </data>
+  <data name="TreasuresOfMUIllusionKnight" xml:space="preserve">
+    <value>Treasures of MU (Illusion Knight)</value>
+  </data>
+  <data name="GainHeroStatusMirageLancer" xml:space="preserve">
+    <value>Gain Hero Status (Mirage Lancer)</value>
+  </data>
+  <data name="GainHeroStatusRuneSpellMaster" xml:space="preserve">
+    <value>Gain Hero Status (Rune Spell Master)</value>
+  </data>
+  <data name="GainHeroStatusMirageKnight" xml:space="preserve">
+    <value>Gain Hero Status (Mirage Knight)</value>
+  </data>
 </root>

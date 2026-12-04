@@ -559,5 +559,68 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("FlameOfCondor", resourceCulture);
             }
         }
+
+        /// <summary>Gets QuestItemScrollOfEmperorRingOfHonorGrowLancer from the configuration name resources.</summary>
+        public static string QuestItemScrollOfEmperorRingOfHonorGrowLancer {
+            get {
+                return ResourceManager.GetString("QuestItemScrollOfEmperorRingOfHonorGrowLancer", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemScrollOfEmperorRingOfHonorRuneWizard from the configuration name resources.</summary>
+        public static string QuestItemScrollOfEmperorRingOfHonorRuneWizard {
+            get {
+                return ResourceManager.GetString("QuestItemScrollOfEmperorRingOfHonorRuneWizard", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemScrollOfEmperorRingOfHonorIllusionKnight from the configuration name resources.</summary>
+        public static string QuestItemScrollOfEmperorRingOfHonorIllusionKnight {
+            get {
+                return ResourceManager.GetString("QuestItemScrollOfEmperorRingOfHonorIllusionKnight", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemScrollOfEmperorRingOfHonorMirageLancer from the configuration name resources.</summary>
+        public static string QuestItemScrollOfEmperorRingOfHonorMirageLancer {
+            get {
+                return ResourceManager.GetString("QuestItemScrollOfEmperorRingOfHonorMirageLancer", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemScrollOfEmperorRingOfHonorRuneSpellMaster from the configuration name resources.</summary>
+        public static string QuestItemScrollOfEmperorRingOfHonorRuneSpellMaster {
+            get {
+                return ResourceManager.GetString("QuestItemScrollOfEmperorRingOfHonorRuneSpellMaster", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemScrollOfEmperorRingOfHonorMirageKnight from the configuration name resources.</summary>
+        public static string QuestItemScrollOfEmperorRingOfHonorMirageKnight {
+            get {
+                return ResourceManager.GetString("QuestItemScrollOfEmperorRingOfHonorMirageKnight", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemBrokenSwordDarkStoneGrowLancer from the configuration name resources.</summary>
+        public static string QuestItemBrokenSwordDarkStoneGrowLancer {
+            get {
+                return ResourceManager.GetString("QuestItemBrokenSwordDarkStoneGrowLancer", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemBrokenSwordDarkStoneIllusionKnight from the configuration name resources.</summary>
+        public static string QuestItemBrokenSwordDarkStoneIllusionKnight {
+            get {
+                return ResourceManager.GetString("QuestItemBrokenSwordDarkStoneIllusionKnight", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets QuestItemSoulShardOfWizardRuneWizard from the configuration name resources.</summary>
+        public static string QuestItemSoulShardOfWizardRuneWizard {
+            get {
+                return ResourceManager.GetString("QuestItemSoulShardOfWizardRuneWizard", resourceCulture);
+            }
+        }
     }
 }

@@ -584,4 +584,10 @@
   <data name="AddNewSeasonClassSkillsUpdatePlugIn_Description" xml:space="preserve">
     <value>This update adds the attack skills of the classes grow lancer, rune wizard and illusion knight with their skill books, and lets these classes use the season 6 skills and skill books which they can learn as well. Existing skills and items with the same numbers are left unchanged.</value>
   </data>
+  <data name="AddNewSeasonClassQuestsUpdatePlugIn_Name" xml:space="preserve">
+    <value>Add class evolution quests of grow lancer, rune wizard and illusion knight</value>
+  </data>
+  <data name="AddNewSeasonClassQuestsUpdatePlugIn_Description" xml:space="preserve">
+    <value>This update adds the quests of Priestess Sebina (second class, level 150) and Marlon (hero status, level 220) for the classes grow lancer, rune wizard and illusion knight. The quests of Apostle Devin for the third class apply to these classes already.</value>
+  </data>
 </root>

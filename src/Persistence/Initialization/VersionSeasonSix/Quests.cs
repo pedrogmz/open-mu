@@ -16,7 +16,7 @@ using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Items;
 /// <summary>
 /// Data Initialization for quests.
 /// </summary>
-internal class Quests : InitializerBase
+internal partial class Quests : InitializerBase
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Quests"/> class.
@@ -55,6 +55,7 @@ internal class Quests : InitializerBase
         this.InfiltrationOfBarracksOfBallgass();
         this.IntoTheDarknessZone();
 
+        this.CreateNewSeasonClassQuests();
         this.CreateNewQuests();
     }
 
