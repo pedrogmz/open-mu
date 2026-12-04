@@ -548,4 +548,10 @@
   <data name="AddNewSeasonClassesUpdatePlugIn_Description" xml:space="preserve">
     <value>This update adds the character classes grow lancer, rune wizard and illusion knight with their evolutions, start stats and stat formulas. Their skills, items, master skill trees and quests are not added yet. Existing classes with the same numbers are left unchanged.</value>
   </data>
+  <data name="AddNewSeasonClassItemsUpdatePlugIn_Name" xml:space="preserve">
+    <value>Add items of grow lancer, rune wizard and illusion knight</value>
+  </data>
+  <data name="AddNewSeasonClassItemsUpdatePlugIn_Description" xml:space="preserve">
+    <value>This update adds the items of the classes grow lancer, rune wizard and illusion knight, up to their third class: their weapons, shields, armor sets with set bonuses, wings and cloaks. Items of season 6 which these classes can use as well, like rings, pendants and pets, get these classes. Existing items with the same numbers are left unchanged.</value>
+  </data>
 </root>

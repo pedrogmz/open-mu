@@ -5644,5 +5644,866 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("WornHorseshoe", resourceCulture);
             }
         }
+
+        /// <summary>Gets SilverBlade from the configuration name resources.</summary>
+        public static string SilverBlade {
+            get {
+                return ResourceManager.GetString("SilverBlade", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets XenoBlade from the configuration name resources.</summary>
+        public static string XenoBlade {
+            get {
+                return ResourceManager.GetString("XenoBlade", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets DragonBlade from the configuration name resources.</summary>
+        public static string DragonBlade {
+            get {
+                return ResourceManager.GetString("DragonBlade", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BloodBlade from the configuration name resources.</summary>
+        public static string BloodBlade {
+            get {
+                return ResourceManager.GetString("BloodBlade", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ElementalRuneMace from the configuration name resources.</summary>
+        public static string ElementalRuneMace {
+            get {
+                return ResourceManager.GetString("ElementalRuneMace", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ElHazardMace from the configuration name resources.</summary>
+        public static string ElHazardMace {
+            get {
+                return ResourceManager.GetString("ElHazardMace", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets FrostRuneMace from the configuration name resources.</summary>
+        public static string FrostRuneMace {
+            get {
+                return ResourceManager.GetString("FrostRuneMace", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets LightRoadRunicMace from the configuration name resources.</summary>
+        public static string LightRoadRunicMace {
+            get {
+                return ResourceManager.GetString("LightRoadRunicMace", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets LapidLance from the configuration name resources.</summary>
+        public static string LapidLance {
+            get {
+                return ResourceManager.GetString("LapidLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConmocionLance from the configuration name resources.</summary>
+        public static string ConmocionLance {
+            get {
+                return ResourceManager.GetString("ConmocionLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PlumaLance from the configuration name resources.</summary>
+        public static string PlumaLance {
+            get {
+                return ResourceManager.GetString("PlumaLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets VisLance from the configuration name resources.</summary>
+        public static string VisLance {
+            get {
+                return ResourceManager.GetString("VisLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrickleLance from the configuration name resources.</summary>
+        public static string PrickleLance {
+            get {
+                return ResourceManager.GetString("PrickleLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets AlacranLance from the configuration name resources.</summary>
+        public static string AlacranLance {
+            get {
+                return ResourceManager.GetString("AlacranLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RectuusLance from the configuration name resources.</summary>
+        public static string RectuusLance {
+            get {
+                return ResourceManager.GetString("RectuusLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RussellLightLance from the configuration name resources.</summary>
+        public static string RussellLightLance {
+            get {
+                return ResourceManager.GetString("RussellLightLance", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets LapidShield from the configuration name resources.</summary>
+        public static string LapidShield {
+            get {
+                return ResourceManager.GetString("LapidShield", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PlumaShield from the configuration name resources.</summary>
+        public static string PlumaShield {
+            get {
+                return ResourceManager.GetString("PlumaShield", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets AlacranShield from the configuration name resources.</summary>
+        public static string AlacranShield {
+            get {
+                return ResourceManager.GetString("AlacranShield", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets VisShield from the configuration name resources.</summary>
+        public static string VisShield {
+            get {
+                return ResourceManager.GetString("VisShield", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceShield from the configuration name resources.</summary>
+        public static string GraceShield {
+            get {
+                return ResourceManager.GetString("GraceShield", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantShield from the configuration name resources.</summary>
+        public static string ConstantShield {
+            get {
+                return ResourceManager.GetString("ConstantShield", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ElHazardShield from the configuration name resources.</summary>
+        public static string ElHazardShield {
+            get {
+                return ResourceManager.GetString("ElHazardShield", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustHelmet from the configuration name resources.</summary>
+        public static string RobustHelmet {
+            get {
+                return ResourceManager.GetString("RobustHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillHelmet from the configuration name resources.</summary>
+        public static string GruHillHelmet {
+            get {
+                return ResourceManager.GetString("GruHillHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieHelmet from the configuration name resources.</summary>
+        public static string PrincieHelmet {
+            get {
+                return ResourceManager.GetString("PrincieHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratHelmet from the configuration name resources.</summary>
+        public static string HiratHelmet {
+            get {
+                return ResourceManager.GetString("HiratHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateHelmet from the configuration name resources.</summary>
+        public static string SateHelmet {
+            get {
+                return ResourceManager.GetString("SateHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadHelm from the configuration name resources.</summary>
+        public static string RunePadHelm {
+            get {
+                return ResourceManager.GetString("RunePadHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkMask from the configuration name resources.</summary>
+        public static string RuneSpinkMask {
+            get {
+                return ResourceManager.GetString("RuneSpinkMask", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryHelmet from the configuration name resources.</summary>
+        public static string RuneLegendaryHelmet {
+            get {
+                return ResourceManager.GetString("RuneLegendaryHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazHood from the configuration name resources.</summary>
+        public static string KanazHood {
+            get {
+                return ResourceManager.GetString("KanazHood", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineHelmet from the configuration name resources.</summary>
+        public static string RuneDivineHelmet {
+            get {
+                return ResourceManager.GetString("RuneDivineHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightHelmet from the configuration name resources.</summary>
+        public static string RuneLightHelmet {
+            get {
+                return ResourceManager.GetString("RuneLightHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceHelm from the configuration name resources.</summary>
+        public static string GraceHelm {
+            get {
+                return ResourceManager.GetString("GraceHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantHelm from the configuration name resources.</summary>
+        public static string ConstantHelm {
+            get {
+                return ResourceManager.GetString("ConstantHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleHelmet from the configuration name resources.</summary>
+        public static string IllusionKnightScaleHelmet {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateHelmet from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateHelmet {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateHelmet from the configuration name resources.</summary>
+        public static string SteelPlateHelmet {
+            get {
+                return ResourceManager.GetString("SteelPlateHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginHelmet from the configuration name resources.</summary>
+        public static string BlackOriginHelmet {
+            get {
+                return ResourceManager.GetString("BlackOriginHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalHelmet from the configuration name resources.</summary>
+        public static string PrimalHelmet {
+            get {
+                return ResourceManager.GetString("PrimalHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexHelmet from the configuration name resources.</summary>
+        public static string ApexHelmet {
+            get {
+                return ResourceManager.GetString("ApexHelmet", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustArmor from the configuration name resources.</summary>
+        public static string RobustArmor {
+            get {
+                return ResourceManager.GetString("RobustArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmor from the configuration name resources.</summary>
+        public static string GruHillArmor {
+            get {
+                return ResourceManager.GetString("GruHillArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmor from the configuration name resources.</summary>
+        public static string PrincieArmor {
+            get {
+                return ResourceManager.GetString("PrincieArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmor from the configuration name resources.</summary>
+        public static string HiratArmor {
+            get {
+                return ResourceManager.GetString("HiratArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmor from the configuration name resources.</summary>
+        public static string SateArmor {
+            get {
+                return ResourceManager.GetString("SateArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmor from the configuration name resources.</summary>
+        public static string RunePadArmor {
+            get {
+                return ResourceManager.GetString("RunePadArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmor from the configuration name resources.</summary>
+        public static string RuneSpinkArmor {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmor from the configuration name resources.</summary>
+        public static string RuneLegendaryArmor {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmor from the configuration name resources.</summary>
+        public static string KanazArmor {
+            get {
+                return ResourceManager.GetString("KanazArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmor from the configuration name resources.</summary>
+        public static string RuneDivineArmor {
+            get {
+                return ResourceManager.GetString("RuneDivineArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmor from the configuration name resources.</summary>
+        public static string RuneLightArmor {
+            get {
+                return ResourceManager.GetString("RuneLightArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmor from the configuration name resources.</summary>
+        public static string GraceArmor {
+            get {
+                return ResourceManager.GetString("GraceArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmor from the configuration name resources.</summary>
+        public static string ConstantArmor {
+            get {
+                return ResourceManager.GetString("ConstantArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmor from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmor {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmor from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmor {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmor from the configuration name resources.</summary>
+        public static string SteelPlateArmor {
+            get {
+                return ResourceManager.GetString("SteelPlateArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmor from the configuration name resources.</summary>
+        public static string BlackOriginArmor {
+            get {
+                return ResourceManager.GetString("BlackOriginArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmor from the configuration name resources.</summary>
+        public static string PrimalArmor {
+            get {
+                return ResourceManager.GetString("PrimalArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmor from the configuration name resources.</summary>
+        public static string ApexArmor {
+            get {
+                return ResourceManager.GetString("ApexArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustPants from the configuration name resources.</summary>
+        public static string RobustPants {
+            get {
+                return ResourceManager.GetString("RobustPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillPants from the configuration name resources.</summary>
+        public static string GruHillPants {
+            get {
+                return ResourceManager.GetString("GruHillPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrinciePants from the configuration name resources.</summary>
+        public static string PrinciePants {
+            get {
+                return ResourceManager.GetString("PrinciePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratPants from the configuration name resources.</summary>
+        public static string HiratPants {
+            get {
+                return ResourceManager.GetString("HiratPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SatePants from the configuration name resources.</summary>
+        public static string SatePants {
+            get {
+                return ResourceManager.GetString("SatePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadPants from the configuration name resources.</summary>
+        public static string RunePadPants {
+            get {
+                return ResourceManager.GetString("RunePadPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkPants from the configuration name resources.</summary>
+        public static string RuneSpinkPants {
+            get {
+                return ResourceManager.GetString("RuneSpinkPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryPants from the configuration name resources.</summary>
+        public static string RuneLegendaryPants {
+            get {
+                return ResourceManager.GetString("RuneLegendaryPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazPants from the configuration name resources.</summary>
+        public static string KanazPants {
+            get {
+                return ResourceManager.GetString("KanazPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivinePants from the configuration name resources.</summary>
+        public static string RuneDivinePants {
+            get {
+                return ResourceManager.GetString("RuneDivinePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightPants from the configuration name resources.</summary>
+        public static string RuneLightPants {
+            get {
+                return ResourceManager.GetString("RuneLightPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GracePants from the configuration name resources.</summary>
+        public static string GracePants {
+            get {
+                return ResourceManager.GetString("GracePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantPants from the configuration name resources.</summary>
+        public static string ConstantPants {
+            get {
+                return ResourceManager.GetString("ConstantPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScalePants from the configuration name resources.</summary>
+        public static string IllusionKnightScalePants {
+            get {
+                return ResourceManager.GetString("IllusionKnightScalePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlatePants from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlatePants {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlatePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlatePants from the configuration name resources.</summary>
+        public static string SteelPlatePants {
+            get {
+                return ResourceManager.GetString("SteelPlatePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginPants from the configuration name resources.</summary>
+        public static string BlackOriginPants {
+            get {
+                return ResourceManager.GetString("BlackOriginPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalPants from the configuration name resources.</summary>
+        public static string PrimalPants {
+            get {
+                return ResourceManager.GetString("PrimalPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexPants from the configuration name resources.</summary>
+        public static string ApexPants {
+            get {
+                return ResourceManager.GetString("ApexPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustGloves from the configuration name resources.</summary>
+        public static string RobustGloves {
+            get {
+                return ResourceManager.GetString("RobustGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillGloves from the configuration name resources.</summary>
+        public static string GruHillGloves {
+            get {
+                return ResourceManager.GetString("GruHillGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieGloves from the configuration name resources.</summary>
+        public static string PrincieGloves {
+            get {
+                return ResourceManager.GetString("PrincieGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratGloves from the configuration name resources.</summary>
+        public static string HiratGloves {
+            get {
+                return ResourceManager.GetString("HiratGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateGloves from the configuration name resources.</summary>
+        public static string SateGloves {
+            get {
+                return ResourceManager.GetString("SateGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadGloves from the configuration name resources.</summary>
+        public static string RunePadGloves {
+            get {
+                return ResourceManager.GetString("RunePadGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkGloves from the configuration name resources.</summary>
+        public static string RuneSpinkGloves {
+            get {
+                return ResourceManager.GetString("RuneSpinkGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryGloves from the configuration name resources.</summary>
+        public static string RuneLegendaryGloves {
+            get {
+                return ResourceManager.GetString("RuneLegendaryGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazGloves from the configuration name resources.</summary>
+        public static string KanazGloves {
+            get {
+                return ResourceManager.GetString("KanazGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineGloves from the configuration name resources.</summary>
+        public static string RuneDivineGloves {
+            get {
+                return ResourceManager.GetString("RuneDivineGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightGloves from the configuration name resources.</summary>
+        public static string RuneLightGloves {
+            get {
+                return ResourceManager.GetString("RuneLightGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceGloves from the configuration name resources.</summary>
+        public static string GraceGloves {
+            get {
+                return ResourceManager.GetString("GraceGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantGloves from the configuration name resources.</summary>
+        public static string ConstantGloves {
+            get {
+                return ResourceManager.GetString("ConstantGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleGloves from the configuration name resources.</summary>
+        public static string IllusionKnightScaleGloves {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateGloves from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateGloves {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateGloves from the configuration name resources.</summary>
+        public static string SteelPlateGloves {
+            get {
+                return ResourceManager.GetString("SteelPlateGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginGloves from the configuration name resources.</summary>
+        public static string BlackOriginGloves {
+            get {
+                return ResourceManager.GetString("BlackOriginGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalGloves from the configuration name resources.</summary>
+        public static string PrimalGloves {
+            get {
+                return ResourceManager.GetString("PrimalGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexGloves from the configuration name resources.</summary>
+        public static string ApexGloves {
+            get {
+                return ResourceManager.GetString("ApexGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustBoots from the configuration name resources.</summary>
+        public static string RobustBoots {
+            get {
+                return ResourceManager.GetString("RobustBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillBoots from the configuration name resources.</summary>
+        public static string GruHillBoots {
+            get {
+                return ResourceManager.GetString("GruHillBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieBoots from the configuration name resources.</summary>
+        public static string PrincieBoots {
+            get {
+                return ResourceManager.GetString("PrincieBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratBoots from the configuration name resources.</summary>
+        public static string HiratBoots {
+            get {
+                return ResourceManager.GetString("HiratBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateBoots from the configuration name resources.</summary>
+        public static string SateBoots {
+            get {
+                return ResourceManager.GetString("SateBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadBoots from the configuration name resources.</summary>
+        public static string RunePadBoots {
+            get {
+                return ResourceManager.GetString("RunePadBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkBoots from the configuration name resources.</summary>
+        public static string RuneSpinkBoots {
+            get {
+                return ResourceManager.GetString("RuneSpinkBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryBoots from the configuration name resources.</summary>
+        public static string RuneLegendaryBoots {
+            get {
+                return ResourceManager.GetString("RuneLegendaryBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazBoots from the configuration name resources.</summary>
+        public static string KanazBoots {
+            get {
+                return ResourceManager.GetString("KanazBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineBoots from the configuration name resources.</summary>
+        public static string RuneDivineBoots {
+            get {
+                return ResourceManager.GetString("RuneDivineBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightBoots from the configuration name resources.</summary>
+        public static string RuneLightBoots {
+            get {
+                return ResourceManager.GetString("RuneLightBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceBoots from the configuration name resources.</summary>
+        public static string GraceBoots {
+            get {
+                return ResourceManager.GetString("GraceBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantBoots from the configuration name resources.</summary>
+        public static string ConstantBoots {
+            get {
+                return ResourceManager.GetString("ConstantBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleBoots from the configuration name resources.</summary>
+        public static string IllusionKnightScaleBoots {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateBoots from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateBoots {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateBoots from the configuration name resources.</summary>
+        public static string SteelPlateBoots {
+            get {
+                return ResourceManager.GetString("SteelPlateBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginBoots from the configuration name resources.</summary>
+        public static string BlackOriginBoots {
+            get {
+                return ResourceManager.GetString("BlackOriginBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalBoots from the configuration name resources.</summary>
+        public static string PrimalBoots {
+            get {
+                return ResourceManager.GetString("PrimalBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexBoots from the configuration name resources.</summary>
+        public static string ApexBoots {
+            get {
+                return ResourceManager.GetString("ApexBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IronCloak from the configuration name resources.</summary>
+        public static string IronCloak {
+            get {
+                return ResourceManager.GetString("IronCloak", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackCloak from the configuration name resources.</summary>
+        public static string BlackCloak {
+            get {
+                return ResourceManager.GetString("BlackCloak", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CloakOfLimit from the configuration name resources.</summary>
+        public static string CloakOfLimit {
+            get {
+                return ResourceManager.GetString("CloakOfLimit", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CloakOfTranscendence from the configuration name resources.</summary>
+        public static string CloakOfTranscendence {
+            get {
+                return ResourceManager.GetString("CloakOfTranscendence", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WingsOfDisillusion from the configuration name resources.</summary>
+        public static string WingsOfDisillusion {
+            get {
+                return ResourceManager.GetString("WingsOfDisillusion", resourceCulture);
+            }
+        }
     }
 }

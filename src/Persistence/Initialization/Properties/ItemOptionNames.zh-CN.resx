@@ -363,4 +363,19 @@
   <data name="ChamerAncientSet" xml:space="preserve">
     <value>卡默套装属性</value>
   </data>
+  <data name="IronCloakOptions" xml:space="preserve">
+    <value>钢铁披风属性</value>
+  </data>
+  <data name="BlackCloakOptions" xml:space="preserve">
+    <value>漆黑披风属性</value>
+  </data>
+  <data name="CloakOfLimitOptions" xml:space="preserve">
+    <value>极限披风属性</value>
+  </data>
+  <data name="CloakOfTranscendenceOptions" xml:space="preserve">
+    <value>超越披风属性</value>
+  </data>
+  <data name="WingsOfDisillusionOptions" xml:space="preserve">
+    <value>幻灭之翼属性</value>
+  </data>
 </root>

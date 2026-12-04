@@ -2412,4 +2412,373 @@
   <data name="WornHorseshoe" xml:space="preserve">
     <value>破旧的马蹄铁</value>
   </data>
+  <data name="SilverBlade" xml:space="preserve">
+    <value>白银之刃</value>
+  </data>
+  <data name="XenoBlade" xml:space="preserve">
+    <value>异界之刃</value>
+  </data>
+  <data name="DragonBlade" xml:space="preserve">
+    <value>飞龙之刃</value>
+  </data>
+  <data name="BloodBlade" xml:space="preserve">
+    <value>鲜血之刃</value>
+  </data>
+  <data name="ElementalRuneMace" xml:space="preserve">
+    <value>元素符文锤</value>
+  </data>
+  <data name="ElHazardMace" xml:space="preserve">
+    <value>艾尔哈扎德锤</value>
+  </data>
+  <data name="FrostRuneMace" xml:space="preserve">
+    <value>冰霜符文锤</value>
+  </data>
+  <data name="LightRoadRunicMace" xml:space="preserve">
+    <value>光之路符文锤</value>
+  </data>
+  <data name="LapidLance" xml:space="preserve">
+    <value>拉皮德长枪</value>
+  </data>
+  <data name="ConmocionLance" xml:space="preserve">
+    <value>震荡长枪</value>
+  </data>
+  <data name="PlumaLance" xml:space="preserve">
+    <value>羽之长枪</value>
+  </data>
+  <data name="VisLance" xml:space="preserve">
+    <value>维斯长枪</value>
+  </data>
+  <data name="PrickleLance" xml:space="preserve">
+    <value>荆棘长枪</value>
+  </data>
+  <data name="AlacranLance" xml:space="preserve">
+    <value>天蝎长枪</value>
+  </data>
+  <data name="RectuusLance" xml:space="preserve">
+    <value>雷克图斯长枪</value>
+  </data>
+  <data name="RussellLightLance" xml:space="preserve">
+    <value>罗素之光长枪</value>
+  </data>
+  <data name="LapidShield" xml:space="preserve">
+    <value>拉皮德盾</value>
+  </data>
+  <data name="PlumaShield" xml:space="preserve">
+    <value>羽之盾</value>
+  </data>
+  <data name="AlacranShield" xml:space="preserve">
+    <value>天蝎盾</value>
+  </data>
+  <data name="VisShield" xml:space="preserve">
+    <value>维斯盾</value>
+  </data>
+  <data name="GraceShield" xml:space="preserve">
+    <value>恩典盾</value>
+  </data>
+  <data name="ConstantShield" xml:space="preserve">
+    <value>恒久盾</value>
+  </data>
+  <data name="ElHazardShield" xml:space="preserve">
+    <value>艾尔哈扎德盾</value>
+  </data>
+  <data name="RobustHelmet" xml:space="preserve">
+    <value>坚韧盔</value>
+  </data>
+  <data name="GruHillHelmet" xml:space="preserve">
+    <value>格鲁山盔</value>
+  </data>
+  <data name="PrincieHelmet" xml:space="preserve">
+    <value>普林希盔</value>
+  </data>
+  <data name="HiratHelmet" xml:space="preserve">
+    <value>希拉特盔</value>
+  </data>
+  <data name="SateHelmet" xml:space="preserve">
+    <value>萨特盔</value>
+  </data>
+  <data name="RunePadHelm" xml:space="preserve">
+    <value>符文布盔</value>
+  </data>
+  <data name="RuneSpinkMask" xml:space="preserve">
+    <value>符文狮身面具</value>
+  </data>
+  <data name="RuneLegendaryHelmet" xml:space="preserve">
+    <value>符文传说盔</value>
+  </data>
+  <data name="KanazHood" xml:space="preserve">
+    <value>卡纳兹兜帽</value>
+  </data>
+  <data name="RuneDivineHelmet" xml:space="preserve">
+    <value>符文神圣盔</value>
+  </data>
+  <data name="RuneLightHelmet" xml:space="preserve">
+    <value>符文之光盔</value>
+  </data>
+  <data name="GraceHelm" xml:space="preserve">
+    <value>恩典盔</value>
+  </data>
+  <data name="ConstantHelm" xml:space="preserve">
+    <value>恒久盔</value>
+  </data>
+  <data name="IllusionKnightScaleHelmet" xml:space="preserve">
+    <value>幻影骑士鳞甲盔</value>
+  </data>
+  <data name="IllusionKnightIronPlateHelmet" xml:space="preserve">
+    <value>幻影骑士铁板盔</value>
+  </data>
+  <data name="SteelPlateHelmet" xml:space="preserve">
+    <value>钢板盔</value>
+  </data>
+  <data name="BlackOriginHelmet" xml:space="preserve">
+    <value>黑色起源盔</value>
+  </data>
+  <data name="PrimalHelmet" xml:space="preserve">
+    <value>原初盔</value>
+  </data>
+  <data name="ApexHelmet" xml:space="preserve">
+    <value>巅峰盔</value>
+  </data>
+  <data name="RobustArmor" xml:space="preserve">
+    <value>坚韧铠</value>
+  </data>
+  <data name="GruHillArmor" xml:space="preserve">
+    <value>格鲁山铠</value>
+  </data>
+  <data name="PrincieArmor" xml:space="preserve">
+    <value>普林希铠</value>
+  </data>
+  <data name="HiratArmor" xml:space="preserve">
+    <value>希拉特铠</value>
+  </data>
+  <data name="SateArmor" xml:space="preserve">
+    <value>萨特铠</value>
+  </data>
+  <data name="RunePadArmor" xml:space="preserve">
+    <value>符文布铠</value>
+  </data>
+  <data name="RuneSpinkArmor" xml:space="preserve">
+    <value>符文狮身铠</value>
+  </data>
+  <data name="RuneLegendaryArmor" xml:space="preserve">
+    <value>符文传说铠</value>
+  </data>
+  <data name="KanazArmor" xml:space="preserve">
+    <value>卡纳兹铠</value>
+  </data>
+  <data name="RuneDivineArmor" xml:space="preserve">
+    <value>符文神圣铠</value>
+  </data>
+  <data name="RuneLightArmor" xml:space="preserve">
+    <value>符文之光铠</value>
+  </data>
+  <data name="GraceArmor" xml:space="preserve">
+    <value>恩典铠</value>
+  </data>
+  <data name="ConstantArmor" xml:space="preserve">
+    <value>恒久铠</value>
+  </data>
+  <data name="IllusionKnightScaleArmor" xml:space="preserve">
+    <value>幻影骑士鳞甲铠</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmor" xml:space="preserve">
+    <value>幻影骑士铁板铠</value>
+  </data>
+  <data name="SteelPlateArmor" xml:space="preserve">
+    <value>钢板铠</value>
+  </data>
+  <data name="BlackOriginArmor" xml:space="preserve">
+    <value>黑色起源铠</value>
+  </data>
+  <data name="PrimalArmor" xml:space="preserve">
+    <value>原初铠</value>
+  </data>
+  <data name="ApexArmor" xml:space="preserve">
+    <value>巅峰铠</value>
+  </data>
+  <data name="RobustPants" xml:space="preserve">
+    <value>坚韧护腿</value>
+  </data>
+  <data name="GruHillPants" xml:space="preserve">
+    <value>格鲁山护腿</value>
+  </data>
+  <data name="PrinciePants" xml:space="preserve">
+    <value>普林希护腿</value>
+  </data>
+  <data name="HiratPants" xml:space="preserve">
+    <value>希拉特护腿</value>
+  </data>
+  <data name="SatePants" xml:space="preserve">
+    <value>萨特护腿</value>
+  </data>
+  <data name="RunePadPants" xml:space="preserve">
+    <value>符文布护腿</value>
+  </data>
+  <data name="RuneSpinkPants" xml:space="preserve">
+    <value>符文狮身护腿</value>
+  </data>
+  <data name="RuneLegendaryPants" xml:space="preserve">
+    <value>符文传说护腿</value>
+  </data>
+  <data name="KanazPants" xml:space="preserve">
+    <value>卡纳兹护腿</value>
+  </data>
+  <data name="RuneDivinePants" xml:space="preserve">
+    <value>符文神圣护腿</value>
+  </data>
+  <data name="RuneLightPants" xml:space="preserve">
+    <value>符文之光护腿</value>
+  </data>
+  <data name="GracePants" xml:space="preserve">
+    <value>恩典护腿</value>
+  </data>
+  <data name="ConstantPants" xml:space="preserve">
+    <value>恒久护腿</value>
+  </data>
+  <data name="IllusionKnightScalePants" xml:space="preserve">
+    <value>幻影骑士鳞甲护腿</value>
+  </data>
+  <data name="IllusionKnightIronPlatePants" xml:space="preserve">
+    <value>幻影骑士铁板护腿</value>
+  </data>
+  <data name="SteelPlatePants" xml:space="preserve">
+    <value>钢板护腿</value>
+  </data>
+  <data name="BlackOriginPants" xml:space="preserve">
+    <value>黑色起源护腿</value>
+  </data>
+  <data name="PrimalPants" xml:space="preserve">
+    <value>原初护腿</value>
+  </data>
+  <data name="ApexPants" xml:space="preserve">
+    <value>巅峰护腿</value>
+  </data>
+  <data name="RobustGloves" xml:space="preserve">
+    <value>坚韧护手</value>
+  </data>
+  <data name="GruHillGloves" xml:space="preserve">
+    <value>格鲁山护手</value>
+  </data>
+  <data name="PrincieGloves" xml:space="preserve">
+    <value>普林希护手</value>
+  </data>
+  <data name="HiratGloves" xml:space="preserve">
+    <value>希拉特护手</value>
+  </data>
+  <data name="SateGloves" xml:space="preserve">
+    <value>萨特护手</value>
+  </data>
+  <data name="RunePadGloves" xml:space="preserve">
+    <value>符文布护手</value>
+  </data>
+  <data name="RuneSpinkGloves" xml:space="preserve">
+    <value>符文狮身护手</value>
+  </data>
+  <data name="RuneLegendaryGloves" xml:space="preserve">
+    <value>符文传说护手</value>
+  </data>
+  <data name="KanazGloves" xml:space="preserve">
+    <value>卡纳兹护手</value>
+  </data>
+  <data name="RuneDivineGloves" xml:space="preserve">
+    <value>符文神圣护手</value>
+  </data>
+  <data name="RuneLightGloves" xml:space="preserve">
+    <value>符文之光护手</value>
+  </data>
+  <data name="GraceGloves" xml:space="preserve">
+    <value>恩典护手</value>
+  </data>
+  <data name="ConstantGloves" xml:space="preserve">
+    <value>恒久护手</value>
+  </data>
+  <data name="IllusionKnightScaleGloves" xml:space="preserve">
+    <value>幻影骑士鳞甲护手</value>
+  </data>
+  <data name="IllusionKnightIronPlateGloves" xml:space="preserve">
+    <value>幻影骑士铁板护手</value>
+  </data>
+  <data name="SteelPlateGloves" xml:space="preserve">
+    <value>钢板护手</value>
+  </data>
+  <data name="BlackOriginGloves" xml:space="preserve">
+    <value>黑色起源护手</value>
+  </data>
+  <data name="PrimalGloves" xml:space="preserve">
+    <value>原初护手</value>
+  </data>
+  <data name="ApexGloves" xml:space="preserve">
+    <value>巅峰护手</value>
+  </data>
+  <data name="RobustBoots" xml:space="preserve">
+    <value>坚韧靴</value>
+  </data>
+  <data name="GruHillBoots" xml:space="preserve">
+    <value>格鲁山靴</value>
+  </data>
+  <data name="PrincieBoots" xml:space="preserve">
+    <value>普林希靴</value>
+  </data>
+  <data name="HiratBoots" xml:space="preserve">
+    <value>希拉特靴</value>
+  </data>
+  <data name="SateBoots" xml:space="preserve">
+    <value>萨特靴</value>
+  </data>
+  <data name="RunePadBoots" xml:space="preserve">
+    <value>符文布靴</value>
+  </data>
+  <data name="RuneSpinkBoots" xml:space="preserve">
+    <value>符文狮身靴</value>
+  </data>
+  <data name="RuneLegendaryBoots" xml:space="preserve">
+    <value>符文传说靴</value>
+  </data>
+  <data name="KanazBoots" xml:space="preserve">
+    <value>卡纳兹靴</value>
+  </data>
+  <data name="RuneDivineBoots" xml:space="preserve">
+    <value>符文神圣靴</value>
+  </data>
+  <data name="RuneLightBoots" xml:space="preserve">
+    <value>符文之光靴</value>
+  </data>
+  <data name="GraceBoots" xml:space="preserve">
+    <value>恩典靴</value>
+  </data>
+  <data name="ConstantBoots" xml:space="preserve">
+    <value>恒久靴</value>
+  </data>
+  <data name="IllusionKnightScaleBoots" xml:space="preserve">
+    <value>幻影骑士鳞甲靴</value>
+  </data>
+  <data name="IllusionKnightIronPlateBoots" xml:space="preserve">
+    <value>幻影骑士铁板靴</value>
+  </data>
+  <data name="SteelPlateBoots" xml:space="preserve">
+    <value>钢板靴</value>
+  </data>
+  <data name="BlackOriginBoots" xml:space="preserve">
+    <value>黑色起源靴</value>
+  </data>
+  <data name="PrimalBoots" xml:space="preserve">
+    <value>原初靴</value>
+  </data>
+  <data name="ApexBoots" xml:space="preserve">
+    <value>巅峰靴</value>
+  </data>
+  <data name="IronCloak" xml:space="preserve">
+    <value>钢铁披风</value>
+  </data>
+  <data name="BlackCloak" xml:space="preserve">
+    <value>漆黑披风</value>
+  </data>
+  <data name="CloakOfLimit" xml:space="preserve">
+    <value>极限披风</value>
+  </data>
+  <data name="CloakOfTranscendence" xml:space="preserve">
+    <value>超越披风</value>
+  </data>
+  <data name="WingsOfDisillusion" xml:space="preserve">
+    <value>幻灭之翼</value>
+  </data>
 </root>

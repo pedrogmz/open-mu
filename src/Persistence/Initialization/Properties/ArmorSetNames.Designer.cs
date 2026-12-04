@@ -2841,5 +2841,936 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("PhoenixSoulArmorDefenseBonusLevel15", resourceCulture);
             }
         }
+
+        /// <summary>Gets RobustArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string RobustArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("RobustArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string RobustArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("RobustArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string RobustArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("RobustArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string RobustArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("RobustArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string RobustArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("RobustArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string RobustArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("RobustArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RobustArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string RobustArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("RobustArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string GruHillArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("GruHillArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string GruHillArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("GruHillArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string GruHillArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("GruHillArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string GruHillArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("GruHillArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string GruHillArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("GruHillArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string GruHillArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("GruHillArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GruHillArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string GruHillArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("GruHillArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string PrincieArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("PrincieArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string PrincieArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("PrincieArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string PrincieArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("PrincieArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string PrincieArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("PrincieArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string PrincieArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("PrincieArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string PrincieArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("PrincieArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrincieArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string PrincieArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("PrincieArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string HiratArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("HiratArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string HiratArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("HiratArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string HiratArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("HiratArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string HiratArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("HiratArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string HiratArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("HiratArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string HiratArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("HiratArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HiratArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string HiratArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("HiratArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string SateArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("SateArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string SateArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("SateArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string SateArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("SateArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string SateArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("SateArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string SateArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("SateArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string SateArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("SateArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SateArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string SateArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("SateArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string RunePadArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("RunePadArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string RunePadArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("RunePadArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string RunePadArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("RunePadArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string RunePadArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("RunePadArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string RunePadArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("RunePadArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string RunePadArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("RunePadArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePadArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string RunePadArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("RunePadArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string RuneSpinkArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string RuneSpinkArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string RuneSpinkArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string RuneSpinkArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string RuneSpinkArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string RuneSpinkArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneSpinkArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string RuneSpinkArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("RuneSpinkArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string RuneLegendaryArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string RuneLegendaryArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string RuneLegendaryArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string RuneLegendaryArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string RuneLegendaryArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string RuneLegendaryArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLegendaryArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string RuneLegendaryArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("RuneLegendaryArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string KanazArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("KanazArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string KanazArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("KanazArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string KanazArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("KanazArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string KanazArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("KanazArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string KanazArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("KanazArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string KanazArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("KanazArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets KanazArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string KanazArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("KanazArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string RuneDivineArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("RuneDivineArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string RuneDivineArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("RuneDivineArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string RuneDivineArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("RuneDivineArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string RuneDivineArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("RuneDivineArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string RuneDivineArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("RuneDivineArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string RuneDivineArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("RuneDivineArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneDivineArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string RuneDivineArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("RuneDivineArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string RuneLightArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("RuneLightArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string RuneLightArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("RuneLightArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string RuneLightArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("RuneLightArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string RuneLightArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("RuneLightArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string RuneLightArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("RuneLightArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string RuneLightArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("RuneLightArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RuneLightArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string RuneLightArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("RuneLightArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string GraceArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("GraceArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string GraceArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("GraceArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string GraceArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("GraceArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string GraceArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("GraceArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string GraceArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("GraceArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string GraceArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("GraceArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets GraceArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string GraceArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("GraceArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string ConstantArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("ConstantArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string ConstantArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("ConstantArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string ConstantArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("ConstantArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string ConstantArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("ConstantArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string ConstantArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("ConstantArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string ConstantArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("ConstantArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ConstantArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string ConstantArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("ConstantArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightScaleArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string IllusionKnightScaleArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("IllusionKnightScaleArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets IllusionKnightIronPlateArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string IllusionKnightIronPlateArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("IllusionKnightIronPlateArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string SteelPlateArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("SteelPlateArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string SteelPlateArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("SteelPlateArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string SteelPlateArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("SteelPlateArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string SteelPlateArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("SteelPlateArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string SteelPlateArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("SteelPlateArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string SteelPlateArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("SteelPlateArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SteelPlateArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string SteelPlateArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("SteelPlateArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string BlackOriginArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("BlackOriginArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string BlackOriginArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("BlackOriginArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string BlackOriginArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("BlackOriginArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string BlackOriginArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("BlackOriginArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string BlackOriginArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("BlackOriginArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string BlackOriginArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("BlackOriginArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BlackOriginArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string BlackOriginArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("BlackOriginArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string PrimalArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("PrimalArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string PrimalArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("PrimalArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string PrimalArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("PrimalArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string PrimalArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("PrimalArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string PrimalArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("PrimalArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string PrimalArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("PrimalArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PrimalArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string PrimalArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("PrimalArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmorDefenseRateBonus from the configuration name resources.</summary>
+        public static string ApexArmorDefenseRateBonus {
+            get {
+                return ResourceManager.GetString("ApexArmorDefenseRateBonus", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmorDefenseBonusLevel10 from the configuration name resources.</summary>
+        public static string ApexArmorDefenseBonusLevel10 {
+            get {
+                return ResourceManager.GetString("ApexArmorDefenseBonusLevel10", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmorDefenseBonusLevel11 from the configuration name resources.</summary>
+        public static string ApexArmorDefenseBonusLevel11 {
+            get {
+                return ResourceManager.GetString("ApexArmorDefenseBonusLevel11", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmorDefenseBonusLevel12 from the configuration name resources.</summary>
+        public static string ApexArmorDefenseBonusLevel12 {
+            get {
+                return ResourceManager.GetString("ApexArmorDefenseBonusLevel12", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmorDefenseBonusLevel13 from the configuration name resources.</summary>
+        public static string ApexArmorDefenseBonusLevel13 {
+            get {
+                return ResourceManager.GetString("ApexArmorDefenseBonusLevel13", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmorDefenseBonusLevel14 from the configuration name resources.</summary>
+        public static string ApexArmorDefenseBonusLevel14 {
+            get {
+                return ResourceManager.GetString("ApexArmorDefenseBonusLevel14", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ApexArmorDefenseBonusLevel15 from the configuration name resources.</summary>
+        public static string ApexArmorDefenseBonusLevel15 {
+            get {
+                return ResourceManager.GetString("ApexArmorDefenseBonusLevel15", resourceCulture);
+            }
+        }
     }
 }

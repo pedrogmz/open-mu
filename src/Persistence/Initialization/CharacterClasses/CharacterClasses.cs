@@ -16,8 +16,12 @@ public enum CharacterClasses : long
     None = 0,
 
     /// <summary>
-    /// All of the classes.
+    /// All of the classes of season 6.
     /// </summary>
+    /// <remarks>
+    /// The classes of later seasons (grow lancer, rune wizard and illusion knight) are not part of it, so that items
+    /// and skills of season 6 don't get them by accident. They get their items in <see cref="VersionSeasonSix.Items.NewSeasonClassItems"/>.
+    /// </remarks>
     All = 0xFFFFFFFF,
 
     /// <summary>
@@ -111,6 +115,51 @@ public enum CharacterClasses : long
     FistMaster = 0b0010_0000_0000_0000_0000_0000_0000,
 
     /// <summary>
+    /// The grow lancer.
+    /// </summary>
+    GrowLancer = 1L << 32,
+
+    /// <summary>
+    /// The mirage lancer.
+    /// </summary>
+    MirageLancer = 1L << 33,
+
+    /// <summary>
+    /// The shining lancer.
+    /// </summary>
+    ShiningLancer = 1L << 34,
+
+    /// <summary>
+    /// The rune wizard.
+    /// </summary>
+    RuneWizard = 1L << 36,
+
+    /// <summary>
+    /// The rune spell master.
+    /// </summary>
+    RuneSpellMaster = 1L << 37,
+
+    /// <summary>
+    /// The grand rune master.
+    /// </summary>
+    GrandRuneMaster = 1L << 38,
+
+    /// <summary>
+    /// The illusion knight.
+    /// </summary>
+    IllusionKnight = 1L << 40,
+
+    /// <summary>
+    /// The mirage knight.
+    /// </summary>
+    MirageKnight = 1L << 41,
+
+    /// <summary>
+    /// The illusion master.
+    /// </summary>
+    IllusionMaster = 1L << 42,
+
+    /// <summary>
     /// All wizards.
     /// </summary>
     AllWizards = DarkWizard | SoulMaster | GrandMaster,
@@ -144,6 +193,36 @@ public enum CharacterClasses : long
     /// All fighters.
     /// </summary>
     AllFighters = RageFighter | FistMaster,
+
+    /// <summary>
+    /// All grow lancers.
+    /// </summary>
+    AllGrowLancers = GrowLancer | MirageLancer | ShiningLancer,
+
+    /// <summary>
+    /// All rune wizards.
+    /// </summary>
+    AllRuneWizards = RuneWizard | RuneSpellMaster | GrandRuneMaster,
+
+    /// <summary>
+    /// All illusion knights.
+    /// </summary>
+    AllIllusionKnights = IllusionKnight | MirageKnight | IllusionMaster,
+
+    /// <summary>
+    /// The mirage lancer and shining lancer.
+    /// </summary>
+    MirageLancerAndShiningLancer = MirageLancer | ShiningLancer,
+
+    /// <summary>
+    /// The rune spell master and grand rune master.
+    /// </summary>
+    RuneSpellMasterAndGrandRuneMaster = RuneSpellMaster | GrandRuneMaster,
+
+    /// <summary>
+    /// The mirage knight and illusion master.
+    /// </summary>
+    MirageKnightAndIllusionMaster = MirageKnight | IllusionMaster,
 
     /// <summary>
     /// All magicians (wizards and magic gladiators).

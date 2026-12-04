@@ -2412,4 +2412,373 @@
   <data name="WornHorseshoe" xml:space="preserve">
     <value>Worn Horseshoe</value>
   </data>
+  <data name="SilverBlade" xml:space="preserve">
+    <value>Silver Blade</value>
+  </data>
+  <data name="XenoBlade" xml:space="preserve">
+    <value>Xeno Blade</value>
+  </data>
+  <data name="DragonBlade" xml:space="preserve">
+    <value>Dragon Blade</value>
+  </data>
+  <data name="BloodBlade" xml:space="preserve">
+    <value>Blood Blade</value>
+  </data>
+  <data name="ElementalRuneMace" xml:space="preserve">
+    <value>Elemental Rune Mace</value>
+  </data>
+  <data name="ElHazardMace" xml:space="preserve">
+    <value>El Hazard Mace</value>
+  </data>
+  <data name="FrostRuneMace" xml:space="preserve">
+    <value>Frost Rune Mace</value>
+  </data>
+  <data name="LightRoadRunicMace" xml:space="preserve">
+    <value>Light Road Runic Mace</value>
+  </data>
+  <data name="LapidLance" xml:space="preserve">
+    <value>Lapid Lance</value>
+  </data>
+  <data name="ConmocionLance" xml:space="preserve">
+    <value>Conmocion Lance</value>
+  </data>
+  <data name="PlumaLance" xml:space="preserve">
+    <value>Pluma Lance</value>
+  </data>
+  <data name="VisLance" xml:space="preserve">
+    <value>Vis Lance</value>
+  </data>
+  <data name="PrickleLance" xml:space="preserve">
+    <value>Prickle Lance</value>
+  </data>
+  <data name="AlacranLance" xml:space="preserve">
+    <value>Alacran Lance</value>
+  </data>
+  <data name="RectuusLance" xml:space="preserve">
+    <value>Rectuus Lance</value>
+  </data>
+  <data name="RussellLightLance" xml:space="preserve">
+    <value>Russell Light Lance</value>
+  </data>
+  <data name="LapidShield" xml:space="preserve">
+    <value>Lapid Shield</value>
+  </data>
+  <data name="PlumaShield" xml:space="preserve">
+    <value>Pluma Shield</value>
+  </data>
+  <data name="AlacranShield" xml:space="preserve">
+    <value>Alacran Shield</value>
+  </data>
+  <data name="VisShield" xml:space="preserve">
+    <value>Vis Shield</value>
+  </data>
+  <data name="GraceShield" xml:space="preserve">
+    <value>Grace Shield</value>
+  </data>
+  <data name="ConstantShield" xml:space="preserve">
+    <value>Constant Shield</value>
+  </data>
+  <data name="ElHazardShield" xml:space="preserve">
+    <value>El Hazard Shield</value>
+  </data>
+  <data name="RobustHelmet" xml:space="preserve">
+    <value>Robust Helmet</value>
+  </data>
+  <data name="GruHillHelmet" xml:space="preserve">
+    <value>Gru Hill Helmet</value>
+  </data>
+  <data name="PrincieHelmet" xml:space="preserve">
+    <value>Princie Helmet</value>
+  </data>
+  <data name="HiratHelmet" xml:space="preserve">
+    <value>Hirat Helmet</value>
+  </data>
+  <data name="SateHelmet" xml:space="preserve">
+    <value>Sate Helmet</value>
+  </data>
+  <data name="RunePadHelm" xml:space="preserve">
+    <value>Rune Pad Helm</value>
+  </data>
+  <data name="RuneSpinkMask" xml:space="preserve">
+    <value>Rune Spink Mask</value>
+  </data>
+  <data name="RuneLegendaryHelmet" xml:space="preserve">
+    <value>Rune Legendary Helmet</value>
+  </data>
+  <data name="KanazHood" xml:space="preserve">
+    <value>Kanaz Hood</value>
+  </data>
+  <data name="RuneDivineHelmet" xml:space="preserve">
+    <value>Rune Divine Helmet</value>
+  </data>
+  <data name="RuneLightHelmet" xml:space="preserve">
+    <value>Rune Light Helmet</value>
+  </data>
+  <data name="GraceHelm" xml:space="preserve">
+    <value>Grace Helm</value>
+  </data>
+  <data name="ConstantHelm" xml:space="preserve">
+    <value>Constant Helm</value>
+  </data>
+  <data name="IllusionKnightScaleHelmet" xml:space="preserve">
+    <value>Illusion Knight Scale Helmet</value>
+  </data>
+  <data name="IllusionKnightIronPlateHelmet" xml:space="preserve">
+    <value>Illusion Knight Iron Plate Helmet</value>
+  </data>
+  <data name="SteelPlateHelmet" xml:space="preserve">
+    <value>Steel Plate Helmet</value>
+  </data>
+  <data name="BlackOriginHelmet" xml:space="preserve">
+    <value>Black Origin Helmet</value>
+  </data>
+  <data name="PrimalHelmet" xml:space="preserve">
+    <value>Primal Helmet</value>
+  </data>
+  <data name="ApexHelmet" xml:space="preserve">
+    <value>Apex Helmet</value>
+  </data>
+  <data name="RobustArmor" xml:space="preserve">
+    <value>Robust Armor</value>
+  </data>
+  <data name="GruHillArmor" xml:space="preserve">
+    <value>Gru Hill Armor</value>
+  </data>
+  <data name="PrincieArmor" xml:space="preserve">
+    <value>Princie Armor</value>
+  </data>
+  <data name="HiratArmor" xml:space="preserve">
+    <value>Hirat Armor</value>
+  </data>
+  <data name="SateArmor" xml:space="preserve">
+    <value>Sate Armor</value>
+  </data>
+  <data name="RunePadArmor" xml:space="preserve">
+    <value>Rune Pad Armor</value>
+  </data>
+  <data name="RuneSpinkArmor" xml:space="preserve">
+    <value>Rune Spink Armor</value>
+  </data>
+  <data name="RuneLegendaryArmor" xml:space="preserve">
+    <value>Rune Legendary Armor</value>
+  </data>
+  <data name="KanazArmor" xml:space="preserve">
+    <value>Kanaz Armor</value>
+  </data>
+  <data name="RuneDivineArmor" xml:space="preserve">
+    <value>Rune Divine Armor</value>
+  </data>
+  <data name="RuneLightArmor" xml:space="preserve">
+    <value>Rune Light Armor</value>
+  </data>
+  <data name="GraceArmor" xml:space="preserve">
+    <value>Grace Armor</value>
+  </data>
+  <data name="ConstantArmor" xml:space="preserve">
+    <value>Constant Armor</value>
+  </data>
+  <data name="IllusionKnightScaleArmor" xml:space="preserve">
+    <value>Illusion Knight Scale Armor</value>
+  </data>
+  <data name="IllusionKnightIronPlateArmor" xml:space="preserve">
+    <value>Illusion Knight Iron Plate Armor</value>
+  </data>
+  <data name="SteelPlateArmor" xml:space="preserve">
+    <value>Steel Plate Armor</value>
+  </data>
+  <data name="BlackOriginArmor" xml:space="preserve">
+    <value>Black Origin Armor</value>
+  </data>
+  <data name="PrimalArmor" xml:space="preserve">
+    <value>Primal Armor</value>
+  </data>
+  <data name="ApexArmor" xml:space="preserve">
+    <value>Apex Armor</value>
+  </data>
+  <data name="RobustPants" xml:space="preserve">
+    <value>Robust Pants</value>
+  </data>
+  <data name="GruHillPants" xml:space="preserve">
+    <value>Gru Hill Pants</value>
+  </data>
+  <data name="PrinciePants" xml:space="preserve">
+    <value>Princie Pants</value>
+  </data>
+  <data name="HiratPants" xml:space="preserve">
+    <value>Hirat Pants</value>
+  </data>
+  <data name="SatePants" xml:space="preserve">
+    <value>Sate Pants</value>
+  </data>
+  <data name="RunePadPants" xml:space="preserve">
+    <value>Rune Pad Pants</value>
+  </data>
+  <data name="RuneSpinkPants" xml:space="preserve">
+    <value>Rune Spink Pants</value>
+  </data>
+  <data name="RuneLegendaryPants" xml:space="preserve">
+    <value>Rune Legendary Pants</value>
+  </data>
+  <data name="KanazPants" xml:space="preserve">
+    <value>Kanaz Pants</value>
+  </data>
+  <data name="RuneDivinePants" xml:space="preserve">
+    <value>Rune Divine Pants</value>
+  </data>
+  <data name="RuneLightPants" xml:space="preserve">
+    <value>Rune Light Pants</value>
+  </data>
+  <data name="GracePants" xml:space="preserve">
+    <value>Grace Pants</value>
+  </data>
+  <data name="ConstantPants" xml:space="preserve">
+    <value>Constant Pants</value>
+  </data>
+  <data name="IllusionKnightScalePants" xml:space="preserve">
+    <value>Illusion Knight Scale Pants</value>
+  </data>
+  <data name="IllusionKnightIronPlatePants" xml:space="preserve">
+    <value>Illusion Knight Iron Plate Pants</value>
+  </data>
+  <data name="SteelPlatePants" xml:space="preserve">
+    <value>Steel Plate Pants</value>
+  </data>
+  <data name="BlackOriginPants" xml:space="preserve">
+    <value>Black Origin Pants</value>
+  </data>
+  <data name="PrimalPants" xml:space="preserve">
+    <value>Primal Pants</value>
+  </data>
+  <data name="ApexPants" xml:space="preserve">
+    <value>Apex Pants</value>
+  </data>
+  <data name="RobustGloves" xml:space="preserve">
+    <value>Robust Gloves</value>
+  </data>
+  <data name="GruHillGloves" xml:space="preserve">
+    <value>Gru Hill Gloves</value>
+  </data>
+  <data name="PrincieGloves" xml:space="preserve">
+    <value>Princie Gloves</value>
+  </data>
+  <data name="HiratGloves" xml:space="preserve">
+    <value>Hirat Gloves</value>
+  </data>
+  <data name="SateGloves" xml:space="preserve">
+    <value>Sate Gloves</value>
+  </data>
+  <data name="RunePadGloves" xml:space="preserve">
+    <value>Rune Pad Gloves</value>
+  </data>
+  <data name="RuneSpinkGloves" xml:space="preserve">
+    <value>Rune Spink Gloves</value>
+  </data>
+  <data name="RuneLegendaryGloves" xml:space="preserve">
+    <value>Rune Legendary Gloves</value>
+  </data>
+  <data name="KanazGloves" xml:space="preserve">
+    <value>Kanaz Gloves</value>
+  </data>
+  <data name="RuneDivineGloves" xml:space="preserve">
+    <value>Rune Divine Gloves</value>
+  </data>
+  <data name="RuneLightGloves" xml:space="preserve">
+    <value>Rune Light Gloves</value>
+  </data>
+  <data name="GraceGloves" xml:space="preserve">
+    <value>Grace Gloves</value>
+  </data>
+  <data name="ConstantGloves" xml:space="preserve">
+    <value>Constant Gloves</value>
+  </data>
+  <data name="IllusionKnightScaleGloves" xml:space="preserve">
+    <value>Illusion Knight Scale Gloves</value>
+  </data>
+  <data name="IllusionKnightIronPlateGloves" xml:space="preserve">
+    <value>Illusion Knight Iron Plate Gloves</value>
+  </data>
+  <data name="SteelPlateGloves" xml:space="preserve">
+    <value>Steel Plate Gloves</value>
+  </data>
+  <data name="BlackOriginGloves" xml:space="preserve">
+    <value>Black Origin Gloves</value>
+  </data>
+  <data name="PrimalGloves" xml:space="preserve">
+    <value>Primal Gloves</value>
+  </data>
+  <data name="ApexGloves" xml:space="preserve">
+    <value>Apex Gloves</value>
+  </data>
+  <data name="RobustBoots" xml:space="preserve">
+    <value>Robust Boots</value>
+  </data>
+  <data name="GruHillBoots" xml:space="preserve">
+    <value>Gru Hill Boots</value>
+  </data>
+  <data name="PrincieBoots" xml:space="preserve">
+    <value>Princie Boots</value>
+  </data>
+  <data name="HiratBoots" xml:space="preserve">
+    <value>Hirat Boots</value>
+  </data>
+  <data name="SateBoots" xml:space="preserve">
+    <value>Sate Boots</value>
+  </data>
+  <data name="RunePadBoots" xml:space="preserve">
+    <value>Rune Pad Boots</value>
+  </data>
+  <data name="RuneSpinkBoots" xml:space="preserve">
+    <value>Rune Spink Boots</value>
+  </data>
+  <data name="RuneLegendaryBoots" xml:space="preserve">
+    <value>Rune Legendary Boots</value>
+  </data>
+  <data name="KanazBoots" xml:space="preserve">
+    <value>Kanaz Boots</value>
+  </data>
+  <data name="RuneDivineBoots" xml:space="preserve">
+    <value>Rune Divine Boots</value>
+  </data>
+  <data name="RuneLightBoots" xml:space="preserve">
+    <value>Rune Light Boots</value>
+  </data>
+  <data name="GraceBoots" xml:space="preserve">
+    <value>Grace Boots</value>
+  </data>
+  <data name="ConstantBoots" xml:space="preserve">
+    <value>Constant Boots</value>
+  </data>
+  <data name="IllusionKnightScaleBoots" xml:space="preserve">
+    <value>Illusion Knight Scale Boots</value>
+  </data>
+  <data name="IllusionKnightIronPlateBoots" xml:space="preserve">
+    <value>Illusion Knight Iron Plate Boots</value>
+  </data>
+  <data name="SteelPlateBoots" xml:space="preserve">
+    <value>Steel Plate Boots</value>
+  </data>
+  <data name="BlackOriginBoots" xml:space="preserve">
+    <value>Black Origin Boots</value>
+  </data>
+  <data name="PrimalBoots" xml:space="preserve">
+    <value>Primal Boots</value>
+  </data>
+  <data name="ApexBoots" xml:space="preserve">
+    <value>Apex Boots</value>
+  </data>
+  <data name="IronCloak" xml:space="preserve">
+    <value>Iron Cloak</value>
+  </data>
+  <data name="BlackCloak" xml:space="preserve">
+    <value>Black Cloak</value>
+  </data>
+  <data name="CloakOfLimit" xml:space="preserve">
+    <value>Cloak of Limit</value>
+  </data>
+  <data name="CloakOfTranscendence" xml:space="preserve">
+    <value>Cloak of Transcendence</value>
+  </data>
+  <data name="WingsOfDisillusion" xml:space="preserve">
+    <value>Wings of Disillusion</value>
+  </data>
 </root>

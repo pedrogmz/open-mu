@@ -31,7 +31,7 @@ internal class ArmorSetCaptionTests
         var existing = (await otherContext.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
         var sets = existing.ItemSetGroups.Where(set => set.AlwaysApplies).ToArray();
         var chinese = CultureInfo.GetCultureInfo("zh-CN");
-        Assert.That(sets, Has.Length.EqualTo(399));
+        Assert.That(sets, Has.Length.EqualTo(532));
         Assert.That(sets.All(set => set.Name.SourceKey?.StartsWith("ArmorSetNames/", StringComparison.Ordinal) == true), Is.True);
         foreach (var set in sets)
         {
@@ -44,10 +44,10 @@ internal class ArmorSetCaptionTests
 
         var customized = sets.First();
         customized.Name = customized.Name.WithTranslation(chinese, "自定义套装");
-        Assert.That(ConfigurationCaptions.LinkSourceKeys(existing, reference), Is.EqualTo((399, 0)));
+        Assert.That(ConfigurationCaptions.LinkSourceKeys(existing, reference), Is.EqualTo((532, 0)));
         var changes = ConfigurationCaptions.DetermineChanges(existing).Where(change => change.CultureName == chinese.Name && change.IsRecommended).ToArray();
-        Assert.That(changes, Has.Length.EqualTo(398));
-        Assert.That(ConfigurationCaptions.ApplyChanges(existing, changes.Select(change => change.Id)), Is.EqualTo(398));
+        Assert.That(changes, Has.Length.EqualTo(531));
+        Assert.That(ConfigurationCaptions.ApplyChanges(existing, changes.Select(change => change.Id)), Is.EqualTo(531));
         Assert.That(customized.Name.GetOwnTranslation(chinese), Is.EqualTo("自定义套装"));
         var darkSets = sets.Where(set => set.Name.ValueInNeutralLanguage == "Dark Defense Rate Bonus").ToArray();
         Assert.That(darkSets.Select(set => set.Name.GetOwnTranslation(chinese)), Is.Unique);

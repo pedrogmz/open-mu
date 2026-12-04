@@ -32,6 +32,15 @@ public static class CharacterClassHelper
         (CharacterClasses.Summoner, CharacterClassNumber.Summoner),
         (CharacterClasses.FistMaster, CharacterClassNumber.FistMaster),
         (CharacterClasses.RageFighter, CharacterClassNumber.RageFighter),
+        (CharacterClasses.ShiningLancer, CharacterClassNumber.ShiningLancer),
+        (CharacterClasses.MirageLancer, CharacterClassNumber.MirageLancer),
+        (CharacterClasses.GrowLancer, CharacterClassNumber.GrowLancer),
+        (CharacterClasses.GrandRuneMaster, CharacterClassNumber.GrandRuneMaster),
+        (CharacterClasses.RuneSpellMaster, CharacterClassNumber.RuneSpellMaster),
+        (CharacterClasses.RuneWizard, CharacterClassNumber.RuneWizard),
+        (CharacterClasses.IllusionMaster, CharacterClassNumber.IllusionMaster),
+        (CharacterClasses.MirageKnight, CharacterClassNumber.MirageKnight),
+        (CharacterClasses.IllusionKnight, CharacterClassNumber.IllusionKnight),
     };
 
     /// <summary>

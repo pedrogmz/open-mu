@@ -363,4 +363,19 @@
   <data name="ChamerAncientSet" xml:space="preserve">
     <value>Chamer (Ancient Set)</value>
   </data>
+  <data name="IronCloakOptions" xml:space="preserve">
+    <value>Iron Cloak Options</value>
+  </data>
+  <data name="BlackCloakOptions" xml:space="preserve">
+    <value>Black Cloak Options</value>
+  </data>
+  <data name="CloakOfLimitOptions" xml:space="preserve">
+    <value>Cloak of Limit Options</value>
+  </data>
+  <data name="CloakOfTranscendenceOptions" xml:space="preserve">
+    <value>Cloak of Transcendence Options</value>
+  </data>
+  <data name="WingsOfDisillusionOptions" xml:space="preserve">
+    <value>Wings of Disillusion Options</value>
+  </data>
 </root>
