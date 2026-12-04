@@ -377,5 +377,50 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("IllusionTempleRestraint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obsidian Skill Effect.
+        /// </summary>
+        public static string ObsidianSkillEffect {
+            get {
+                return ResourceManager.GetString("ObsidianSkillEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrath Skill Effect.
+        /// </summary>
+        public static string WrathSkillEffect {
+            get {
+                return ResourceManager.GetString("WrathSkillEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Burst Skill Effect.
+        /// </summary>
+        public static string BurstSkillEffect {
+            get {
+                return ResourceManager.GetString("BurstSkillEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Haste Skill Effect.
+        /// </summary>
+        public static string HasteSkillEffect {
+            get {
+                return ResourceManager.GetString("HasteSkillEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Blade Skill Effect.
+        /// </summary>
+        public static string IllusionBladeSkillEffect {
+            get {
+                return ResourceManager.GetString("IllusionBladeSkillEffect", resourceCulture);
+            }
+        }
     }
 }

@@ -153,4 +153,19 @@
   <data name="IllusionTempleRestraint" xml:space="preserve">
     <value>Illusion Temple - Restraint</value>
   </data>
+  <data name="ObsidianSkillEffect" xml:space="preserve">
+    <value>Obsidian Skill Effect</value>
+  </data>
+  <data name="WrathSkillEffect" xml:space="preserve">
+    <value>Wrath Skill Effect</value>
+  </data>
+  <data name="BurstSkillEffect" xml:space="preserve">
+    <value>Burst Skill Effect</value>
+  </data>
+  <data name="HasteSkillEffect" xml:space="preserve">
+    <value>Haste Skill Effect</value>
+  </data>
+  <data name="IllusionBladeSkillEffect" xml:space="preserve">
+    <value>Illusion Blade Skill Effect</value>
+  </data>
 </root>

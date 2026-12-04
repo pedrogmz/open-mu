@@ -153,4 +153,19 @@
   <data name="IllusionTempleRestraint" xml:space="preserve">
     <value>幻影寺院 - 束缚</value>
   </data>
+  <data name="ObsidianSkillEffect" xml:space="preserve">
+    <value>黑曜石效果</value>
+  </data>
+  <data name="WrathSkillEffect" xml:space="preserve">
+    <value>愤怒效果</value>
+  </data>
+  <data name="BurstSkillEffect" xml:space="preserve">
+    <value>爆发效果</value>
+  </data>
+  <data name="HasteSkillEffect" xml:space="preserve">
+    <value>急速效果</value>
+  </data>
+  <data name="IllusionBladeSkillEffect" xml:space="preserve">
+    <value>幻影之刃效果</value>
+  </data>
 </root>

@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix;
 
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
+using MUnique.OpenMU.Persistence.Initialization.Skills;
 using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Items;
 
 /// <summary>
@@ -53,5 +54,37 @@ internal partial class Quests
         this.GainHeroStatus(CharacterClassNumber.MirageLancer);
         this.GainHeroStatus(CharacterClassNumber.RuneSpellMaster);
         this.GainHeroStatus(CharacterClassNumber.MirageKnight);
+
+        this.AddNewSeasonClassQuestSkillRewards();
+    }
+
+    /// <summary>
+    /// Adds the buff skills of the rune wizard as rewards of its class evolution quests, if they are missing:
+    /// 'Burst' for the second class and 'Haste' for the hero status.
+    /// </summary>
+    /// <remarks>
+    /// The skills are added with the master skill trees, so a configuration might not have them yet.
+    /// </remarks>
+    internal void AddNewSeasonClassQuestSkillRewards()
+    {
+        this.AddSkillReward(235, 1, CharacterClassNumber.RuneWizard, SkillNumber.Burst);
+        this.AddSkillReward(229, 2, CharacterClassNumber.RuneSpellMaster, SkillNumber.Haste);
+    }
+
+    private void AddSkillReward(short questGiverNumber, short questNumber, CharacterClassNumber characterClass, SkillNumber skillNumber)
+    {
+        var skill = this.GameConfiguration.Skills.FirstOrDefault(s => s.Number == (short)skillNumber);
+        var quest = this.GameConfiguration.Monsters.FirstOrDefault(m => m.Number == questGiverNumber)?.Quests
+            .FirstOrDefault(q => q.Number == questNumber && q.QualifiedCharacter?.Number == (byte)characterClass);
+        if (skill is null || quest is null || quest.Rewards.Any(reward => reward.SkillReward == skill))
+        {
+            return;
+        }
+
+        var skillReward = this.Context.CreateNew<QuestReward>();
+        skillReward.Value = 1;
+        skillReward.SkillReward = skill;
+        skillReward.RewardType = QuestRewardType.Skill;
+        quest.Rewards.Add(skillReward);
     }
 }

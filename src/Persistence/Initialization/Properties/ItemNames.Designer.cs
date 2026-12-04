@@ -6610,5 +6610,41 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("BladeStormOrb", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obsidian Scroll.
+        /// </summary>
+        public static string ObsidianScroll {
+            get {
+                return ResourceManager.GetString("ObsidianScroll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrath Scroll.
+        /// </summary>
+        public static string WrathScroll {
+            get {
+                return ResourceManager.GetString("WrathScroll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Blade Bead.
+        /// </summary>
+        public static string IllusionBladeBead {
+            get {
+                return ResourceManager.GetString("IllusionBladeBead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Avatar Bead.
+        /// </summary>
+        public static string IllusionAvatarBead {
+            get {
+                return ResourceManager.GetString("IllusionAvatarBead", resourceCulture);
+            }
+        }
     }
 }

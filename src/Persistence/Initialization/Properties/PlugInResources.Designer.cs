@@ -3247,5 +3247,23 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("AddNewSeasonClassQuestsUpdatePlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add master skill trees of grow lancer, rune wizard and illusion knight.
+        /// </summary>
+        public static string AddNewSeasonClassMasterTreesUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassMasterTreesUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the buff skills and the master skill trees (ranks 1 to 5) of th.
+        /// </summary>
+        public static string AddNewSeasonClassMasterTreesUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddNewSeasonClassMasterTreesUpdatePlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

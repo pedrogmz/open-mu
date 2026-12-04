@@ -2826,4 +2826,16 @@
   <data name="BladeStormOrb" xml:space="preserve">
     <value>Blade Storm Orb</value>
   </data>
+  <data name="ObsidianScroll" xml:space="preserve">
+    <value>Obsidian Scroll</value>
+  </data>
+  <data name="WrathScroll" xml:space="preserve">
+    <value>Wrath Scroll</value>
+  </data>
+  <data name="IllusionBladeBead" xml:space="preserve">
+    <value>Illusion Blade Bead</value>
+  </data>
+  <data name="IllusionAvatarBead" xml:space="preserve">
+    <value>Illusion Avatar Bead</value>
+  </data>
 </root>
