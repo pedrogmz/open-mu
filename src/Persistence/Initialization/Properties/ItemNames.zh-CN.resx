@@ -2781,4 +2781,49 @@
   <data name="WingsOfDisillusion" xml:space="preserve">
     <value>幻灭之翼</value>
   </data>
+  <data name="SpinStepScroll" xml:space="preserve">
+    <value>旋转步卷轴</value>
+  </data>
+  <data name="MagicPinScroll" xml:space="preserve">
+    <value>魔法钉卷轴</value>
+  </data>
+  <data name="HarshStrikeScroll" xml:space="preserve">
+    <value>猛烈打击卷轴</value>
+  </data>
+  <data name="ShiningPeakScroll" xml:space="preserve">
+    <value>闪耀之峰卷轴</value>
+  </data>
+  <data name="BrecheScroll" xml:space="preserve">
+    <value>突破卷轴</value>
+  </data>
+  <data name="OverstingScroll" xml:space="preserve">
+    <value>超越刺击卷轴</value>
+  </data>
+  <data name="WildBreathScroll" xml:space="preserve">
+    <value>狂野气息卷轴</value>
+  </data>
+  <data name="MagicArrowAct" xml:space="preserve">
+    <value>魔法箭法典</value>
+  </data>
+  <data name="PlasmaBallAct" xml:space="preserve">
+    <value>等离子球法典</value>
+  </data>
+  <data name="LightningStormAct" xml:space="preserve">
+    <value>雷电风暴法典</value>
+  </data>
+  <data name="RunicSpearLawBook" xml:space="preserve">
+    <value>符文之矛法典</value>
+  </data>
+  <data name="RunePhraseBook" xml:space="preserve">
+    <value>符文咒语之书</value>
+  </data>
+  <data name="ChargeSlashBead" xml:space="preserve">
+    <value>冲锋斩珠</value>
+  </data>
+  <data name="WindGlaiveBeads" xml:space="preserve">
+    <value>风之刃珠</value>
+  </data>
+  <data name="BladeStormOrb" xml:space="preserve">
+    <value>剑刃风暴宝珠</value>
+  </data>
 </root>

@@ -1931,5 +1931,124 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("SummonSoldier", resourceCulture);
             }
         }
+
+        /// <summary>Gets MagicalShot from the configuration name resources.</summary>
+        public static string MagicalShot {
+            get {
+                return ResourceManager.GetString("MagicalShot", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets SpinStep from the configuration name resources.</summary>
+        public static string SpinStep {
+            get {
+                return ResourceManager.GetString("SpinStep", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets MagicPin from the configuration name resources.</summary>
+        public static string MagicPin {
+            get {
+                return ResourceManager.GetString("MagicPin", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets Clash from the configuration name resources.</summary>
+        public static string Clash {
+            get {
+                return ResourceManager.GetString("Clash", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets HarshStrike from the configuration name resources.</summary>
+        public static string HarshStrike {
+            get {
+                return ResourceManager.GetString("HarshStrike", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ShiningPeak from the configuration name resources.</summary>
+        public static string ShiningPeak {
+            get {
+                return ResourceManager.GetString("ShiningPeak", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets Breche from the configuration name resources.</summary>
+        public static string Breche {
+            get {
+                return ResourceManager.GetString("Breche", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets MagicArrow from the configuration name resources.</summary>
+        public static string MagicArrow {
+            get {
+                return ResourceManager.GetString("MagicArrow", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets PlasmaBall from the configuration name resources.</summary>
+        public static string PlasmaBall {
+            get {
+                return ResourceManager.GetString("PlasmaBall", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets LightningStorm from the configuration name resources.</summary>
+        public static string LightningStorm {
+            get {
+                return ResourceManager.GetString("LightningStorm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets ChargeSlash from the configuration name resources.</summary>
+        public static string ChargeSlash {
+            get {
+                return ResourceManager.GetString("ChargeSlash", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WindGlaive from the configuration name resources.</summary>
+        public static string WindGlaive {
+            get {
+                return ResourceManager.GetString("WindGlaive", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets BladeStorm from the configuration name resources.</summary>
+        public static string BladeStorm {
+            get {
+                return ResourceManager.GetString("BladeStorm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets Oversting from the configuration name resources.</summary>
+        public static string Oversting {
+            get {
+                return ResourceManager.GetString("Oversting", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WildBreath from the configuration name resources.</summary>
+        public static string WildBreath {
+            get {
+                return ResourceManager.GetString("WildBreath", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunicSpear from the configuration name resources.</summary>
+        public static string RunicSpear {
+            get {
+                return ResourceManager.GetString("RunicSpear", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets RunePhrase from the configuration name resources.</summary>
+        public static string RunePhrase {
+            get {
+                return ResourceManager.GetString("RunePhrase", resourceCulture);
+            }
+        }
     }
 }

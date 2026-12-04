@@ -554,4 +554,34 @@
   <data name="AddNewSeasonClassItemsUpdatePlugIn_Description" xml:space="preserve">
     <value>This update adds the items of the classes grow lancer, rune wizard and illusion knight, up to their third class: their weapons, shields, armor sets with set bonuses, wings and cloaks. Items of season 6 which these classes can use as well, like rings, pendants and pets, get these classes. Existing items with the same numbers are left unchanged.</value>
   </data>
+  <data name="AddClashForGrowLancer_Name" xml:space="preserve">
+    <value>AddClashForGrowLancer</value>
+  </data>
+  <data name="AddClashForGrowLancer_Description" xml:space="preserve">
+    <value>Adds the clash skill to a created grow lancer character.</value>
+  </data>
+  <data name="AddLanceForRuneWizard_Name" xml:space="preserve">
+    <value>AddLanceForRuneWizard</value>
+  </data>
+  <data name="AddLanceForRuneWizard_Description" xml:space="preserve">
+    <value>Adds the Lance skill to a created rune wizard character.</value>
+  </data>
+  <data name="AddMagicalShotForRuneWizard_Name" xml:space="preserve">
+    <value>AddMagicalShotForRuneWizard</value>
+  </data>
+  <data name="AddMagicalShotForRuneWizard_Description" xml:space="preserve">
+    <value>Adds the magical shot skill to a created rune wizard character.</value>
+  </data>
+  <data name="AddCrescentMoonSlashForIllusionKnight_Name" xml:space="preserve">
+    <value>AddCrescentMoonSlashForIllusionKnight</value>
+  </data>
+  <data name="AddCrescentMoonSlashForIllusionKnight_Description" xml:space="preserve">
+    <value>Adds the crescent moon slash skill (active in castle siege) to a created illusion knight character.</value>
+  </data>
+  <data name="AddNewSeasonClassSkillsUpdatePlugIn_Name" xml:space="preserve">
+    <value>Add skills of grow lancer, rune wizard and illusion knight</value>
+  </data>
+  <data name="AddNewSeasonClassSkillsUpdatePlugIn_Description" xml:space="preserve">
+    <value>This update adds the attack skills of the classes grow lancer, rune wizard and illusion knight with their skill books, and lets these classes use the season 6 skills and skill books which they can learn as well. Existing skills and items with the same numbers are left unchanged.</value>
+  </data>
 </root>

@@ -1102,4 +1102,28 @@
   <data name="AddEgyptMapUpdatePlugIn_Description" xml:space="preserve">
     <value>Diese Aktualisierung fügt die eigene Karte Ägypten (Nummer 82), ihr Startportal und ihren Eintrag in der Warp-Liste hinzu und lässt jeden Spielserver sie bereitstellen.</value>
   </data>
+  <data name="AddClashForGrowLancer_Name" xml:space="preserve">
+    <value>Clash für Grow Lancer</value>
+  </data>
+  <data name="AddClashForGrowLancer_Description" xml:space="preserve">
+    <value>Fügt einem erstellten Grow-Lancer-Charakter die Fähigkeit Clash hinzu.</value>
+  </data>
+  <data name="AddLanceForRuneWizard_Name" xml:space="preserve">
+    <value>Lance für Rune Wizard</value>
+  </data>
+  <data name="AddLanceForRuneWizard_Description" xml:space="preserve">
+    <value>Fügt einem erstellten Rune-Wizard-Charakter die Fähigkeit Lance hinzu.</value>
+  </data>
+  <data name="AddMagicalShotForRuneWizard_Name" xml:space="preserve">
+    <value>Magical Shot für Rune Wizard</value>
+  </data>
+  <data name="AddMagicalShotForRuneWizard_Description" xml:space="preserve">
+    <value>Fügt einem erstellten Rune-Wizard-Charakter die Fähigkeit Magical Shot hinzu.</value>
+  </data>
+  <data name="AddCrescentMoonSlashForIllusionKnight_Name" xml:space="preserve">
+    <value>Crescent Moon Slash für Illusion Knight</value>
+  </data>
+  <data name="AddCrescentMoonSlashForIllusionKnight_Description" xml:space="preserve">
+    <value>Fügt einem erstellten Illusion-Knight-Charakter die Fähigkeit Crescent Moon Slash (aktiv bei Castle Siege) hinzu.</value>
+  </data>
 </root>

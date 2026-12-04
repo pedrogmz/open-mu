@@ -2781,4 +2781,49 @@
   <data name="WingsOfDisillusion" xml:space="preserve">
     <value>Wings of Disillusion</value>
   </data>
+  <data name="SpinStepScroll" xml:space="preserve">
+    <value>Spin Step Scroll</value>
+  </data>
+  <data name="MagicPinScroll" xml:space="preserve">
+    <value>Magic Pin Scroll</value>
+  </data>
+  <data name="HarshStrikeScroll" xml:space="preserve">
+    <value>Harsh Strike Scroll</value>
+  </data>
+  <data name="ShiningPeakScroll" xml:space="preserve">
+    <value>Shining Peak Scroll</value>
+  </data>
+  <data name="BrecheScroll" xml:space="preserve">
+    <value>Breche Scroll</value>
+  </data>
+  <data name="OverstingScroll" xml:space="preserve">
+    <value>Oversting Scroll</value>
+  </data>
+  <data name="WildBreathScroll" xml:space="preserve">
+    <value>Wild Breath Scroll</value>
+  </data>
+  <data name="MagicArrowAct" xml:space="preserve">
+    <value>Magic Arrow Act</value>
+  </data>
+  <data name="PlasmaBallAct" xml:space="preserve">
+    <value>Plasma Ball Act</value>
+  </data>
+  <data name="LightningStormAct" xml:space="preserve">
+    <value>Lightning Storm Act</value>
+  </data>
+  <data name="RunicSpearLawBook" xml:space="preserve">
+    <value>Runic Spear Law Book</value>
+  </data>
+  <data name="RunePhraseBook" xml:space="preserve">
+    <value>Rune Phrase Book</value>
+  </data>
+  <data name="ChargeSlashBead" xml:space="preserve">
+    <value>Charge Slash Bead</value>
+  </data>
+  <data name="WindGlaiveBeads" xml:space="preserve">
+    <value>Wind Glaive Beads</value>
+  </data>
+  <data name="BladeStormOrb" xml:space="preserve">
+    <value>Blade Storm Orb</value>
+  </data>
 </root>

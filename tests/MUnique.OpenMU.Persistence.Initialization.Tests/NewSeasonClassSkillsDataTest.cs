@@ -1,0 +1,207 @@
+// <copyright file="NewSeasonClassSkillsDataTest.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.Persistence.Initialization.Tests;
+
+using Microsoft.Extensions.Logging.Abstractions;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
+using MUnique.OpenMU.Persistence.Initialization.PlugIns.CharacterCreated;
+using MUnique.OpenMU.Persistence.Initialization.Skills;
+using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Persistence.InMemory;
+
+/// <summary>
+/// Tests the skills and skill books of the classes of later seasons (grow lancer, rune wizard and illusion knight).
+/// </summary>
+[TestFixture]
+internal class NewSeasonClassSkillsDataTest
+{
+    private static readonly SkillNumber[] OwnSkills =
+    [
+        SkillNumber.Clash, SkillNumber.SpinStep, SkillNumber.MagicPin, SkillNumber.HarshStrike, SkillNumber.ShiningPeak, SkillNumber.Breche, SkillNumber.Oversting, SkillNumber.WildBreath,
+        SkillNumber.MagicalShot, SkillNumber.MagicArrow, SkillNumber.PlasmaBall, SkillNumber.RunicSpear, SkillNumber.LightningStorm, SkillNumber.RunePhrase,
+        SkillNumber.ChargeSlash, SkillNumber.WindGlaive, SkillNumber.BladeStorm,
+    ];
+
+    private static readonly (byte Group, short Number, SkillNumber Skill)[] SkillBooks =
+    [
+        (12, 271, SkillNumber.SpinStep), (12, 273, SkillNumber.MagicPin), (12, 274, SkillNumber.HarshStrike), (12, 275, SkillNumber.ShiningPeak),
+        (12, 277, SkillNumber.Breche), (12, 95, SkillNumber.Oversting), (12, 98, SkillNumber.WildBreath),
+        (15, 37, SkillNumber.MagicArrow), (15, 38, SkillNumber.PlasmaBall), (15, 39, SkillNumber.LightningStorm), (15, 70, SkillNumber.RunicSpear), (15, 71, SkillNumber.RunePhrase),
+        (12, 89, SkillNumber.ChargeSlash), (12, 90, SkillNumber.WindGlaive), (12, 91, SkillNumber.BladeStorm),
+    ];
+
+    private static readonly CharacterClassNumber[] GrowLancers = [CharacterClassNumber.GrowLancer, CharacterClassNumber.MirageLancer, CharacterClassNumber.ShiningLancer];
+
+    private static readonly CharacterClassNumber[] RuneWizards = [CharacterClassNumber.RuneWizard, CharacterClassNumber.RuneSpellMaster, CharacterClassNumber.GrandRuneMaster];
+
+    private static readonly CharacterClassNumber[] IllusionKnights = [CharacterClassNumber.IllusionKnight, CharacterClassNumber.MirageKnight, CharacterClassNumber.IllusionMaster];
+
+    /// <summary>
+    /// Tests that a new database contains the skills and skill books of the classes of later seasons.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task NewDatabaseContainsSkillsOfNewSeasonClassesAsync()
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+
+        AssertSkills(gameConfiguration);
+    }
+
+    /// <summary>
+    /// Tests that the update adds the skills and skill books to an existing database, and that applying it twice changes nothing.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task UpdateAddsSkillsToExistingDatabaseAsync()
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        RemoveSkillsOfNewSeasonClasses(gameConfiguration);
+        var skillCount = gameConfiguration.Skills.Count;
+        var itemCount = gameConfiguration.Items.Count;
+
+        var update = new AddNewSeasonClassSkillsUpdatePlugIn();
+        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+
+        Assert.That(gameConfiguration.Skills, Has.Count.EqualTo(skillCount + OwnSkills.Length));
+        Assert.That(gameConfiguration.Items, Has.Count.EqualTo(itemCount + SkillBooks.Length));
+        AssertSkills(gameConfiguration);
+    }
+
+    /// <summary>
+    /// Tests that the classes of later seasons get their starting skills when they are created.
+    /// </summary>
+    /// <param name="classNumber">The number of the created class.</param>
+    /// <param name="skillNumber">The expected starting skill.</param>
+    /// <param name="plugInType">The type of the plugin which adds the skill.</param>
+    /// <returns>The task.</returns>
+    [TestCase(CharacterClassNumber.GrowLancer, SkillNumber.Clash, typeof(AddClashForGrowLancer))]
+    [TestCase(CharacterClassNumber.RuneWizard, SkillNumber.Lance, typeof(AddLanceForRuneWizard))]
+    [TestCase(CharacterClassNumber.RuneWizard, SkillNumber.MagicalShot, typeof(AddMagicalShotForRuneWizard))]
+    [TestCase(CharacterClassNumber.IllusionKnight, SkillNumber.CrescentMoonSlash, typeof(AddCrescentMoonSlashForIllusionKnight))]
+    public async Task CreatedCharacterGetsStartingSkillAsync(CharacterClassNumber classNumber, SkillNumber skillNumber, Type plugInType)
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        var account = context.CreateNew<Account>();
+        var character = context.CreateNew<Character>();
+        character.CharacterClass = gameConfiguration.CharacterClasses.Single(c => c.Number == (int)classNumber);
+        var plugIn = (ICharacterCreatedPlugIn)Activator.CreateInstance(plugInType)!;
+
+        plugIn.CharacterCreated(account, character, context, gameConfiguration, NullLogger.Instance);
+
+        Assert.That(character.LearnedSkills.Select(entry => entry.Skill?.Number), Is.EquivalentTo(new short?[] { (short)skillNumber }));
+    }
+
+    private static void AssertSkills(GameConfiguration gameConfiguration)
+    {
+        Assert.Multiple(() =>
+        {
+            foreach (var skillNumber in OwnSkills)
+            {
+                var skill = gameConfiguration.Skills.SingleOrDefault(s => s.Number == (short)skillNumber);
+                Assert.That(skill, Is.Not.Null, skillNumber.ToString());
+                Assert.That(skill?.QualifiedCharacters.All(IsNewSeasonClass), Is.True, skillNumber.ToString());
+            }
+
+            foreach (var (group, number, skillNumber) in SkillBooks)
+            {
+                var book = gameConfiguration.Items.SingleOrDefault(item => item.Group == group && item.Number == number);
+                Assert.That(book?.Skill?.Number, Is.EqualTo((short)skillNumber), $"{group}/{number}");
+                Assert.That(book?.QualifiedCharacters, Is.EquivalentTo(book?.Skill?.QualifiedCharacters ?? []), $"{group}/{number}");
+            }
+
+            AssertSkillClasses(gameConfiguration, SkillNumber.SpinStep, GrowLancers);
+            AssertSkillClasses(gameConfiguration, SkillNumber.Oversting, CharacterClassNumber.ShiningLancer);
+            AssertSkillClasses(gameConfiguration, SkillNumber.RunicSpear, CharacterClassNumber.RuneSpellMaster, CharacterClassNumber.GrandRuneMaster);
+            AssertSkillClasses(gameConfiguration, SkillNumber.BladeStorm, CharacterClassNumber.IllusionMaster);
+            Assert.That(GetSkill(gameConfiguration, SkillNumber.PlasmaBall).AreaSkillSettings, Is.Not.Null);
+
+            // Skills and scrolls of season 6 which the classes can use as well:
+            AssertSkillContainsClasses(gameConfiguration, SkillNumber.Poison, RuneWizards);
+            AssertSkillContainsClasses(gameConfiguration, SkillNumber.IceStorm, CharacterClassNumber.RuneSpellMaster, CharacterClassNumber.GrandRuneMaster);
+            Assert.That(GetSkill(gameConfiguration, SkillNumber.IceStorm).QualifiedCharacters.Any(c => c.Number == (int)CharacterClassNumber.RuneWizard), Is.False);
+            AssertSkillContainsClasses(gameConfiguration, SkillNumber.Lunge, GrowLancers);
+            AssertSkillContainsClasses(gameConfiguration, SkillNumber.CrescentMoonSlash, IllusionKnights);
+            AssertSkillContainsClasses(gameConfiguration, SkillNumber.Stun, [.. RuneWizards, .. IllusionKnights]);
+            Assert.That(GetSkill(gameConfiguration, SkillNumber.Stun).QualifiedCharacters.Any(c => c.Number == (int)CharacterClassNumber.GrowLancer), Is.False);
+            Assert.That(GetItem(gameConfiguration, 15, 0).QualifiedCharacters.Select(c => (CharacterClassNumber)c.Number), Is.SupersetOf(RuneWizards)); // Scroll of Poison
+        });
+    }
+
+    private static void RemoveSkillsOfNewSeasonClasses(GameConfiguration gameConfiguration)
+    {
+        foreach (var (group, number, _) in SkillBooks)
+        {
+            gameConfiguration.Items.Remove(GetItem(gameConfiguration, group, number));
+        }
+
+        foreach (var skillNumber in OwnSkills)
+        {
+            gameConfiguration.Skills.Remove(GetSkill(gameConfiguration, skillNumber));
+        }
+
+        foreach (var skill in gameConfiguration.Skills)
+        {
+            foreach (var characterClass in skill.QualifiedCharacters.Where(IsNewSeasonClass).ToList())
+            {
+                skill.QualifiedCharacters.Remove(characterClass);
+            }
+        }
+
+        foreach (var scroll in gameConfiguration.Items.Where(item => item.Group == 15))
+        {
+            foreach (var characterClass in scroll.QualifiedCharacters.Where(IsNewSeasonClass).ToList())
+            {
+                scroll.QualifiedCharacters.Remove(characterClass);
+            }
+        }
+    }
+
+    private static bool IsNewSeasonClass(CharacterClass characterClass)
+    {
+        return characterClass.Number >= (int)CharacterClassNumber.GrowLancer;
+    }
+
+    private static Skill GetSkill(GameConfiguration gameConfiguration, SkillNumber skillNumber)
+    {
+        return gameConfiguration.Skills.Single(skill => skill.Number == (short)skillNumber);
+    }
+
+    private static ItemDefinition GetItem(GameConfiguration gameConfiguration, byte group, short number)
+    {
+        return gameConfiguration.Items.Single(item => item.Group == group && item.Number == number);
+    }
+
+    private static void AssertSkillClasses(GameConfiguration gameConfiguration, SkillNumber skillNumber, params CharacterClassNumber[] classes)
+    {
+        var skill = GetSkill(gameConfiguration, skillNumber);
+        Assert.That(skill.QualifiedCharacters.Select(c => (CharacterClassNumber)c.Number), Is.EquivalentTo(classes), skillNumber.ToString());
+    }
+
+    private static void AssertSkillContainsClasses(GameConfiguration gameConfiguration, SkillNumber skillNumber, params CharacterClassNumber[] classes)
+    {
+        var skill = GetSkill(gameConfiguration, skillNumber);
+        Assert.That(skill.QualifiedCharacters.Select(c => (CharacterClassNumber)c.Number), Is.SupersetOf(classes), skillNumber.ToString());
+    }
+
+    private static async Task<(IContext Context, GameConfiguration GameConfiguration)> CreateSeason6ConfigurationAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        var dataInitialization = new VersionSeasonSix.DataInitialization(contextProvider, new NullLoggerFactory());
+        await dataInitialization.CreateInitialDataAsync(1, true).ConfigureAwait(false);
+
+        var context = contextProvider.CreateNewContext();
+        var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        return (context, gameConfiguration);
+    }
+}
