@@ -1,4 +1,4 @@
-// <copyright file="ChineseCharacterClassNamesTests.cs" company="MUnique">
+﻿// <copyright file="ChineseCharacterClassNamesTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -39,6 +39,15 @@ internal class ChineseCharacterClassNamesTests
         [23] = "召唤巫师",
         [24] = "格斗家",
         [25] = "格斗大师",
+        [28] = "梦幻骑士",
+        [30] = "幻象骑士",
+        [31] = "光辉骑士",
+        [32] = "符文法师",
+        [34] = "符文魔导师",
+        [35] = "符文大师",
+        [36] = "幻影骑士",
+        [38] = "幻象剑士",
+        [39] = "幻影大师",
     };
 
     /// <summary>
@@ -48,7 +57,7 @@ internal class ChineseCharacterClassNamesTests
     /// <param name="classCount">The number of classes in that version.</param>
     [TestCase("075", 3)]
     [TestCase("095d", 4)]
-    [TestCase("Season6", 18)]
+    [TestCase("Season6", 27)]
     public async Task InitializationIncludesOfficialNamesAsync(string version, int classCount)
     {
         var provider = new InMemoryPersistenceContextProvider();

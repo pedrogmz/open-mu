@@ -2616,4 +2616,16 @@
   <data name="JewelBankDepositAllRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>将背包中所有被接受的宝石存入宝石银行。</value>
   </data>
+  <data name="ShowCreatedCharacterExtendedPlugIn_Name" xml:space="preserve">
+    <value>新建角色显示（扩展）</value>
+  </data>
+  <data name="ShowCreatedCharacterExtendedPlugIn_Description" xml:space="preserve">
+    <value>IShowCreatedCharacterPlugIn 的扩展实现，以完整字节发送新建角色的职业，以便显示编号大于 31 的职业。</value>
+  </data>
+  <data name="LegacyQuestRewardExtendedPlugIn_Name" xml:space="preserve">
+    <value>旧版任务奖励（扩展）</value>
+  </data>
+  <data name="LegacyQuestRewardExtendedPlugIn_Description" xml:space="preserve">
+    <value>ILegacyQuestRewardPlugIn 的扩展实现，以完整字节发送角色转职后的新职业，以便显示编号大于 31 的职业。</value>
+  </data>
 </root>

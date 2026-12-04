@@ -14799,6 +14799,153 @@ public readonly struct CharacterCreationSuccessful
 
 
 /// <summary>
+/// Is sent by the server when: After the server successfully processed a character creation request, for clients which know classes above number 31.
+/// Causes reaction on client side: The new character is shown in the character list
+/// </summary>
+public readonly struct CharacterCreationSuccessfulExtended
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterCreationSuccessfulExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CharacterCreationSuccessfulExtended(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterCreationSuccessfulExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CharacterCreationSuccessfulExtended(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+            this.Success = true;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF3;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x01;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 42;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the success.
+    /// </summary>
+    public bool Success
+    {
+        get => this._data.Span[4..].GetBoolean();
+        set => this._data.Span[4..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the character name.
+    /// </summary>
+    public string CharacterName
+    {
+        get => this._data.Span.ExtractString(5, 10, System.Text.Encoding.UTF8);
+        set => this._data.Slice(5, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the character slot.
+    /// </summary>
+    public byte CharacterSlot
+    {
+        get => this._data.Span[15];
+        set => this._data.Span[15] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the level.
+    /// </summary>
+    public ushort Level
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[16..]);
+        set => WriteUInt16LittleEndian(this._data.Span[16..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the class number in the whole byte, not shifted.
+    /// </summary>
+    public CharacterClassNumber Class
+    {
+        get => (CharacterClassNumber)this._data.Span[18];
+        set => this._data.Span[18] = (byte)value;
+    }
+
+    /// <summary>
+    /// Gets or sets the character status.
+    /// </summary>
+    public byte CharacterStatus
+    {
+        get => this._data.Span[19];
+        set => this._data.Span[19] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the preview data.
+    /// </summary>
+    public Span<byte> PreviewData
+    {
+        get => this._data.Slice(20).Span;
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CharacterCreationSuccessfulExtended"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CharacterCreationSuccessfulExtended(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CharacterCreationSuccessfulExtended"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CharacterCreationSuccessfulExtended packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified length of <see cref="PreviewData"/>.
+    /// </summary>
+    /// <param name="previewDataLength">The length in bytes of <see cref="PreviewData"/> on which the required size depends.</param>
+        
+    public static int GetRequiredSize(int previewDataLength) => previewDataLength + 20;
+}
+
+
+/// <summary>
 /// Is sent by the server when: After the server processed a character creation request without success.
 /// Causes reaction on client side: A message is shown that it failed. 
 /// </summary>
@@ -48698,6 +48845,21 @@ public readonly struct ActiveQuestListReady
         /// Unlocks the rage fighter class.
         /// </summary>
             RageFighter = 8,
+
+        /// <summary>
+        /// Unlocks the grow lancer class.
+        /// </summary>
+            GrowLancer = 16,
+
+        /// <summary>
+        /// Unlocks the rune wizard class.
+        /// </summary>
+            RuneWizard = 32,
+
+        /// <summary>
+        /// Unlocks the illusion knight class.
+        /// </summary>
+            IllusionKnight = 64,
     }
 
     /// <summary>

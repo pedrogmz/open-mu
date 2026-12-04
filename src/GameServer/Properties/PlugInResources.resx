@@ -2879,4 +2879,16 @@
   <data name="JewelBankDepositAllRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>Deposits every accepted jewel from the inventory in the jewel bank.</value>
   </data>
+  <data name="ShowCreatedCharacterExtendedPlugIn_Name" xml:space="preserve">
+    <value>Show Created Character (Extended)</value>
+  </data>
+  <data name="ShowCreatedCharacterExtendedPlugIn_Description" xml:space="preserve">
+    <value>The extended implementation of the IShowCreatedCharacterPlugIn which sends the class of the created character in the whole byte, so that classes above number 31 can be shown.</value>
+  </data>
+  <data name="LegacyQuestRewardExtendedPlugIn_Name" xml:space="preserve">
+    <value>Legacy Quest Reward (Extended)</value>
+  </data>
+  <data name="LegacyQuestRewardExtendedPlugIn_Description" xml:space="preserve">
+    <value>The extended implementation of the ILegacyQuestRewardPlugIn which sends the new class of a character evolution in the whole byte, so that classes above number 31 can be shown.</value>
+  </data>
 </root>

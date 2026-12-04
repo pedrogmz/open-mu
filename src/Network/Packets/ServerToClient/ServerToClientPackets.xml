@@ -5624,6 +5624,57 @@
       <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>F3</Code>
       <SubCode>01</SubCode>
+      <Name>CharacterCreationSuccessfulExtended</Name>
+      <Length>42</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After the server successfully processed a character creation request, for clients which know classes above number 31.</SentWhen>
+      <CausedReaction>The new character is shown in the character list</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Boolean</Type>
+          <Name>Success</Name>
+          <DefaultValue>true</DefaultValue>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>String</Type>
+          <Name>CharacterName</Name>
+          <Length>10</Length>
+        </Field>
+        <Field>
+          <Index>15</Index>
+          <Type>Byte</Type>
+          <Name>CharacterSlot</Name>
+        </Field>
+        <Field>
+          <Index>16</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Level</Name>
+        </Field>
+        <Field>
+          <Index>18</Index>
+          <Type>Enum</Type>
+          <TypeName>CharacterClassNumber</TypeName>
+          <Name>Class</Name>
+          <Description>The class number in the whole byte, not shifted.</Description>
+        </Field>
+        <Field>
+          <Index>19</Index>
+          <Type>Byte</Type>
+          <Name>CharacterStatus</Name>
+        </Field>
+        <Field>
+          <Index>20</Index>
+          <Type>Binary</Type>
+          <Name>PreviewData</Name>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F3</Code>
+      <SubCode>01</SubCode>
       <Name>CharacterCreationFailed</Name>
       <Length>5</Length>
       <Direction>ServerToClient</Direction>
@@ -17526,6 +17577,21 @@
           <Name>RageFighter</Name>
           <Description>Unlocks the rage fighter class.</Description>
           <Value>8</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>GrowLancer</Name>
+          <Description>Unlocks the grow lancer class.</Description>
+          <Value>16</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>RuneWizard</Name>
+          <Description>Unlocks the rune wizard class.</Description>
+          <Value>32</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>IllusionKnight</Name>
+          <Description>Unlocks the illusion knight class.</Description>
+          <Value>64</Value>
         </EnumValue>
       </Values>
     </Enum>

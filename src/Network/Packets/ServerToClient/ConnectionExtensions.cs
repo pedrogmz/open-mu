@@ -2679,6 +2679,46 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="CharacterCreationSuccessfulExtended" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="characterName">The character name.</param>
+    /// <param name="characterSlot">The character slot.</param>
+    /// <param name="level">The level.</param>
+    /// <param name="class">The class number in the whole byte, not shifted.</param>
+    /// <param name="characterStatus">The character status.</param>
+    /// <param name="previewData">The preview data.</param>
+    /// <param name="success">The success.</param>
+    /// <remarks>
+    /// Is sent by the server when: After the server successfully processed a character creation request, for clients which know classes above number 31.
+    /// Causes reaction on client side: The new character is shown in the character list
+    /// </remarks>
+    public static async ValueTask SendCharacterCreationSuccessfulExtendedAsync(this IConnection? connection, string @characterName, byte @characterSlot, ushort @level, CharacterClassNumber @class, byte @characterStatus, Memory<byte> @previewData, bool @success = true)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CharacterCreationSuccessfulExtendedRef.Length;
+            var packet = new CharacterCreationSuccessfulExtendedRef(connection.Output.GetSpan(length)[..length]);
+            packet.Success = @success;
+            packet.CharacterName = @characterName;
+            packet.CharacterSlot = @characterSlot;
+            packet.Level = @level;
+            packet.Class = @class;
+            packet.CharacterStatus = @characterStatus;
+            @previewData.Span.CopyTo(packet.PreviewData);
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="CharacterCreationFailed" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

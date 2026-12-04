@@ -9171,5 +9171,59 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized InitialItem_ExcellentOptions_Description text.</summary>
         public static string InitialItem_ExcellentOptions_Description => ResourceManager.GetString("InitialItem_ExcellentOptions_Description", resourceCulture)!;
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UnlockGrowLancerAtLevel200.
+        /// </summary>
+        public static string UnlockGrowLancerAtLevel200_Name {
+            get {
+                return ResourceManager.GetString("UnlockGrowLancerAtLevel200_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unlocks the Grow Lancer character class as soon as the first character of an acc.
+        /// </summary>
+        public static string UnlockGrowLancerAtLevel200_Description {
+            get {
+                return ResourceManager.GetString("UnlockGrowLancerAtLevel200_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UnlockRuneWizardAtLevel1.
+        /// </summary>
+        public static string UnlockRuneWizardAtLevel1_Name {
+            get {
+                return ResourceManager.GetString("UnlockRuneWizardAtLevel1_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unlocks the Rune Wizard character class as soon as the first character of an acc.
+        /// </summary>
+        public static string UnlockRuneWizardAtLevel1_Description {
+            get {
+                return ResourceManager.GetString("UnlockRuneWizardAtLevel1_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UnlockIllusionKnightAtLevel1.
+        /// </summary>
+        public static string UnlockIllusionKnightAtLevel1_Name {
+            get {
+                return ResourceManager.GetString("UnlockIllusionKnightAtLevel1_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unlocks the Illusion Knight character class as soon as the first character of an.
+        /// </summary>
+        public static string UnlockIllusionKnightAtLevel1_Description {
+            get {
+                return ResourceManager.GetString("UnlockIllusionKnightAtLevel1_Description", resourceCulture);
+            }
+        }
     }
 }

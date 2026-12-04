@@ -167,6 +167,9 @@ public abstract class GameConfigurationInitializerBase : InitializerBase
                 case CharacterClassNumber.FairyElf:
                 case CharacterClassNumber.HighElf:
                 case CharacterClassNumber.MuseElf:
+                case CharacterClassNumber.RuneWizard:
+                case CharacterClassNumber.RuneSpellMaster:
+                case CharacterClassNumber.GrandRuneMaster:
                     mapNumber = Noria.Number;
                     break;
                 case CharacterClassNumber.BloodySummoner:

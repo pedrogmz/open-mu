@@ -131,6 +131,17 @@ public static class IntroducedGameVersions
         [23] = GameVersion.Season3Episode2, // Dimension Master
         [24] = GameVersion.Season6Episode1, // Rage Fighter
         [25] = GameVersion.Season6Episode1, // Fist Master
+
+        // Classes of later seasons, added to the Season 6 Episode 3 configuration.
+        [28] = GameVersion.Season6Episode3, // Grow Lancer
+        [30] = GameVersion.Season6Episode3, // Mirage Lancer
+        [31] = GameVersion.Season6Episode3, // Shining Lancer
+        [32] = GameVersion.Season6Episode3, // Rune Wizard
+        [34] = GameVersion.Season6Episode3, // Rune Spell Master
+        [35] = GameVersion.Season6Episode3, // Grand Rune Master
+        [36] = GameVersion.Season6Episode3, // Illusion Knight
+        [38] = GameVersion.Season6Episode3, // Mirage Knight
+        [39] = GameVersion.Season6Episode3, // Illusion Master
     };
 
     /// <summary>

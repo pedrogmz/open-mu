@@ -98,4 +98,49 @@ public enum CharacterClassNumber : byte
     /// The fist master.
     /// </summary>
     FistMaster = 25,
+
+    /// <summary>
+    /// The grow lancer.
+    /// </summary>
+    GrowLancer = 28,
+
+    /// <summary>
+    /// The mirage lancer.
+    /// </summary>
+    MirageLancer = 30,
+
+    /// <summary>
+    /// The shining lancer.
+    /// </summary>
+    ShiningLancer = 31,
+
+    /// <summary>
+    /// The rune wizard.
+    /// </summary>
+    RuneWizard = 32,
+
+    /// <summary>
+    /// The rune spell master.
+    /// </summary>
+    RuneSpellMaster = 34,
+
+    /// <summary>
+    /// The grand rune master.
+    /// </summary>
+    GrandRuneMaster = 35,
+
+    /// <summary>
+    /// The illusion knight.
+    /// </summary>
+    IllusionKnight = 36,
+
+    /// <summary>
+    /// The mirage knight.
+    /// </summary>
+    MirageKnight = 38,
+
+    /// <summary>
+    /// The illusion master.
+    /// </summary>
+    IllusionMaster = 39,
 }

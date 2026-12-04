@@ -2769,4 +2769,16 @@
   <data name="JewelBankDepositAllRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>Lagert jedes angenommene Juwel aus dem Inventar in die Juwelenbank ein.</value>
   </data>
+  <data name="ShowCreatedCharacterExtendedPlugIn_Name" xml:space="preserve">
+    <value>Erstellten Charakter anzeigen (erweitert)</value>
+  </data>
+  <data name="ShowCreatedCharacterExtendedPlugIn_Description" xml:space="preserve">
+    <value>Die erweiterte Implementierung des IShowCreatedCharacterPlugIn, die die Klasse des erstellten Charakters im ganzen Byte sendet, damit Klassen über Nummer 31 angezeigt werden können.</value>
+  </data>
+  <data name="LegacyQuestRewardExtendedPlugIn_Name" xml:space="preserve">
+    <value>Belohnung alter Quests (erweitert)</value>
+  </data>
+  <data name="LegacyQuestRewardExtendedPlugIn_Description" xml:space="preserve">
+    <value>Die erweiterte Implementierung des ILegacyQuestRewardPlugIn, die die neue Klasse einer Charakterentwicklung im ganzen Byte sendet, damit Klassen über Nummer 31 angezeigt werden können.</value>
+  </data>
 </root>

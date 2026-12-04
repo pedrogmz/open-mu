@@ -2169,4 +2169,22 @@
   <data name="JewelBankJewel_ItemNumber_Description" xml:space="preserve">
     <value>Die Nummer der Item-Definition des einzelnen Juwels, z. B. 13 für das Juwel des Segens.</value>
   </data>
+  <data name="UnlockGrowLancerAtLevel200_Name" xml:space="preserve">
+    <value>Grow Lancer ab Level 200 freischalten</value>
+  </data>
+  <data name="UnlockGrowLancerAtLevel200_Description" xml:space="preserve">
+    <value>Schaltet die Charakterklasse Grow Lancer frei, sobald der erste Charakter eines Kontos Level 200 erreicht.</value>
+  </data>
+  <data name="UnlockRuneWizardAtLevel1_Name" xml:space="preserve">
+    <value>Rune Wizard ab Level 1 freischalten</value>
+  </data>
+  <data name="UnlockRuneWizardAtLevel1_Description" xml:space="preserve">
+    <value>Schaltet die Charakterklasse Rune Wizard frei, sobald der erste Charakter eines Kontos Level 1 erreicht.</value>
+  </data>
+  <data name="UnlockIllusionKnightAtLevel1_Name" xml:space="preserve">
+    <value>Illusion Knight ab Level 1 freischalten</value>
+  </data>
+  <data name="UnlockIllusionKnightAtLevel1_Description" xml:space="preserve">
+    <value>Schaltet die Charakterklasse Illusion Knight frei, sobald der erste Charakter eines Kontos Level 1 erreicht.</value>
+  </data>
 </root>
