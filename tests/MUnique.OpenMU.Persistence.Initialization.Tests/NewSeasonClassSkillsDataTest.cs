@@ -5,9 +5,11 @@
 namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 using MUnique.OpenMU.Persistence.Initialization.PlugIns.CharacterCreated;
@@ -100,6 +102,86 @@ internal class NewSeasonClassSkillsDataTest
         plugIn.CharacterCreated(account, character, context, gameConfiguration, NullLogger.Instance);
 
         Assert.That(character.LearnedSkills.Select(entry => entry.Skill?.Number), Is.EquivalentTo(new short?[] { (short)skillNumber }));
+    }
+
+    /// <summary>
+    /// Tests that the wrath buff of the grow lancer increases its physical damage by (strength + agility) / 3.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task WrathIncreasesGrowLancerPhysicalDamageAsync()
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+
+        var growLancer = gameConfiguration.CharacterClasses.Single(c => c.Number == (int)CharacterClassNumber.GrowLancer);
+        using var attributes = CreateAttributeSystem(gameConfiguration, CharacterClassNumber.GrowLancer);
+
+        var expectedBonus = (attributes[Stats.TotalStrength] + attributes[Stats.TotalAgility]) / 3f;
+        Assert.That(expectedBonus, Is.GreaterThan(0), "the class needs strength and agility");
+        Assert.That(
+            growLancer.AttributeCombinations.Any(relationship => relationship.TargetAttribute == Stats.TotalStrengthAndAgility),
+            Is.True,
+            "the class defines TotalStrengthAndAgility");
+        Assert.That(attributes[Stats.TotalStrengthAndAgility], Is.EqualTo(attributes[Stats.TotalStrength] + attributes[Stats.TotalAgility]), "TotalStrengthAndAgility");
+
+        var before = attributes[Stats.MinimumPhysBaseDmg];
+        var beforeBaseDamageBonus = attributes[Stats.BaseDamageBonus];
+        var wrath = gameConfiguration.MagicEffects.Single(effect => effect.Number == (short)MagicEffectNumber.Wrath);
+        var baseDamageBonus = wrath.PowerUpDefinitions.Single(powerUp => powerUp.TargetAttribute == Stats.BaseDamageBonus);
+        attributes.AddElement(attributes.CreateElement(baseDamageBonus), Stats.BaseDamageBonus);
+
+        Assert.That(attributes[Stats.BaseDamageBonus] - beforeBaseDamageBonus, Is.EqualTo(expectedBonus).Within(0.01f), "BaseDamageBonus");
+        Assert.That(attributes[Stats.MinimumPhysBaseDmg] - before, Is.EqualTo(expectedBonus).Within(0.01f), "MinimumPhysBaseDmg");
+    }
+
+    /// <summary>
+    /// Tests that each buff of the classes of later seasons increases the attribute it's meant to increase.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task BuffsOfNewSeasonClassesIncreaseTheirAttributesAsync()
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+
+        (CharacterClassNumber Class, MagicEffectNumber Effect, AttributeDefinition Target)[] cases =
+        [
+            (CharacterClassNumber.GrowLancer, MagicEffectNumber.Obsidian, Stats.SkillDamageBonus),
+            (CharacterClassNumber.GrowLancer, MagicEffectNumber.Wrath, Stats.BaseDamageBonus),
+            (CharacterClassNumber.RuneSpellMaster, MagicEffectNumber.Burst, Stats.SkillDamageBonus),
+            (CharacterClassNumber.RuneSpellMaster, MagicEffectNumber.Haste, Stats.AttackSpeedAny),
+            (CharacterClassNumber.IllusionKnight, MagicEffectNumber.IllusionBlade, Stats.AttackSpeedAny),
+        ];
+
+        foreach (var (classNumber, effectNumber, target) in cases)
+        {
+            using var attributes = CreateAttributeSystem(gameConfiguration, classNumber);
+            var before = attributes[target];
+            var effect = gameConfiguration.MagicEffects.Single(effect => effect.Number == (short)effectNumber);
+            foreach (var powerUp in effect.PowerUpDefinitions)
+            {
+                attributes.AddElement(attributes.CreateElement(powerUp), powerUp.TargetAttribute!);
+            }
+
+            Assert.That(attributes[target], Is.GreaterThan(before), $"{effectNumber} on {classNumber}");
+        }
+    }
+
+    private static AttributeSystem CreateAttributeSystem(GameConfiguration gameConfiguration, CharacterClassNumber classNumber)
+    {
+        var characterClass = gameConfiguration.CharacterClasses.Single(c => c.Number == (int)classNumber);
+        var statAttributes = characterClass.StatAttributes
+            .Select(definition => (IAttribute)new StatAttribute(definition.Attribute!, definition.BaseValue))
+            .ToList();
+        var baseAttributes = characterClass.BaseAttributeValues
+            .Concat(gameConfiguration.GlobalBaseAttributeValues)
+            .Cast<IAttribute>()
+            .ToList();
+        return new AttributeSystem(
+            statAttributes,
+            baseAttributes,
+            characterClass.AttributeCombinations.Concat(gameConfiguration.GlobalAttributeCombinations));
     }
 
     private static void AssertSkills(GameConfiguration gameConfiguration)
