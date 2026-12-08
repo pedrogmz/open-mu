@@ -63,4 +63,10 @@
   <data name="JewelBankNoJewelsToDeposit" xml:space="preserve">
     <value>你没有可存入的宝石。</value>
   </data>
+  <data name="MossMerchantHasNoReward" xml:space="preserve">
+    <value>商人现在没有适合你的奖励。</value>
+  </data>
+  <data name="MossMerchantRareReward" xml:space="preserve">
+    <value>{0} 在赌徒莫斯处赢得了稀有物品！</value>
+  </data>
 </root>

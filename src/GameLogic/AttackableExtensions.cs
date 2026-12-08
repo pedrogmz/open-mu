@@ -10,6 +10,7 @@ using MUnique.OpenMU.DataModel.Attributes;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.GameLogic.Views.World;
@@ -410,19 +411,16 @@ public static class AttackableExtensions
         foreach (var powerUpDefinition in skill.MagicEffectDef?.PowerUpDefinitions ?? Enumerable.Empty<PowerUpDefinition>())
         {
             var regeneration = Stats.IntervalRegenerationAttributes.FirstOrDefault(r => r.CurrentAttribute == powerUpDefinition.TargetAttribute);
-            if (regeneration != null)
-            {
-                var regenerationValue = player.Attributes.CreateElement(powerUpDefinition);
-                var value = regenerationValue.Value + (skillEntry.Level == 0 ? 0 : regenerationValue.Value * skillEntry.CalculateValue() / 100);
-                target.Attributes[regeneration.CurrentAttribute] = Math.Min(
-                    target.Attributes[regeneration.CurrentAttribute] + value,
-                    target.Attributes[regeneration.MaximumAttribute]);
-            }
-            else
+            if (regeneration is null)
             {
                 player.Logger.LogWarning(
                     $"Regeneration skill {skill.Name} is configured to regenerate a non-regeneration-able target attribute {powerUpDefinition.TargetAttribute}.");
+                continue;
             }
+
+            var regenerationValue = player.Attributes.CreateElement(powerUpDefinition);
+            var value = regenerationValue.Value + (skillEntry.Level == 0 ? 0 : regenerationValue.Value * skillEntry.CalculateValue() / 100);
+            await target.RestoreAsync(regeneration.CurrentAttribute, value).ConfigureAwait(false);
         }
     }
 
@@ -592,6 +590,58 @@ public static class AttackableExtensions
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// Determines whether the target can be hit by an area skill cast by <paramref name="attacker"/>.
+    /// </summary>
+    /// <param name="target">The target.</param>
+    /// <param name="attacker">The attacking player.</param>
+    /// <returns><c>true</c>, if the target can be hit by an area skill; otherwise, <c>false</c>.</returns>
+    public static bool CanBeHitByAreaSkill(this IAttackable target, Player attacker)
+    {
+        if (target is not Player targetPlayer)
+        {
+            return true;
+        }
+
+        // Configuration switch: area skills may hit any player.
+        if (attacker.GameContext.Configuration.AreaSkillHitsPlayer)
+        {
+            return true;
+        }
+
+        // Duel opponents can always be hit (existing behavior).
+        if (attacker.IsDuelOpponent(targetPlayer))
+        {
+            return true;
+        }
+
+        // Guild-war opponents can be hit, mirroring the handling of skills
+        // like Fire Scream / Chain Lightning / Dragon Roar.
+        if (targetPlayer.GuildWarContext is { State: GuildWarState.Started } targetGuildWarContext
+            && attacker.GuildWarContext is { State: GuildWarState.Started } attackerGuildWarContext
+            && targetGuildWarContext == attackerGuildWarContext)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Determines whether <paramref name="other"/> is the active duel opponent of <paramref name="player"/>.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="other">The other player.</param>
+    /// <returns><c>true</c>, if both players are duelists in the same started duel; otherwise, <c>false</c>.</returns>
+    public static bool IsDuelOpponent(this Player player, Player other)
+    {
+        return player != other
+               && player.DuelRoom is { State: DuelState.DuelStarted } duelRoom
+               && other.DuelRoom == duelRoom
+               && duelRoom.IsDuelist(player)
+               && duelRoom.IsDuelist(other);
     }
 
     /// <summary>Moves the target randomly.</summary>
@@ -1125,4 +1175,68 @@ public static class AttackableExtensions
         return damage >= defender.Attributes[Stats.HitShockDamageThreshold]
             && Rand.NextRandomBool(defender.Attributes[Stats.HitShockChance]);
     }
+
+    /// <summary>
+    /// Restores the specified current value on the target, publishing the change for players and
+    /// writing directly for other attackables. Removes the player/NPC type switch at call sites.
+    /// </summary>
+    /// <param name="target">The attackable whose value is restored.</param>
+    /// <param name="currentAttribute">The current value, e.g. <see cref="Stats.CurrentHealth"/>.</param>
+    /// <param name="amount">The amount to add.</param>
+    public static async ValueTask RestoreAsync(this IAttackable target, AttributeDefinition currentAttribute, double amount)
+    {
+        if (target is Player player)
+        {
+            await player.RestoreAsync(currentAttribute, amount).ConfigureAwait(false);
+            return;
+        }
+
+        if (target is AttackableNpcBase npc)
+        {
+            npc.RestoreAttribute(currentAttribute, amount);
+            return;
+        }
+
+        if (target.Attributes is { } attributes)
+        {
+            var maximumAttribute = Stats.IntervalRegenerationAttributes
+                .FirstOrDefault(regeneration => regeneration.CurrentAttribute == currentAttribute)?.MaximumAttribute;
+            if (maximumAttribute is { })
+            {
+                attributes[currentAttribute] = Math.Min(attributes[currentAttribute] + (float)amount, attributes[maximumAttribute]);
+            }
+            else
+            {
+                attributes[currentAttribute] += (float)amount;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Scales the specified current value on the target, publishing the change for players and
+    /// writing directly for other attackables.
+    /// </summary>
+    /// <param name="target">The attackable whose value is scaled.</param>
+    /// <param name="currentAttribute">The current value, e.g. <see cref="Stats.CurrentHealth"/>.</param>
+    /// <param name="factor">The factor to apply.</param>
+    public static async ValueTask ScaleAsync(this IAttackable target, AttributeDefinition currentAttribute, float factor)
+    {
+        if (target is Player player)
+        {
+            await player.ScaleAsync(currentAttribute, factor).ConfigureAwait(false);
+            return;
+        }
+
+        if (target is AttackableNpcBase npc)
+        {
+            npc.ScaleAttribute(currentAttribute, factor);
+            return;
+        }
+
+        if (target.Attributes is { } attributes)
+        {
+            attributes[currentAttribute] *= factor;
+        }
+    }
+
 }

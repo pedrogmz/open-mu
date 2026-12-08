@@ -204,7 +204,7 @@ internal class ItemStatProfilesDataTest
         {
             "armor: 422",
             "book: 3",
-            "default: 255",
+            "default: 260",
             "firstTierWing: 5",
             "helper: 27",
             "orb: 25",

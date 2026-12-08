@@ -1096,4 +1096,10 @@ Inventarerweiterungen: {18}</value>
   <data name="JewelBankNoJewelsToDeposit" xml:space="preserve">
     <value>Sie haben keine Juwelen zum Einlagern.</value>
   </data>
+  <data name="MossMerchantHasNoReward" xml:space="preserve">
+    <value>Der Händler hat gerade keine Belohnung für dich.</value>
+  </data>
+  <data name="MossMerchantRareReward" xml:space="preserve">
+    <value>{0} hat bei Moss dem Spieler einen seltenen Gegenstand gewonnen!</value>
+  </data>
 </root>
