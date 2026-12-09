@@ -253,8 +253,8 @@ public partial class Wings : WingsInitializerBase
     /// <remarks>
     /// Size, defense, drop level and durability are the ones of the season 20 client's item data. As this server has no
     /// fourth classes and no level 800, they need level 400 and the third class, like the third wings, whose excellent
-    /// options, additional options and growth per level they share. The Cloak of Isolation belongs to the Grow Lancer,
-    /// which doesn't exist here, so it's a second cloak of the Fist Master.
+    /// options, additional options and growth per level they share. The Cloak of Isolation belongs to the Grow Lancer, so it
+    /// needs its third class, the Shining Lancer.
     /// </remarks>
     /// <param name="thirdWingOptions">The excellent options of the third wings.</param>
     /// <returns>The created items. Fourth wings which already exist are not created again.</returns>
@@ -269,7 +269,7 @@ public partial class Wings : WingsInitializerBase
             this.CreateFourthWing(418, 2, LocalizedString.FromResource(() => ItemNames.CloakOfDominator), 155, CharacterClasses.LordEmperor, this.BuildOptions((0b00, OptionType.HealthRecover), (0b11, OptionType.PhysDamage), (0b10, OptionType.Defense)), thirdWingOptions),
             this.CreateFourthWing(419, 4, LocalizedString.FromResource(() => ItemNames.WingsOfOtherWorld), 170, CharacterClasses.DimensionMaster, this.BuildOptions((0b00, OptionType.HealthRecover), (0b11, OptionType.WizDamage), (0b10, OptionType.CurseDamage)), thirdWingOptions),
             this.CreateFourthWing(420, 2, LocalizedString.FromResource(() => ItemNames.CloakOfJudgment), 170, CharacterClasses.FistMaster, this.BuildOptions((0b00, OptionType.HealthRecover), (0b11, OptionType.PhysDamage), (0b10, OptionType.Defense)), thirdWingOptions),
-            this.CreateFourthWing(421, 2, LocalizedString.FromResource(() => ItemNames.CloakOfIsolation), 170, CharacterClasses.FistMaster, this.BuildOptions((0b00, OptionType.HealthRecover), (0b11, OptionType.PhysDamage), (0b10, OptionType.Defense)), thirdWingOptions),
+            this.CreateFourthWing(421, 2, LocalizedString.FromResource(() => ItemNames.CloakOfIsolation), 170, CharacterClasses.ShiningLancer, this.BuildOptions((0b00, OptionType.HealthRecover), (0b11, OptionType.PhysDamage), (0b10, OptionType.Defense)), thirdWingOptions),
         };
 
         return created.OfType<ItemDefinition>().ToList();
