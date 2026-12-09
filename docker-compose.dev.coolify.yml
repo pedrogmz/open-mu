@@ -1,0 +1,119 @@
+# Coolify: KryonMU development stack, isolated from production.
+#
+# Resource setup (Coolify):
+#   Repository:              pedrogmz/open-mu
+#   Base Directory:          /
+#   Docker Compose Location: docker-compose.dev.coolify.yml
+#
+# What runs here:
+#   - postgres: private, own volume (pgdata-dev); never the production data.
+#   - openmu:   BUILT on the Coolify server from this repo (src/Startup/Dockerfile).
+#   - proxy:    pulled from GHCR, because its WASM client (public/) is not in git.
+#
+# Nothing is published to the internet by default. The three services share the
+# external network `kryonmu-dev`, so the Claude Code container can reach them by
+# service name (`postgres`, `openmu`, `proxy`).
+#
+# One-time, on the Docker host:
+#   docker network create kryonmu-dev
+#
+# Environment variables to set in the Coolify resource:
+#   PROXY_TAG   immutable tag built by open-mu-browser-proxy/scripts/publish-image.ps1
+#               (for example 20261208-1530-a1b2c3d)
+#   OPENMU_ADMIN_USER  optional, defaults to `admin`
+# Coolify also generates SERVICE_USER_POSTGRES, SERVICE_PASSWORD_POSTGRES and
+# SERVICE_PASSWORD_ADMIN for this resource; they are private to it.
+#
+# To open the client from your own browser, uncomment SERVICE_FQDN_PROXY_8085
+# below and let Coolify assign a domain (Traefik adds TLS). Claude does not need
+# it: it reaches the proxy through the shared network.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SERVICE_USER_POSTGRES}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: openmu
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d openmu"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      dev:
+
+  openmu:
+    build:
+      # The fork's server image. Same context/file the GHCR workflow uses.
+      context: ./src
+      dockerfile: Startup/Dockerfile
+    # Local-only tag (no registry): Docker builds it, never pulls it.
+    image: kryonmu-dev-openmu:local
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      DB_HOST: postgres
+      # Superuser: OpenMU creates the database and its own roles with it.
+      DB_ADMIN_USER: ${SERVICE_USER_POSTGRES}
+      DB_ADMIN_PW: ${SERVICE_PASSWORD_POSTGRES}
+      OPENMU_ADMIN_USER: ${OPENMU_ADMIN_USER:-admin}
+      OPENMU_ADMIN_PASSWORD: ${SERVICE_PASSWORD_ADMIN}
+    expose:
+      - "8080"   # admin panel
+      - "44405"  # connect server
+      - "55901-55906"
+      - "45901-45906"
+    volumes:
+      - adminpanel-keys-dev:/app/data-protection-keys
+      - openmu-logs-dev:/app/logs
+    networks:
+      dev:
+        aliases:
+          - openmu-server
+
+  proxy:
+    # Built and pushed from a dev machine (scripts/publish-image.ps1). Pin an
+    # immutable tag; `latest` is shared with production and must not be used here.
+    image: ghcr.io/pedrogmz/openmu-browser-proxy:${PROXY_TAG:?Define PROXY_TAG with a tag built by open-mu-browser-proxy/scripts/publish-image.ps1}
+    pull_policy: always
+    restart: unless-stopped
+    depends_on:
+      openmu:
+        condition: service_started
+    environment:
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: 8085
+      WS_HOST: 127.0.0.1
+      WS_PORT: 7100
+      MU_CONNECT_HOST: openmu
+      MU_CONNECT_PORT: 44405
+      MU_GAME_HOST: openmu
+      # "auto" writes back the host/port the browser used, so the WASM client
+      # reconnects to the same address it came from.
+      PROXY_PUBLIC_HOST: auto
+      PROXY_PUBLIC_PORT: auto
+      TRUSTED_PROXY_IPS: 127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+      # Uncomment to expose the client through Coolify/Traefik:
+      # SERVICE_FQDN_PROXY_8085: ""
+    expose:
+      - "8085"
+    networks:
+      dev:
+
+volumes:
+  pgdata-dev:
+  adminpanel-keys-dev:
+  openmu-logs-dev:
+
+networks:
+  dev:
+    external: true
+    name: kryonmu-dev
