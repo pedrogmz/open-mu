@@ -68,6 +68,26 @@ internal class FourthWingsDataTest
         AssertFourthWings(gameConfiguration);
     }
 
+    /// <summary>
+    /// Tests that the update gives the Cloak of Isolation of an existing database to the Shining Lancer instead of the
+    /// Fist Master, and that applying it twice doesn't change anything.
+    /// </summary>
+    [Test]
+    public async Task UpdateGivesCloakOfIsolationToShiningLancerAsync()
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        var cloak = gameConfiguration.Items.Single(i => i is { Group: 12, Number: 421 });
+        cloak.QualifiedCharacters.Clear();
+        cloak.QualifiedCharacters.Add(gameConfiguration.CharacterClasses.Single(c => c.Number == (byte)CharacterClassNumber.FistMaster));
+
+        var update = new CloakOfIsolationForShiningLancerUpdatePlugIn();
+        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+
+        Assert.That(cloak.QualifiedCharacters.Select(c => (CharacterClassNumber)c.Number), Is.EquivalentTo(new[] { CharacterClassNumber.ShiningLancer }));
+    }
+
     private static void AssertFourthWings(GameConfiguration gameConfiguration)
     {
         AssertFourthWing(gameConfiguration, 414, "Wings of Elysium", 4, 155, CharacterClassNumber.GrandMaster);
@@ -77,7 +97,7 @@ internal class FourthWingsDataTest
         AssertFourthWing(gameConfiguration, 418, "Cloak of Dominator", 2, 155, CharacterClassNumber.LordEmperor);
         AssertFourthWing(gameConfiguration, 419, "Wings of Other World", 4, 170, CharacterClassNumber.DimensionMaster);
         AssertFourthWing(gameConfiguration, 420, "Cloak of Judgment", 2, 170, CharacterClassNumber.FistMaster);
-        AssertFourthWing(gameConfiguration, 421, "Cloak of Isolation", 2, 170, CharacterClassNumber.FistMaster);
+        AssertFourthWing(gameConfiguration, 421, "Cloak of Isolation", 2, 170, CharacterClassNumber.ShiningLancer);
     }
 
     private static bool IsFourthWing(ItemDefinition item)

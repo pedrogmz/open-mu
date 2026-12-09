@@ -3018,6 +3018,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This update gives the Cloak of Isolation to the Shining Lancer instead of the Fist Master..
+        /// </summary>
+        public static string CloakOfIsolationForShiningLancerUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("CloakOfIsolationForShiningLancerUpdatePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cloak of Isolation for the Shining Lancer.
+        /// </summary>
+        public static string CloakOfIsolationForShiningLancerUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("CloakOfIsolationForShiningLancerUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Require the second class for second class items.
         /// </summary>
         public static string SecondClassItemRequirementUpdatePlugIn_Name {
