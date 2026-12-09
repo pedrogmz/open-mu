@@ -21,6 +21,8 @@
 #   PROXY_TAG   immutable tag built by open-mu-browser-proxy/scripts/publish-image.ps1
 #               (for example 20261208-1530-a1b2c3d)
 #   OPENMU_ADMIN_USER  optional, defaults to `admin`
+#   WEB_PUBLIC_DIR     optional, `/wasm-client` serves the client published from
+#                      the Claude container (see the proxy service below)
 # Coolify also generates SERVICE_USER_POSTGRES, SERVICE_PASSWORD_POSTGRES and
 # SERVICE_PASSWORD_ADMIN for this resource; they are private to it.
 #
@@ -103,6 +105,15 @@ services:
       TRUSTED_PROXY_IPS: 127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
       # Uncomment to expose the client through Coolify/Traefik:
       # SERVICE_FQDN_PROXY_8085: ""
+      # Set WEB_PUBLIC_DIR=/wasm-client in Coolify to serve the client that the
+      # Claude container publishes (mu-main/scripts/publish-wasm-dev.sh) instead
+      # of the one baked into the image. Empty = the image's client.
+      WEB_PUBLIC_DIR: ${WEB_PUBLIC_DIR:-}
+    volumes:
+      # Shared with the claude-docker resource, which writes it. Create it once
+      # on the host: mkdir -p /data/kryonmu-dev/wasm-client &&
+      # chown 1000:1000 /data/kryonmu-dev/wasm-client
+      - /data/kryonmu-dev/wasm-client:/wasm-client:ro
     expose:
       - "8085"
     networks:
