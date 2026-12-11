@@ -23,7 +23,8 @@ using MUnique.OpenMU.Persistence.Initialization.Skills;
 /// </para>
 /// <para>
 /// The values are based on the master tree and skill data of season 22. Mechanics which OpenMU doesn't have are left out:
-/// the 'Circle Shield' of the grow lancer, the rune mace nodes of the rune wizard and the elemental defense of the common tree.
+/// the strengthener and mastery of the 'Circle Shield' of the grow lancer, the rune mace nodes of the rune wizard and
+/// the elemental defense of the common tree.
 /// The masteries of attack skills, which add a chance of a class mechanic in season 22, keep the damage bonus of their strengthener.
 /// </para>
 /// </remarks>
@@ -93,10 +94,26 @@ internal partial class SkillsInitializer
         return this.GameConfiguration.Skills.Where(skill => !existingSkills.Contains(skill)).ToList();
     }
 
+    /// <summary>
+    /// Adds the 'Circle Shield' buff skill of the grow lancer and its effect to an existing configuration, if they don't exist yet.
+    /// </summary>
+    /// <returns>The added skill, or <see langword="null"/> if it existed already.</returns>
+    internal Skill? AddCircleShield()
+    {
+        if (this.GameConfiguration.Skills.Any(skill => skill.Number == (short)SkillNumber.CircleShield))
+        {
+            return null;
+        }
+
+        this.CreateCircleShield();
+        return this.GameConfiguration.Skills.First(skill => skill.Number == (short)SkillNumber.CircleShield);
+    }
+
     private void CreateNewSeasonClassMasterTrees()
     {
         this.CreateNewSeasonClassBuffSkills();
         this.CreateNewSeasonClassEffects();
+        this.AddCircleShield();
         this.CreateNewSeasonClassMasterSkills();
         this.AddNewSeasonClassMasterSkillDefinitions();
 
@@ -151,6 +168,20 @@ internal partial class SkillsInitializer
         this.MapSkillToEffect(SkillNumber.Burst, MagicEffectNumber.Burst);
         this.MapSkillToEffect(SkillNumber.Haste, MagicEffectNumber.Haste);
         this.MapSkillToEffect(SkillNumber.IllusionBlade, MagicEffectNumber.IllusionBlade);
+    }
+
+    /// <summary>
+    /// Creates the 'Circle Shield' of the grow lancer, which the grow lancer gets as reward of the quest for the hero status.
+    /// </summary>
+    /// <remarks>
+    /// The buff doesn't power up the grow lancer. While it's active, a player who hits the grow lancer may lose ability points (AG),
+    /// as the <c>CircleShieldPlugIn</c> of the game logic configures it. The level requirement and consumption are those of season 22.
+    /// </remarks>
+    private void CreateCircleShield()
+    {
+        this.CreateSkill(SkillNumber.CircleShield, LocalizedString.FromResource(() => SkillNames.CircleShield), CharacterClasses.AllGrowLancers, abilityConsumption: 50, manaConsumption: 100, levelRequirement: 220, skillType: SkillType.Buff, targetRestriction: SkillTargetRestriction.Self);
+        new CircleShieldEffectInitializer(this.Context, this.GameConfiguration).Initialize();
+        this.MapSkillToEffect(SkillNumber.CircleShield, MagicEffectNumber.CircleShield);
     }
 
     private void MapSkillToEffect(SkillNumber skillNumber, MagicEffectNumber effectNumber)

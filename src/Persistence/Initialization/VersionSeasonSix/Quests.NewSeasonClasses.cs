@@ -59,16 +59,19 @@ internal partial class Quests
     }
 
     /// <summary>
-    /// Adds the buff skills of the rune wizard as rewards of its class evolution quests, if they are missing:
-    /// 'Burst' for the second class and 'Haste' for the hero status.
+    /// Adds the buff skills of the rune wizard and the grow lancer as rewards of their class evolution quests, if they are missing:
+    /// 'Burst' for the second class of the rune wizard, 'Haste' for its hero status and 'Circle Shield' for the hero status of the grow lancer.
     /// </summary>
     /// <remarks>
     /// The skills are added with the master skill trees, so a configuration might not have them yet.
+    /// In season 22, the grow lancer gets 'Circle Shield' from Marlon with the quest 'Secret of the Dark Stone' at level 220.
+    /// Here it gets it with the quest of Marlon for the hero status, at the same level.
     /// </remarks>
     internal void AddNewSeasonClassQuestSkillRewards()
     {
         this.AddSkillReward(235, 1, CharacterClassNumber.RuneWizard, SkillNumber.Burst);
         this.AddSkillReward(229, 2, CharacterClassNumber.RuneSpellMaster, SkillNumber.Haste);
+        this.AddSkillReward(229, 2, CharacterClassNumber.MirageLancer, SkillNumber.CircleShield);
     }
 
     private void AddSkillReward(short questGiverNumber, short questNumber, CharacterClassNumber characterClass, SkillNumber skillNumber)

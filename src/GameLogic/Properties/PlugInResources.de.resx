@@ -2352,4 +2352,19 @@
   <data name="KalimaGateOnKundunKilledPlugInConfiguration_WarpDelay_Name" xml:space="preserve">
     <value>Verzögerung, bis das Tor teleportiert</value>
   </data>
+  <data name="CircleShieldPlugIn_Name" xml:space="preserve">
+    <value>Circle Shield</value>
+  </data>
+  <data name="CircleShieldPlugIn_Description" xml:space="preserve">
+    <value>Ein Spieler, der einen Spieler mit aktivem 'Circle Shield' des Grow Lancers trifft, verliert mit einer Wahrscheinlichkeit AG.</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_MagicEffectNumber_Name" xml:space="preserve">
+    <value>Nummer des magischen Effekts</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_ChancePercent_Name" xml:space="preserve">
+    <value>Wahrscheinlichkeit in Prozent, mit einem Treffer AG zu verlieren</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_AbilityLoss_Name" xml:space="preserve">
+    <value>Verlorene AG</value>
+  </data>
 </root>

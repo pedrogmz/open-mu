@@ -9413,5 +9413,50 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized MossRewardItem_Overrides_Description text.</summary>
         public static string MossRewardItem_Overrides_Description => ResourceManager.GetString("MossRewardItem_Overrides_Description", resourceCulture)!;
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Circle Shield.
+        /// </summary>
+        public static string CircleShieldPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CircleShieldPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lets a player who hits a player with an active &apos;Circle Shield&apos; buff of the grow lancer lose AG by chance..
+        /// </summary>
+        public static string CircleShieldPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CircleShieldPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic effect number of the buff.
+        /// </summary>
+        public static string CircleShieldPlugInConfiguration_MagicEffectNumber_Name {
+            get {
+                return ResourceManager.GetString("CircleShieldPlugInConfiguration_MagicEffectNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chance in percent to lose AG with a hit.
+        /// </summary>
+        public static string CircleShieldPlugInConfiguration_ChancePercent_Name {
+            get {
+                return ResourceManager.GetString("CircleShieldPlugInConfiguration_ChancePercent_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lost AG.
+        /// </summary>
+        public static string CircleShieldPlugInConfiguration_AbilityLoss_Name {
+            get {
+                return ResourceManager.GetString("CircleShieldPlugInConfiguration_AbilityLoss_Name", resourceCulture);
+            }
+        }
     }
 }

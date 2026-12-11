@@ -90,6 +90,21 @@ public static class PlayerTestHelper
     }
 
     /// <summary>
+    /// Gets a test player with the specified game context, whose character can be adjusted before it enters the world.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <param name="configureCharacter">Adjusts the character, e.g. adds attributes which the test character doesn't have.</param>
+    /// <returns>The test player.</returns>
+    public static async ValueTask<Player> CreatePlayerAsync(IGameContext gameContext, Action<Character> configureCharacter)
+    {
+        var player = new TestPlayer(gameContext);
+        var character = CreateCharacter(gameContext);
+        configureCharacter(character);
+        await EnterWorldAsync(player, character).ConfigureAwait(false);
+        return player;
+    }
+
+    /// <summary>
     /// Creates a remote player with an in-memory packet output and a minimal game server context.
     /// </summary>
     /// <param name="clientVersion">The client version of the player.</param>

@@ -2061,6 +2061,15 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Circle Shield.
+        /// </summary>
+        public static string CircleShield {
+            get {
+                return ResourceManager.GetString("CircleShield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Wrath.
         /// </summary>
         public static string Wrath {

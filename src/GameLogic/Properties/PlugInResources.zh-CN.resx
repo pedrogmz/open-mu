@@ -2122,4 +2122,19 @@
   <data name="KalimaGateOnKundunKilledPlugInConfiguration_WarpDelay_Name" xml:space="preserve">
     <value>入口开始传送前的延迟</value>
   </data>
+  <data name="CircleShieldPlugIn_Name" xml:space="preserve">
+    <value>圆环护盾</value>
+  </data>
+  <data name="CircleShieldPlugIn_Description" xml:space="preserve">
+    <value>攻击拥有枪骑士“圆环护盾”增益的玩家时，攻击者有一定几率损失AG。</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_MagicEffectNumber_Name" xml:space="preserve">
+    <value>增益的魔法效果编号</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_ChancePercent_Name" xml:space="preserve">
+    <value>每次命中损失AG的几率（百分比）</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_AbilityLoss_Name" xml:space="preserve">
+    <value>损失的AG</value>
+  </data>
 </root>

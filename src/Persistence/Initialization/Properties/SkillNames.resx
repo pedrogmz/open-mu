@@ -873,6 +873,9 @@
   <data name="Obsidian" xml:space="preserve">
     <value>Obsidian</value>
   </data>
+  <data name="CircleShield" xml:space="preserve">
+    <value>Circle Shield</value>
+  </data>
   <data name="Wrath" xml:space="preserve">
     <value>Wrath</value>
   </data>

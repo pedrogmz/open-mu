@@ -108,8 +108,13 @@ puts an SDK at `C:\Users\Poisson\.local\dotnet` on `PATH`; it was not tried for 
 - **Master trees** (PR 20, stacked on 19): ranks 1–5, master skills 540–597, buffs Obsidian
   273 / Wrath 278 / Burst 286 / Haste 287 / Illusion Blade 292 + Illusion Avatar 291,
   effects 170–174, books 12/272, 12/276, 12/87, 12/88. Burst is the RW `TreasuresOfMu`
-  reward; Haste is the RSM hero-status reward. Circle Shield 272 is still left out. Master
+  reward; Haste is the RSM hero-status reward. Master
   nodes for classes 31/35/39 are sent by `82af7d636`.
+- **Circle Shield** (`feat/circle-shield`): skill 272, effect 175 (30 s, no stats), reward of
+  the Mirage Lancer hero-status quest (S22: 'Secret of the Dark Stone', same NPC and level).
+  `CircleShieldPlugIn`: a player hitting a player with the buff loses 10 AG with 40 %
+  chance (configurable). Existing DBs get it with `AddCircleShieldUpdatePlugIn`; characters
+  who already did the quest don't. Strengthener 703 / mastery 706 are not implemented.
 - **Wrath damage fix** (PR 21, merged `2aae9cf05`; commits `c987762ce`, `20b3e7d62`): the
   buff was applied but added 0 damage because its `BaseDamageBonus` relationship reads
   `TotalStrengthAndAgility`, an attribute only the fairy elf and summoner defined. The

@@ -422,5 +422,14 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("IllusionBladeSkillEffect", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Circle Shield Skill Effect.
+        /// </summary>
+        public static string CircleShieldSkillEffect {
+            get {
+                return ResourceManager.GetString("CircleShieldSkillEffect", resourceCulture);
+            }
+        }
     }
 }
