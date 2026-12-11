@@ -127,7 +127,8 @@ internal class FourthWingsDataTest
             Assert.That(GetPowerUp(item, Stats.DefenseBase).BaseValue, Is.EqualTo(defense));
             Assert.That(GetPowerUp(item, Stats.AttackDamageIncrease).BaseValue, Is.EqualTo(1f + (Wings.FourthWingDamageIncrease / 100f)));
             Assert.That(GetPowerUp(item, Stats.DamageReceiveDecrement).BaseValue, Is.EqualTo(1f - (Wings.FourthWingDamageAbsorb / 100f)));
-            Assert.That(GetPowerUp(item, Stats.CanFly).BaseValue, Is.EqualTo(1));
+            // The wing makes its wearer fly through IsWingEquipped; the character class derives CanFly from it.
+            Assert.That(GetPowerUp(item, Stats.IsWingEquipped).BaseValue, Is.EqualTo(1));
 
             // The bonus per level is the same as for the third wings.
             foreach (var attribute in new[] { Stats.DefenseBase, Stats.AttackDamageIncrease, Stats.DamageReceiveDecrement })
