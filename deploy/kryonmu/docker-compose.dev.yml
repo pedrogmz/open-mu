@@ -1,13 +1,18 @@
 # Coolify: KryonMU development stack, isolated from production.
 #
 # Resource setup (Coolify):
-#   Repository:              pedrogmz/open-mu
+#   Repository:              pedrogmz/open-mu (branch main)
 #   Base Directory:          /
-#   Docker Compose Location: docker-compose.dev.coolify.yml
+#   Docker Compose Location: /deploy/kryonmu/docker-compose.dev.yml
+#
+# Relative paths (the openmu build context ./src) are resolved from the
+# repository root, because Coolify passes --project-directory <repo root>. Run it
+# by hand the same way: docker compose --project-directory . -f deploy/kryonmu/docker-compose.dev.yml ...
 #
 # What runs here:
 #   - postgres: private, own volume (pgdata-dev); never the production data.
-#   - openmu:   BUILT on the Coolify server from this repo (src/Startup/Dockerfile).
+#   - openmu:   BUILT on the Coolify server from this repo (src/Startup/Dockerfile),
+#               redeployed automatically on every push to main.
 #   - proxy:    pulled from GHCR, because its WASM client (public/) is not in git.
 #
 # Nothing is published to the internet by default. The three services share the
@@ -18,7 +23,7 @@
 #   docker network create kryonmu-dev
 #
 # Environment variables to set in the Coolify resource:
-#   PROXY_TAG   immutable tag built by open-mu-browser-proxy/scripts/publish-image.ps1
+#   PROXY_TAG   immutable tag built by scripts/publish-image.ps1 of pedrogmz/open-mu-browser-proxy
 #               (for example 20261208-1530-a1b2c3d)
 #   OPENMU_ADMIN_USER  optional, defaults to `admin`
 #   WEB_PUBLIC_DIR     optional, `/wasm-client` serves the client published from
@@ -82,7 +87,8 @@ services:
           - openmu-server
 
   proxy:
-    # Built and pushed from a dev machine (scripts/publish-image.ps1). Pin an
+    # Built and pushed from a dev machine (scripts/publish-image.ps1 of the
+    # open-mu-browser-proxy repository). Pin an
     # immutable tag; `latest` is shared with production and must not be used here.
     image: ghcr.io/pedrogmz/openmu-browser-proxy:${PROXY_TAG:?Define PROXY_TAG with a tag built by open-mu-browser-proxy/scripts/publish-image.ps1}
     pull_policy: always
