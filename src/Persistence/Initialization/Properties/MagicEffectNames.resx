@@ -168,4 +168,7 @@
   <data name="IllusionBladeSkillEffect" xml:space="preserve">
     <value>Illusion Blade Skill Effect</value>
   </data>
+  <data name="CircleShieldSkillEffect" xml:space="preserve">
+    <value>Circle Shield Skill Effect</value>
+  </data>
 </root>

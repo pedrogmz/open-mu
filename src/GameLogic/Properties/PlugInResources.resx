@@ -2597,4 +2597,19 @@
   <data name="KalimaGateOnKundunKilledPlugInConfiguration_WarpDelay_Name" xml:space="preserve">
     <value>Delay until the gate warps</value>
   </data>
+  <data name="CircleShieldPlugIn_Name" xml:space="preserve">
+    <value>Circle Shield</value>
+  </data>
+  <data name="CircleShieldPlugIn_Description" xml:space="preserve">
+    <value>Lets a player who hits a player with an active 'Circle Shield' buff of the grow lancer lose AG by chance.</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_MagicEffectNumber_Name" xml:space="preserve">
+    <value>Magic effect number of the buff</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_ChancePercent_Name" xml:space="preserve">
+    <value>Chance in percent to lose AG with a hit</value>
+  </data>
+  <data name="CircleShieldPlugInConfiguration_AbilityLoss_Name" xml:space="preserve">
+    <value>Lost AG</value>
+  </data>
 </root>

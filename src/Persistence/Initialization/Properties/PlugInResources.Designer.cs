@@ -3018,6 +3018,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This update adds the buff skill &apos;Circle Shield&apos; of the grow lancer and its effect. The grow lancer gets the skill with the quest for the hero status. While the buff is active, a player who hits the grow lancer may lose AG.
+        /// </summary>
+        public static string AddCircleShieldUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddCircleShieldUpdatePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Circle Shield of the grow lancer.
+        /// </summary>
+        public static string AddCircleShieldUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddCircleShieldUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This update gives the Cloak of Isolation to the Shining Lancer instead of the Fist Master..
         /// </summary>
         public static string CloakOfIsolationForShiningLancerUpdatePlugIn_Description {

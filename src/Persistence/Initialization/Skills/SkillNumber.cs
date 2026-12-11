@@ -132,6 +132,7 @@ internal enum SkillNumber
     Charge = 269,
     PhoenixShot = 270,
     SpinStep = 271,
+    CircleShield = 272,
     Obsidian = 273,
     MagicPin = 274,
     Clash = 275,

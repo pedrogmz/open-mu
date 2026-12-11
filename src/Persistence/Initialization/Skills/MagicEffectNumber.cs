@@ -470,6 +470,11 @@ internal enum MagicEffectNumber : short
     /// </summary>
     IllusionBlade = 174,
 
+    /// <summary>
+    /// The circle shield buff effect of the grow lancer.
+    /// </summary>
+    CircleShield = 175,
+
     // Artificial effects which are not sent to the client, starting at 200.
 
     /// <summary>

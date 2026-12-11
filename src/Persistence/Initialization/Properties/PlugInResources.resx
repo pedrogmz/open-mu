@@ -604,6 +604,8 @@
   <data name="SecondClassItemRequirementUpdatePlugIn_Description" xml:space="preserve"><value>This update removes the first classes of the Dark Wizard, Dark Knight, Fairy Elf and Summoner from the items which require their second class, like the Wings of Dragon.</value></data>
   <data name="CloakOfIsolationForShiningLancerUpdatePlugIn_Name" xml:space="preserve"><value>Cloak of Isolation for the Shining Lancer</value></data>
   <data name="CloakOfIsolationForShiningLancerUpdatePlugIn_Description" xml:space="preserve"><value>This update gives the Cloak of Isolation to the Shining Lancer instead of the Fist Master.</value></data>
+  <data name="AddCircleShieldUpdatePlugIn_Name" xml:space="preserve"><value>Add Circle Shield of the grow lancer</value></data>
+  <data name="AddCircleShieldUpdatePlugIn_Description" xml:space="preserve"><value>This update adds the buff skill 'Circle Shield' of the grow lancer and its effect. The grow lancer gets the skill with the quest for the hero status. While the buff is active, a player who hits the grow lancer may lose AG.</value></data>
   <data name="SkillBehaviourAsDataUpdatePlugIn_Name" xml:space="preserve">
     <value>Skill behaviour as data</value>
   </data>

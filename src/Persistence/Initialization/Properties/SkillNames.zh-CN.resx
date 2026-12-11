@@ -873,6 +873,9 @@
   <data name="Obsidian" xml:space="preserve">
     <value>黑曜石</value>
   </data>
+  <data name="CircleShield" xml:space="preserve">
+    <value>圆环护盾</value>
+  </data>
   <data name="Wrath" xml:space="preserve">
     <value>愤怒</value>
   </data>
