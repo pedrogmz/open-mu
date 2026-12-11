@@ -42,10 +42,11 @@ public abstract class UnlockCharacterAtLevelBase : ICharacterLevelUpPlugIn, IPla
     /// <inheritdoc />
     public ValueTask PlayerStateChangedAsync(Player player, State previousState, State currentState)
     {
-        if (currentState == PlayerState.CharacterSelection && player.Account is { } account)
+        // The characters may be missing, e.g. when the account wasn't fully loaded.
+        if (currentState == PlayerState.CharacterSelection && player.Account is { IsBot: false, Characters: { } characters })
         {
-            var highestLevel = account.Characters
-                .Select(c => c.Attributes.FirstOrDefault(a => a.Definition == Stats.Level)?.Value ?? 0)
+            var highestLevel = characters
+                .Select(c => c.Attributes?.FirstOrDefault(a => a.Definition == Stats.Level)?.Value ?? 0)
                 .DefaultIfEmpty(0)
                 .Max();
             this.TryUnlock(player, highestLevel);

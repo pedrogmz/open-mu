@@ -12,6 +12,7 @@ using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.PlugIns.MossMerchant;
 using MUnique.OpenMU.Persistence;
+using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 using MUnique.OpenMU.Persistence.InMemory;
 using BasicModel = MUnique.OpenMU.Persistence.BasicModel;
 
@@ -537,7 +538,8 @@ public class MossRewardGeneratorTest
 
     /// <summary>
     /// Tests that every weapon which monsters can drop and which has no sockets is a reward of exactly one moss category, except the
-    /// gloves of the Rage Fighter, which fit none of them, and the excluded weapons of <see cref="MossRewardDefaults"/>.
+    /// gloves of the Rage Fighter and the weapons of the classes of later seasons (Grow Lancer, Rune Wizard, Illusion Knight),
+    /// which fit none of them, and the excluded weapons of <see cref="MossRewardDefaults"/>.
     /// Rare rewards are fixed items which monsters don't drop.
     /// </summary>
     /// <returns>The task.</returns>
@@ -554,12 +556,22 @@ public class MossRewardGeneratorTest
 
         var missing = configuration.Items
             .Where(item => item.Group <= LastWeaponGroup && item.DropsFromMonsters && !item.IsAmmunition && item.MaximumSockets == 0)
+            .Where(item => !IsWeaponOfLaterSeasonClasses(item))
             .Select(item => new ItemIdentifier(item.Number, item.Group))
             .Where(identifier => !RageFighterGloves.Contains(identifier)
                 && !MossRewardDefaults.ExcludedWeapons.Contains(identifier)
                 && !rewarded.Contains(identifier))
             .ToList();
         Assert.That(missing, Is.Empty);
+    }
+
+    /// <summary>
+    /// Determines whether only classes of later seasons can use the item. Their class numbers follow the ones of season 6.
+    /// </summary>
+    private static bool IsWeaponOfLaterSeasonClasses(ItemDefinition item)
+    {
+        return item.QualifiedCharacters.Count > 0
+            && item.QualifiedCharacters.All(c => c.Number >= (byte)CharacterClassNumber.GrowLancer);
     }
 
     private static MossRewardItem CreateReward(short number, int weight = 1)
