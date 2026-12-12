@@ -21,7 +21,7 @@ este repo.
 ## Compilar y probar
 
 ```sh
-dotnet build src/MUnique.OpenMU.sln
+dotnet build src/MUnique.OpenMU.slnx
 dotnet test tests/MUnique.OpenMU.Tests --no-build
 ```
 
