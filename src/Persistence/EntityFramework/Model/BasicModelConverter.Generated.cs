@@ -2952,6 +2952,7 @@ internal sealed class BasicModelConverter
         target.SpawnTrigger = source.SpawnTrigger;
         target.WaveNumber = source.WaveNumber;
         target.MaximumHealthOverride = source.MaximumHealthOverride;
+        target.RespawnDelayOverride = source.RespawnDelayOverride;
         return target;
     }
 
