@@ -329,6 +329,9 @@ public class PlayerShopCurrenciesTest
     [TestCase("jos", ShopPriceKind.Item)]
     [TestCase("14/13", ShopPriceKind.Item)]
     [TestCase("gp", ShopPriceKind.AccountCoin)]
+    [TestCase("kc", ShopPriceKind.AccountCoin)]
+    [TestCase("kryon", ShopPriceKind.AccountCoin)]
+    [TestCase("wcoinc", ShopPriceKind.AccountCoin)]
     [TestCase("14/99", null)]
     [TestCase("gold", null)]
     public async ValueTask ParseCurrencyAsync(string text, ShopPriceKind? expectedKind)

@@ -74,5 +74,5 @@ the chat, which works with every client:
 
 The currency can be `zen`, a price item by its group and number (e.g. `14/13`),
 one of the jewels by name (`bless`/`job`, `soul`/`jos`, `chaos`/`joc`,
-`creation`/`jocr`, `life`/`jol`) or an account coin (`wcoinc`/`wcc`,
+`creation`/`jocr`, `life`/`jol`) or an account coin (`kc`/`kryon`/`wcoinc`/`wcc` for the Kryon Coin,
 `wcoinp`/`wcp`, `goblin`/`gp`). The store has to be closed to change its prices.

@@ -34,7 +34,7 @@ public static class ShopPrices
 
     private static readonly IReadOnlyList<(CashShopCoinType CoinType, string NameResourceKey, string[] ChatAliases, Func<PlayerShopCurrenciesConfiguration, bool> IsAllowed)> Coins =
     [
-        (CashShopCoinType.WCoinC, nameof(PlayerMessage.ShopCurrencyWCoinC), ["wcoinc", "wcc"], c => c.IsWCoinCAllowed),
+        (CashShopCoinType.WCoinC, nameof(PlayerMessage.ShopCurrencyWCoinC), ["kc", "kryon", "wcoinc", "wcc"], c => c.IsWCoinCAllowed),
         (CashShopCoinType.WCoinP, nameof(PlayerMessage.ShopCurrencyWCoinP), ["wcoinp", "wcp"], c => c.IsWCoinPAllowed),
         (CashShopCoinType.GoblinPoints, nameof(PlayerMessage.ShopCurrencyGoblinPoints), ["goblin", "gp"], c => c.IsGoblinPointsAllowed),
     ];
