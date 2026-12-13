@@ -2993,7 +2993,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to WCoin (C).
+        ///   Looks up a localized string similar to Kryon Coin.
         /// </summary>
         public static string ShopCurrencyWCoinC {
             get {
