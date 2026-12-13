@@ -4390,7 +4390,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Gives players Goblin Points of the cash shop for their play time..
+        ///   Looks up a localized string similar to Gives players coins of the cash shop for their play time, by default Goblin Points..
         /// </summary>
         public static string GoblinPointsForPlayTimePlugIn_Description {
             get {
@@ -4417,7 +4417,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Goblin Points for play time.
+        ///   Looks up a localized string similar to Cash shop coins for play time.
         /// </summary>
         public static string GoblinPointsForPlayTimePlugIn_Name {
             get {

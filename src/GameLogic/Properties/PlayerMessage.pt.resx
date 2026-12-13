@@ -1033,8 +1033,8 @@ Extensões de inventário: {18}</value>
   <data name="CrywolfContractMounted" xml:space="preserve">
     <value>Não é possível firmar contrato com um altar estando montado.</value>
   </data>
-  <data name="GoblinPointsForPlayTime" xml:space="preserve">
-    <value>Você recebeu {0} Goblin Points pelo seu tempo de jogo.</value>
+  <data name="CashShopCoinsForPlayTime" xml:space="preserve">
+    <value>Você recebeu {0} {1} pelo seu tempo de jogo.</value>
   </data>
   <data name="CashShopVaultExtended" xml:space="preserve">
     <value>Seu baú foi expandido.</value>

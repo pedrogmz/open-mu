@@ -41,11 +41,12 @@ payment provider or a website creates through the
 [web API](../admin-panel/authentication.md#granting-cash-shop-coins). The game
 server applies a grant the next time the player opens the cash shop.
 
-The plugin **Goblin Points for play time** (deactivated by default) gives players
-Goblin Points each time they played for a configured interval. It's configured on
+The plugin **Cash shop coins for play time** (deactivated by default) gives players
+coins each time they played for a configured interval. It's configured on
 the Plugins page: the interval (default 1 hour), the points (default 10), the
-minimum character level, and whether characters which level offline get them,
-too.
+coin type (default Goblin Points), the minimum character level, and whether
+characters which level offline get them, too. A server which uses one main coin
+can give that coin for play time by choosing its coin type, e.g. WCoin (C).
 
 ## Product catalog
 

@@ -186,10 +186,21 @@ public static class ShopPrices
                 }
 
             case ShopPriceKind.AccountCoin:
-                return player.GetLocalizedMessage(Coins.First(coin => coin.CoinType == price.CoinType).NameResourceKey);
+                return player.GetCoinName(price.CoinType!.Value);
             default:
                 return player.GetLocalizedMessage(nameof(PlayerMessage.ShopCurrencyZen));
         }
+    }
+
+    /// <summary>
+    /// Gets the localized name of an account coin type, e.g. "Goblin Points".
+    /// </summary>
+    /// <param name="player">The player to which the name is shown.</param>
+    /// <param name="coinType">The coin type.</param>
+    /// <returns>The localized name.</returns>
+    public static string GetCoinName(this Player player, CashShopCoinType coinType)
+    {
+        return player.GetLocalizedMessage(Coins.First(coin => coin.CoinType == coinType).NameResourceKey);
     }
 
     /// <summary>

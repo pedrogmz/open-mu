@@ -1657,10 +1657,10 @@
     <value>The in-game cash shop. When it's deactivated, the cash shop can't be opened. Its configuration holds the settings, e.g. about gifts and the storage size.</value>
   </data>
   <data name="GoblinPointsForPlayTimePlugIn_Name" xml:space="preserve">
-    <value>Goblin Points for play time</value>
+    <value>Cash shop coins for play time</value>
   </data>
   <data name="GoblinPointsForPlayTimePlugIn_Description" xml:space="preserve">
-    <value>Gives players Goblin Points of the cash shop for their play time.</value>
+    <value>Gives players coins of the cash shop for their play time, by default Goblin Points.</value>
   </data>
   <data name="GuildMasterInactivityPlugIn_Name" xml:space="preserve">
     <value>Guild master inactivity</value>

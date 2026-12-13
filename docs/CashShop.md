@@ -173,7 +173,8 @@ Custom plugins can hook into purchases (and gifts):
 [Product delivery](#product-delivery).
 
 `GoblinPointsForPlayTimePlugIn` (`IPeriodicTaskPlugIn`, disabled by default)
-gives Goblin Points for play time. As it runs on the game server, which owns the
+gives coins for play time: Goblin Points by default, or the coin type of its
+configuration, e.g. WCoin (C) for a server which uses one main coin. As it runs on the game server, which owns the
 balance, it changes the balance directly instead of adding a grant.
 
 ### Product delivery
@@ -438,7 +439,7 @@ Before the pull request(s):
 |---|---|
 | `tests/MUnique.OpenMU.Tests/CashShopActionsTest.cs` | opening, points, storage, buy, use (incl. rollback on a full inventory), gift, coin grants |
 | `tests/MUnique.OpenMU.Tests/CashShopProductDeliveryTest.cs` | delivery selection, inactive plugins, the built-in delivery plugins |
-| `tests/MUnique.OpenMU.Tests/GoblinPointsForPlayTimePlugInTest.cs` | Goblin Points for play time |
+| `tests/MUnique.OpenMU.Tests/GoblinPointsForPlayTimePlugInTest.cs` | Coins for play time |
 | `tests/MUnique.OpenMU.Tests/CashShopRemoteViewTests.cs` | packet bytes, paging, storage indexes |
 | `tests/MUnique.OpenMU.Persistence.Initialization.Tests/CashShopUpdateTest.cs` | fresh database, update plugin incl. a catalog without the delivery items, idempotence |
 | `tests/MUnique.OpenMU.Web.Tests/Api/CashShopControllerTests.cs` | API status codes, references |

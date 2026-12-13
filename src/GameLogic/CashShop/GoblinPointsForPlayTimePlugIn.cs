@@ -8,16 +8,18 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Offline;
+using MUnique.OpenMU.GameLogic.PlayerShopCurrencies;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// Gives players Goblin Points for their play time.
+/// Gives players coins of the cash shop for their play time, by default Goblin Points.
 /// </summary>
 /// <remarks>
-/// A player gets the points each time it played for the configured interval since it entered
-/// the game or got the points the last time. The game server owns the balance, so it's changed
+/// The type of the coins is configurable, so that a server can give its main coin for play time, too.
+/// A player gets the coins each time it played for the configured interval since it entered
+/// the game or got the coins the last time. The game server owns the balance, so it's changed
 /// directly instead of by a coin grant.
 /// </remarks>
 [PlugIn]
@@ -70,7 +72,7 @@ public class GoblinPointsForPlayTimePlugIn : IPeriodicTaskPlugIn, ISupportCustom
             }
 
             countingSince.Value = now;
-            await this.GivePointsAsync(player, configuration.Points).ConfigureAwait(false);
+            await this.GiveCoinsAsync(player, configuration.CoinType, configuration.Points).ConfigureAwait(false);
         }
     }
 
@@ -94,9 +96,9 @@ public class GoblinPointsForPlayTimePlugIn : IPeriodicTaskPlugIn, ISupportCustom
                && (player.Attributes?[Stats.Level] ?? 0) >= configuration.MinimumLevel;
     }
 
-    private async ValueTask GivePointsAsync(Player player, int points)
+    private async ValueTask GiveCoinsAsync(Player player, CashShopCoinType coinType, int amount)
     {
-        if (points <= 0 || player.Account is not { } account)
+        if (amount <= 0 || player.Account is not { } account)
         {
             return;
         }
@@ -105,14 +107,14 @@ public class GoblinPointsForPlayTimePlugIn : IPeriodicTaskPlugIn, ISupportCustom
         {
             await player.RunPersistenceExclusiveAsync(() =>
             {
-                account.GoblinPoints = (int)Math.Min((long)account.GoblinPoints + points, int.MaxValue);
+                account.SetCashShopCoins(coinType, (int)Math.Min((long)account.GetCashShopCoins(coinType) + amount, int.MaxValue));
                 return ValueTask.CompletedTask;
             }).ConfigureAwait(false);
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.GoblinPointsForPlayTime), points).ConfigureAwait(false);
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.CashShopCoinsForPlayTime), amount, player.GetCoinName(coinType)).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            player.Logger.LogError(ex, "Error when giving Goblin Points for the play time of player {player}.", player);
+            player.Logger.LogError(ex, "Error when giving {coinType} for the play time of player {player}.", coinType, player);
         }
     }
 }

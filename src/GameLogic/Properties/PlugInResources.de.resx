@@ -1855,10 +1855,10 @@
     <value>Der Cash-Shop im Spiel. Ist er deaktiviert, kann der Cash-Shop nicht geöffnet werden. Seine Konfiguration enthält die Einstellungen, z. B. zu Geschenken und zur Lagergröße.</value>
   </data>
   <data name="GoblinPointsForPlayTimePlugIn_Name" xml:space="preserve">
-    <value>Goblin-Punkte für Spielzeit</value>
+    <value>Cash-Shop-Münzen für Spielzeit</value>
   </data>
   <data name="GoblinPointsForPlayTimePlugIn_Description" xml:space="preserve">
-    <value>Gibt Spielern Goblin-Punkte des Cash-Shops für ihre Spielzeit.</value>
+    <value>Gibt Spielern Münzen des Cash-Shops für ihre Spielzeit, standardmäßig Goblin-Punkte.</value>
   </data>
   <data name="VaultExtensionDeliveryPlugIn_Name" xml:space="preserve">
     <value>Cash-Shop: Tresorerweiterungszertifikat</value>

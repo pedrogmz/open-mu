@@ -922,8 +922,8 @@ Verwendete Fruchtpunkte: {16}
 Verwendete negative Fruchtpunkte: {17}
 Inventarerweiterungen: {18}</value>
   </data>
-  <data name="GoblinPointsForPlayTime" xml:space="preserve">
-    <value>Sie haben {0} Goblin-Punkte für Ihre Spielzeit erhalten.</value>
+  <data name="CashShopCoinsForPlayTime" xml:space="preserve">
+    <value>Sie haben {0} {1} für Ihre Spielzeit erhalten.</value>
   </data>
   <data name="CashShopVaultExtended" xml:space="preserve">
     <value>Ihr Tresor wurde erweitert.</value>
