@@ -15,9 +15,18 @@ public class GoblinPointsForPlayTimeConfiguration
     public TimeSpan Interval { get; set; } = TimeSpan.FromHours(1);
 
     /// <summary>
-    /// Gets or sets the number of Goblin Points which a player gets per <see cref="Interval"/>.
+    /// Gets or sets the number of coins which a player gets per <see cref="Interval"/>.
     /// </summary>
     public int Points { get; set; } = 10;
+
+    /// <summary>
+    /// Gets or sets the type of the coins which a player gets.
+    /// </summary>
+    /// <remarks>
+    /// A configuration which was saved before this setting existed doesn't contain it,
+    /// so it keeps this default and still gives Goblin Points.
+    /// </remarks>
+    public CashShopCoinType CoinType { get; set; } = CashShopCoinType.GoblinPoints;
 
     /// <summary>
     /// Gets or sets the minimum level of the character.

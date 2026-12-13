@@ -268,6 +268,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You received {0} {1} for your play time..
+        /// </summary>
+        public static string CashShopCoinsForPlayTime {
+            get {
+                return ResourceManager.GetString("CashShopCoinsForPlayTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Your inventory has been extended. Select your character again to use the new space..
         /// </summary>
         public static string CashShopInventoryExtended {
@@ -1036,15 +1045,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string GensRequiredToCreateGuild {
             get {
                 return ResourceManager.GetString("GensRequiredToCreateGuild", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You received {0} Goblin Points for your play time..
-        /// </summary>
-        public static string GoblinPointsForPlayTime {
-            get {
-                return ResourceManager.GetString("GoblinPointsForPlayTime", resourceCulture);
             }
         }
         

@@ -4,6 +4,8 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using System.Text.Json;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.CashShop;
@@ -62,6 +64,32 @@ public class GoblinPointsForPlayTimePlugInTest
         var otherPlugIn = new GoblinPointsForPlayTimePlugIn { Configuration = new GoblinPointsForPlayTimeConfiguration { Interval = TimeSpan.Zero, Points = 5 } };
         await otherPlugIn.ExecuteTaskAsync((GameContext)playerWithoutCashShop.GameContext).ConfigureAwait(false);
         Assert.That(playerWithoutCashShop.Account!.GoblinPoints, Is.Zero);
+    }
+
+    /// <summary>
+    /// Tests that a player gets the configured coin type instead of Goblin Points.
+    /// </summary>
+    [Test]
+    public async Task PlayerGetsConfiguredCoinTypeAsync()
+    {
+        var player = await CreatePlayerAsync().ConfigureAwait(false);
+        var plugIn = new GoblinPointsForPlayTimePlugIn { Configuration = new GoblinPointsForPlayTimeConfiguration { Interval = TimeSpan.Zero, Points = 5, CoinType = CashShopCoinType.WCoinC } };
+
+        await plugIn.ExecuteTaskAsync((GameContext)player.GameContext).ConfigureAwait(false);
+
+        Assert.That(player.Account!.WCoinC, Is.EqualTo(5));
+        Assert.That(player.Account.GoblinPoints, Is.Zero);
+    }
+
+    /// <summary>
+    /// Tests that a configuration which was saved before the coin type existed still gives Goblin Points.
+    /// </summary>
+    [Test]
+    public void ConfigurationWithoutCoinTypeGivesGoblinPoints()
+    {
+        var configuration = JsonSerializer.Deserialize<GoblinPointsForPlayTimeConfiguration>("""{"Interval":"01:00:00","Points":10}""");
+
+        Assert.That(configuration!.CoinType, Is.EqualTo(CashShopCoinType.GoblinPoints));
     }
 
     private static async ValueTask<Player> CreatePlayerAsync(bool isCashShopActive = true)
