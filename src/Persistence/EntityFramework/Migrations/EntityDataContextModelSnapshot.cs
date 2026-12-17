@@ -1844,8 +1844,14 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasColumnType("interval")
                         .HasDefaultValue(new TimeSpan(0, 0, 1, 0, 0));
 
+                    b.Property<bool>("ItemLevelRequirementCountsMasterLevel")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("LetterSendPrice")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("LimitMonsterRandomMovesToSpawnArea")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("MasterExperienceFormula")
                         .ValueGeneratedOnAdd()
@@ -2428,6 +2434,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("IntroducedIn")
+                        .HasColumnType("integer");
+
                     b.Property<string>("ItemCraftingHandlerClassName")
                         .IsRequired()
                         .HasColumnType("text");
@@ -2439,7 +2448,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<byte>("Number")
+                    b.Property<short>("Number")
                         .HasColumnType("smallint");
 
                     b.Property<Guid?>("SimpleCraftingSettingsId")
@@ -2466,6 +2475,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<int>("FailResult")
                         .HasColumnType("integer");
+
+                    b.Property<byte>("LevelAfterFail")
+                        .HasColumnType("smallint");
 
                     b.Property<byte>("MaximumAmount")
                         .HasColumnType("smallint");

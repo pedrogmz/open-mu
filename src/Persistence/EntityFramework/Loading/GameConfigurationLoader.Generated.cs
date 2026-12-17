@@ -13,7 +13,7 @@ internal sealed partial class GameConfigurationLoader
 {
     private static readonly string[] Statements =
     [
-        "select \"Id\", \"AncientDropLevelBonus\", \"AreaSkillHitsPlayer\", \"CashShopConfigurationId\", \"CastleSiegeConfigurationId\", \"CharacterNameRegex\", \"ClampMoneyOnPickup\", \"DamagePerOneItemDurability\", \"DamagePerOnePetDurability\", \"DuelConfigurationId\", \"ExcellentDropLevelBonus\", \"ExcellentItemDropLevelDelta\", \"ExperienceFormula\", \"ExperienceRate\", \"HitsPerOneItemDurability\", \"InfoRange\", \"ItemDropDuration\", \"LetterSendPrice\", \"MasterExperienceFormula\", \"MasterExperienceRate\", \"MaximumCharactersPerAccount\", \"MaximumInventoryMoney\", \"MaximumItemOptionLevelDrop\", \"MaximumLetters\", \"MaximumLevel\", \"MaximumMasterLevel\", \"MaximumPartySize\", \"MaximumPasswordLength\", \"MaximumVaultMoney\", \"MinimumMonsterLevelForMasterExperience\", \"PreventExperienceOverflow\", \"RecoveryInterval\", \"ShouldDropMoney\" from config.\"GameConfiguration\"",
+        "select \"Id\", \"AncientDropLevelBonus\", \"AreaSkillHitsPlayer\", \"CashShopConfigurationId\", \"CastleSiegeConfigurationId\", \"CharacterNameRegex\", \"ClampMoneyOnPickup\", \"DamagePerOneItemDurability\", \"DamagePerOnePetDurability\", \"DuelConfigurationId\", \"ExcellentDropLevelBonus\", \"ExcellentItemDropLevelDelta\", \"ExperienceFormula\", \"ExperienceRate\", \"HitsPerOneItemDurability\", \"InfoRange\", \"ItemDropDuration\", \"ItemLevelRequirementCountsMasterLevel\", \"LetterSendPrice\", \"LimitMonsterRandomMovesToSpawnArea\", \"MasterExperienceFormula\", \"MasterExperienceRate\", \"MaximumCharactersPerAccount\", \"MaximumInventoryMoney\", \"MaximumItemOptionLevelDrop\", \"MaximumLetters\", \"MaximumLevel\", \"MaximumMasterLevel\", \"MaximumPartySize\", \"MaximumPasswordLength\", \"MaximumVaultMoney\", \"MinimumMonsterLevelForMasterExperience\", \"PreventExperienceOverflow\", \"RecoveryInterval\", \"ShouldDropMoney\" from config.\"GameConfiguration\"",
         "select \"Id\", \"Description\", \"Designation\", \"GameConfigurationId\", \"MaximumValue\" from config.\"AttributeDefinition\"",
         "select \"Id\", \"BannerSaleZone\", \"BannerYear\", \"BannerYearId\", \"ScriptSaleZone\", \"ScriptYear\", \"ScriptYearId\" from config.\"CashShopConfiguration\"",
         "select \"Id\", \"CashShopConfigurationId\", \"CoinType\", \"IsBundle\", \"IsForSale\", \"IsGiftable\", \"Name\", \"PackageSequence\", \"Price\" from config.\"CashShopPackage\"",
@@ -72,9 +72,9 @@ internal sealed partial class GameConfigurationLoader
         "select \"Id\", \"AttackDelay\", \"AttackRange\", \"AttackSkillId\", \"Attribute\", \"Designation\", \"DropsNoZen\", \"GameConfigurationId\", \"IntelligenceTypeName\", \"IntroducedIn\", \"IsActive\", \"MerchantStoreId\", \"MoveDelay\", \"MoveRange\", \"NpcWindow\", \"Number\", \"NumberOfMaximumItemDrops\", \"ObjectKind\", \"RespawnDelay\", \"ViewRange\" from config.\"MonsterDefinition\"",
         "select \"Id\", \"AttributeDefinitionId\", \"MonsterDefinitionId\", \"Value\" from config.\"MonsterAttribute\"",
         "select \"Id\", \"MagicEffectDefinitionId\", \"MaximumLevel\", \"MinimumLevel\", \"MonsterDefinitionId\" from config.\"Buff\"",
-        "select \"Id\", \"ItemCraftingHandlerClassName\", \"MonsterDefinitionId\", \"Name\", \"Number\", \"SimpleCraftingSettingsId\" from config.\"ItemCrafting\"",
+        "select \"Id\", \"IntroducedIn\", \"ItemCraftingHandlerClassName\", \"MonsterDefinitionId\", \"Name\", \"Number\", \"SimpleCraftingSettingsId\" from config.\"ItemCrafting\"",
         "select \"Id\", \"MaximumSuccessPercent\", \"Money\", \"MoneyPerFinalSuccessPercentage\", \"MultipleAllowed\", \"NpcPriceDivisor\", \"ResultItemExcellentOptionChance\", \"ResultItemExcellentOptionCountTableId\", \"ResultItemLuckOptionChance\", \"ResultItemMaxExcOptionCount\", \"ResultItemSelect\", \"ResultItemSkillChance\", \"ResultItemSocketCountTableId\", \"SuccessPercent\", \"SuccessPercentageAdditionForAncientItem\", \"SuccessPercentageAdditionForExcellentItem\", \"SuccessPercentageAdditionForGuardianItem\", \"SuccessPercentageAdditionForLuck\", \"SuccessPercentageAdditionForSocketItem\" from config.\"SimpleCraftingSettings\"",
-        "select \"Id\", \"AddPercentage\", \"FailResult\", \"MaximumAmount\", \"MaximumItemLevel\", \"MinimumAmount\", \"MinimumItemLevel\", \"NpcPriceDivisor\", \"Reference\", \"SimpleCraftingSettingsId\", \"SuccessResult\" from config.\"ItemCraftingRequiredItem\"",
+        "select \"Id\", \"AddPercentage\", \"FailResult\", \"LevelAfterFail\", \"MaximumAmount\", \"MaximumItemLevel\", \"MinimumAmount\", \"MinimumItemLevel\", \"NpcPriceDivisor\", \"Reference\", \"SimpleCraftingSettingsId\", \"SuccessResult\" from config.\"ItemCraftingRequiredItem\"",
         "select \"Id\", \"AddLevel\", \"Durability\", \"ExcellentOptionChance\", \"ItemDefinitionId\", \"RandomMaximumLevel\", \"RandomMinimumLevel\", \"Reference\", \"SimpleCraftingSettingsId\" from config.\"ItemCraftingResultItem\"",
         "select \"Id\", \"Money\" from data.\"ItemStorage\" where (\"Id\" in (select \"MerchantStoreId\" from config.\"MonsterDefinition\"))",
         "select \"Id\", \"DefinitionId\", \"Durability\", \"ExpiresAt\", \"HasSkill\", \"ItemSlot\", \"ItemStorageId\", \"Level\", \"PetExperience\", \"SocketCount\", \"StorePrice\", \"StorePriceCoinType\", \"StorePriceItemDefinitionId\" from data.\"Item\" where (\"ItemStorageId\" in (select \"Id\" from (select * from data.\"ItemStorage\" where (\"Id\" in (select \"MerchantStoreId\" from config.\"MonsterDefinition\"))) \"ItemStorage\") or \"Id\" in (select \"ItemRewardId\" from config.\"QuestReward\"))",
@@ -398,22 +398,24 @@ internal sealed partial class GameConfigurationLoader
             entity.HitsPerOneItemDurability = reader.GetDouble(14);
             entity.InfoRange = (global::System.Byte)reader.GetInt16(15);
             entity.ItemDropDuration = reader.GetFieldValue<global::System.TimeSpan>(16);
-            entity.LetterSendPrice = reader.GetInt32(17);
-            if (!reader.IsDBNull(18)) { entity.MasterExperienceFormula = reader.GetString(18); }
-            entity.MasterExperienceRate = reader.GetFloat(19);
-            entity.MaximumCharactersPerAccount = (global::System.Byte)reader.GetInt16(20);
-            entity.MaximumInventoryMoney = reader.GetInt32(21);
-            entity.MaximumItemOptionLevelDrop = (global::System.Byte)reader.GetInt16(22);
-            entity.MaximumLetters = reader.GetInt32(23);
-            entity.MaximumLevel = reader.GetInt16(24);
-            entity.MaximumMasterLevel = reader.GetInt16(25);
-            entity.MaximumPartySize = (global::System.Byte)reader.GetInt16(26);
-            entity.MaximumPasswordLength = reader.GetInt32(27);
-            entity.MaximumVaultMoney = reader.GetInt32(28);
-            entity.MinimumMonsterLevelForMasterExperience = (global::System.Byte)reader.GetInt16(29);
-            entity.PreventExperienceOverflow = reader.GetBoolean(30);
-            entity.RecoveryInterval = reader.GetInt32(31);
-            entity.ShouldDropMoney = reader.GetBoolean(32);
+            entity.ItemLevelRequirementCountsMasterLevel = reader.GetBoolean(17);
+            entity.LetterSendPrice = reader.GetInt32(18);
+            entity.LimitMonsterRandomMovesToSpawnArea = reader.GetBoolean(19);
+            if (!reader.IsDBNull(20)) { entity.MasterExperienceFormula = reader.GetString(20); }
+            entity.MasterExperienceRate = reader.GetFloat(21);
+            entity.MaximumCharactersPerAccount = (global::System.Byte)reader.GetInt16(22);
+            entity.MaximumInventoryMoney = reader.GetInt32(23);
+            entity.MaximumItemOptionLevelDrop = (global::System.Byte)reader.GetInt16(24);
+            entity.MaximumLetters = reader.GetInt32(25);
+            entity.MaximumLevel = reader.GetInt16(26);
+            entity.MaximumMasterLevel = reader.GetInt16(27);
+            entity.MaximumPartySize = (global::System.Byte)reader.GetInt16(28);
+            entity.MaximumPasswordLength = reader.GetInt32(29);
+            entity.MaximumVaultMoney = reader.GetInt32(30);
+            entity.MinimumMonsterLevelForMasterExperience = (global::System.Byte)reader.GetInt16(31);
+            entity.PreventExperienceOverflow = reader.GetBoolean(32);
+            entity.RecoveryInterval = reader.GetInt32(33);
+            entity.ShouldDropMoney = reader.GetBoolean(34);
             this._GameConfiguration[entity.Id] = entity;
             this._GameConfigurationRows.Add((entity, reader.IsDBNull(3) ? null : reader.GetGuid(3), reader.IsDBNull(4) ? null : reader.GetGuid(4), reader.IsDBNull(9) ? null : reader.GetGuid(9)));
         }
@@ -1457,12 +1459,13 @@ internal sealed partial class GameConfigurationLoader
         {
             var entity = new global::MUnique.OpenMU.Persistence.EntityFramework.Model.ItemCrafting();
             entity.Id = reader.GetGuid(0);
-            entity.ItemCraftingHandlerClassName = reader.GetString(1);
-            entity.Name = reader.IsDBNull(3) ? default : new global::MUnique.OpenMU.Interfaces.LocalizedString(reader.GetString(3));
-            entity.Number = (global::System.Byte)reader.GetInt16(4);
-            if (!reader.IsDBNull(5)) { entity.SimpleCraftingSettingsId = reader.GetGuid(5); }
+            entity.IntroducedIn = (global::MUnique.OpenMU.DataModel.Configuration.GameVersion)reader.GetInt32(1);
+            entity.ItemCraftingHandlerClassName = reader.GetString(2);
+            entity.Name = reader.IsDBNull(4) ? default : new global::MUnique.OpenMU.Interfaces.LocalizedString(reader.GetString(4));
+            entity.Number = reader.GetInt16(5);
+            if (!reader.IsDBNull(6)) { entity.SimpleCraftingSettingsId = reader.GetGuid(6); }
             this._ItemCrafting[entity.Id] = entity;
-            this._ItemCraftingRows.Add((entity, reader.IsDBNull(5) ? null : reader.GetGuid(5), reader.IsDBNull(2) ? null : reader.GetGuid(2)));
+            this._ItemCraftingRows.Add((entity, reader.IsDBNull(6) ? null : reader.GetGuid(6), reader.IsDBNull(3) ? null : reader.GetGuid(3)));
         }
     }
 
@@ -1503,15 +1506,16 @@ internal sealed partial class GameConfigurationLoader
             entity.Id = reader.GetGuid(0);
             entity.AddPercentage = (global::System.Byte)reader.GetInt16(1);
             entity.FailResult = (global::MUnique.OpenMU.DataModel.Configuration.ItemCrafting.MixResult)reader.GetInt32(2);
-            entity.MaximumAmount = (global::System.Byte)reader.GetInt16(3);
-            entity.MaximumItemLevel = (global::System.Byte)reader.GetInt16(4);
-            entity.MinimumAmount = (global::System.Byte)reader.GetInt16(5);
-            entity.MinimumItemLevel = (global::System.Byte)reader.GetInt16(6);
-            entity.NpcPriceDivisor = reader.GetInt32(7);
-            entity.Reference = (global::System.Byte)reader.GetInt16(8);
-            entity.SuccessResult = (global::MUnique.OpenMU.DataModel.Configuration.ItemCrafting.MixResult)reader.GetInt32(10);
+            entity.LevelAfterFail = (global::System.Byte)reader.GetInt16(3);
+            entity.MaximumAmount = (global::System.Byte)reader.GetInt16(4);
+            entity.MaximumItemLevel = (global::System.Byte)reader.GetInt16(5);
+            entity.MinimumAmount = (global::System.Byte)reader.GetInt16(6);
+            entity.MinimumItemLevel = (global::System.Byte)reader.GetInt16(7);
+            entity.NpcPriceDivisor = reader.GetInt32(8);
+            entity.Reference = (global::System.Byte)reader.GetInt16(9);
+            entity.SuccessResult = (global::MUnique.OpenMU.DataModel.Configuration.ItemCrafting.MixResult)reader.GetInt32(11);
             this._ItemCraftingRequiredItem[entity.Id] = entity;
-            this._ItemCraftingRequiredItemRows.Add((entity, reader.IsDBNull(9) ? null : reader.GetGuid(9)));
+            this._ItemCraftingRequiredItemRows.Add((entity, reader.IsDBNull(10) ? null : reader.GetGuid(10)));
         }
     }
 

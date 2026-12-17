@@ -75,6 +75,30 @@ public partial class GameConfiguration
     public bool AreaSkillHitsPlayer { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the random moves of monsters are limited to the area around their spawn.
+    /// </summary>
+    /// <remarks>
+    /// When <c>true</c>, a monster which moves randomly stays within its <see cref="MonsterDefinition.MoveRange"/>
+    /// around its spawn area, so it doesn't drift away, e.g. during long offline leveling sessions.
+    /// A monster which is already further away (e.g. because it was lured away) only moves back or sideways.
+    /// When <c>false</c>, monsters wander freely and can be lured away, like in the original game.
+    /// Default value is <c>false</c>.
+    /// </remarks>
+    public bool LimitMonsterRandomMovesToSpawnArea { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the level requirement of an item is held against the total level, the
+    /// level plus the master level, instead of the level alone.
+    /// </summary>
+    /// <remarks>
+    /// When <c>true</c>, a character with master levels may use items which ask for more than the maximum level.
+    /// On servers with resets, a character keeps its master level after a reset, so it may then use items above its
+    /// level. When <c>false</c>, the level requirement is held against the level alone.
+    /// Default value is <c>true</c>.
+    /// </remarks>
+    public bool ItemLevelRequirementCountsMasterLevel { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets the maximum inventory money value.
     /// </summary>
     /// <remarks>Default value is 2147483647.</remarks>

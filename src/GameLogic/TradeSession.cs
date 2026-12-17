@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.GameLogic.PlayerActions.Trade;
+using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.Trade;
 
@@ -16,13 +17,15 @@ using MUnique.OpenMU.GameLogic.Views.Trade;
 /// which already ended refuses every later caller. That way a stale continuation can neither move the items of
 /// a successor trade nor announce an end which never happened.
 /// </remarks>
-public sealed class TradeSession
+public sealed class TradeSession : IInteractionParticipant
 {
     private readonly HashSet<ITrader> _backedUpParticipants = new();
 
     private readonly object _phaseLock = new();
 
     private Phase _phase;
+
+    private bool _wasOpened;
 
     private TradeSession(ITrader requester, ITrader responder)
     {
@@ -101,6 +104,16 @@ public sealed class TradeSession
         var session = new TradeSession(requester, responder);
         requester.TradeSession = session;
         responder.TradeSession = session;
+        if (requester is Player requesterPlayer)
+        {
+            requesterPlayer.RegisterInteractionParticipant(session);
+        }
+
+        if (responder is Player responderPlayer)
+        {
+            responderPlayer.RegisterInteractionParticipant(session);
+        }
+
         return session;
     }
 
@@ -130,7 +143,9 @@ public sealed class TradeSession
             return false;
         }
 
+        var offers = this.CaptureOffers();
         await this.ReleaseParticipantsAsync().ConfigureAwait(false);
+        await this.NotifyEndedAsync(TradeResult.Cancelled, offers).ConfigureAwait(false);
         return true;
     }
 
@@ -150,12 +165,21 @@ public sealed class TradeSession
 
         var (first, second) = this.OrderedParticipants();
         TradeResult? result = null;
+        (TradeOffer Requester, TradeOffer Responder)? offers = null;
         var cancelRequired = false;
         await using (var firstScope = await first.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false))
         await using (var secondScope = await second.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false))
         {
             if (!firstScope.Allowed || !secondScope.Allowed)
             {
+                Abort(firstScope, secondScope);
+                cancelRequired = true;
+            }
+            else if ((first is Player { IsInteractionBlocked: true })
+                || (second is Player { IsInteractionBlocked: true }))
+            {
+                // A death or forced placement is already reserved for one of the participants, so the
+                // offer must not be exchanged.
                 Abort(firstScope, secondScope);
                 cancelRequired = true;
             }
@@ -167,6 +191,8 @@ public sealed class TradeSession
             }
             else
             {
+                // The exchange empties the temporary storages, so the offers are captured before it.
+                offers = this.CaptureOffers();
                 result = await TradeExchange.ExecuteAsync(this).ConfigureAwait(false);
                 if (result != TradeResult.Success)
                 {
@@ -187,7 +213,24 @@ public sealed class TradeSession
             await this.ReleaseParticipantsAsync().ConfigureAwait(false);
         }
 
+        if (result is { } endResult && offers is { } endOffers)
+        {
+            await this.NotifyEndedAsync(endResult, endOffers).ConfigureAwait(false);
+        }
+
         return result;
+    }
+
+    /// <inheritdoc />
+    public async ValueTask OnInteractionInterruptedAsync(InteractionInterruption reason)
+    {
+        if (!await this.TryCancelAsync().ConfigureAwait(false))
+        {
+            return;
+        }
+
+        await this.Requester.InvokeViewPlugInAsync<ITradeFinishedPlugIn>(p => p.TradeFinishedAsync(TradeResult.Cancelled)).ConfigureAwait(false);
+        await this.Responder.InvokeViewPlugInAsync<ITradeFinishedPlugIn>(p => p.TradeFinishedAsync(TradeResult.Cancelled)).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -249,6 +292,11 @@ public sealed class TradeSession
         second.Allowed = false;
     }
 
+    private static TradeOffer CaptureOffer(ITrader trader)
+    {
+        return new TradeOffer(trader, trader.TradingMoney, trader.TemporaryStorage?.Items.ToList() ?? []);
+    }
+
     private static bool IsConfirmed(ITrader trader)
     {
         return trader.PlayerState.CurrentState == PlayerState.TradeButtonPressed;
@@ -282,6 +330,35 @@ public sealed class TradeSession
             TradeMetrics.CancelledTrades.Add(1);
             await this.ReleaseParticipantAsync(participant).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Takes what both participants offered, before the end of the trade changes or empties it.
+    /// </summary>
+    /// <returns>The offers of the requester and of the responder.</returns>
+    private (TradeOffer Requester, TradeOffer Responder) CaptureOffers()
+    {
+        return (CaptureOffer(this.Requester), CaptureOffer(this.Responder));
+    }
+
+    /// <summary>
+    /// Tells the plugins that the trade ended. Trades which never got opened aren't reported.
+    /// </summary>
+    private async ValueTask NotifyEndedAsync(TradeResult result, (TradeOffer Requester, TradeOffer Responder) offers)
+    {
+        bool wasOpened;
+        lock (this._phaseLock)
+        {
+            wasOpened = this._wasOpened;
+        }
+
+        if (!wasOpened || this.Requester.GameContext?.PlugInManager is not { } plugInManager)
+        {
+            return;
+        }
+
+        var args = new TradeEndedArgs(result, offers.Requester, offers.Responder);
+        await plugInManager.NotifyPlugInsAsync<ITradeEndedPlugIn>(p => p.TradeEndedAsync(args), this.Requester.Logger).ConfigureAwait(false);
     }
 
     private async ValueTask<bool> TryPrepareParticipantAsync(ITrader trader)
@@ -437,7 +514,22 @@ public sealed class TradeSession
             }
 
             this._phase = Phase.Ended;
-            return true;
+        }
+
+        this.UnregisterParticipants();
+        return true;
+    }
+
+    private void UnregisterParticipants()
+    {
+        if (this.Requester is Player requester)
+        {
+            requester.UnregisterInteractionParticipant(this);
+        }
+
+        if (this.Responder is Player responder)
+        {
+            responder.UnregisterInteractionParticipant(this);
         }
     }
 
@@ -451,6 +543,7 @@ public sealed class TradeSession
             }
 
             this._phase = next;
+            this._wasOpened |= next == Phase.Open;
             return true;
         }
     }
