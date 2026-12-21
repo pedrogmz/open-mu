@@ -58,11 +58,12 @@ public class AdminPanelSkinProviderTests
     /// <param name="userSkin">The skin of the cookie.</param>
     /// <param name="expected">The expected skin.</param>
     [TestCase("default", "default")]
-    [TestCase("unknown", "glass")]
-    [TestCase(null, "glass")]
+    [TestCase("unknown", "amber")]
+    [TestCase(null, "amber")]
     public void Resolve_PrefersTheSkinOfTheUser(string? userSkin, string expected)
     {
-        var provider = this.CreateProvider(options => options.Default = AdminPanelSkinProvider.GlassSkinId);
+        this.WriteSkin("amber", "{}", "skin.css");
+        var provider = this.CreateProvider(options => options.Default = "amber");
 
         Assert.That(provider.Resolve(userSkin).Id, Is.EqualTo(expected));
     }
@@ -73,13 +74,14 @@ public class AdminPanelSkinProviderTests
     [Test]
     public void Resolve_IgnoresTheSkinOfTheUserIfSelectionIsDisallowed()
     {
+        this.WriteSkin("amber", "{}", "skin.css");
         var provider = this.CreateProvider(options =>
         {
-            options.Default = AdminPanelSkinProvider.GlassSkinId;
+            options.Default = "amber";
             options.AllowUserSelection = false;
         });
 
-        Assert.That(provider.Resolve(AdminPanelSkinProvider.DefaultSkinId).Id, Is.EqualTo(AdminPanelSkinProvider.GlassSkinId));
+        Assert.That(provider.Resolve(AdminPanelSkinProvider.DefaultSkinId).Id, Is.EqualTo("amber"));
     }
 
     /// <summary>
@@ -88,19 +90,18 @@ public class AdminPanelSkinProviderTests
     [Test]
     public void GetSkins_ResolvesBaseSkins()
     {
-        this.WriteSkin("amber", """{ "name": "Amber", "base": "glass", "stylesheets": [ "colors.css" ] }""", "colors.css");
+        this.WriteSkin("amber", """{ "name": "Amber", "stylesheets": [ "colors.css" ] }""", "colors.css");
         this.WriteSkin("darkamber", """{ "base": "amber" }""", "skin.css");
 
         var skins = this.CreateProvider().GetSkins();
 
-        Assert.That(skins.Select(skin => skin.Id), Is.EqualTo(new[] { "default", "glass", "amber", "darkamber" }));
-        var glass = skins.Single(skin => skin.Id == "glass");
+        Assert.That(skins.Select(skin => skin.Id), Is.EqualTo(new[] { "default", "amber", "darkamber" }));
         var amber = skins.Single(skin => skin.Id == "amber");
         var darkAmber = skins.Single(skin => skin.Id == "darkamber");
         Assert.That(amber.Name, Is.EqualTo("Amber"));
         Assert.That(darkAmber.Name, Is.EqualTo("darkamber"));
-        Assert.That(amber.Stylesheets.Take(glass.Stylesheets.Count), Is.EqualTo(glass.Stylesheets));
-        Assert.That(amber.Stylesheets.Last(), Does.StartWith("skins/amber/colors.css?v="));
+        Assert.That(amber.Stylesheets, Has.Count.EqualTo(1));
+        Assert.That(amber.Stylesheets.Single(), Does.StartWith("skins/amber/colors.css?v="));
         Assert.That(darkAmber.Stylesheets.Take(amber.Stylesheets.Count), Is.EqualTo(amber.Stylesheets));
         Assert.That(darkAmber.Stylesheets.Last(), Does.StartWith("skins/darkamber/skin.css?v="));
     }
@@ -112,7 +113,7 @@ public class AdminPanelSkinProviderTests
     public void GetSkins_SkipsInvalidSkins()
     {
         this.WriteSkin("Upper", "{}", "skin.css");
-        this.WriteSkin("glass", "{}", "skin.css");
+        this.WriteSkin("default", "{}", "skin.css");
         this.WriteSkin("missing-stylesheet", """{ "stylesheets": [ "other.css" ] }""", "skin.css");
         this.WriteSkin("escaping", """{ "stylesheets": [ "../escaping.css" ] }""", "skin.css");
         this.WriteSkin("missing-base", """{ "base": "nothing" }""", "skin.css");
@@ -123,8 +124,8 @@ public class AdminPanelSkinProviderTests
 
         var skins = this.CreateProvider().GetSkins();
 
-        Assert.That(skins.Select(skin => skin.Id), Is.EqualTo(new[] { "default", "glass", "valid" }));
-        Assert.That(skins.Single(skin => skin.Id == "glass").IsBuiltIn, Is.True);
+        Assert.That(skins.Select(skin => skin.Id), Is.EqualTo(new[] { "default", "valid" }));
+        Assert.That(skins.Single(skin => skin.Id == "default").IsBuiltIn, Is.True);
     }
 
     /// <summary>
@@ -152,11 +153,12 @@ public class AdminPanelSkinProviderTests
     /// </summary>
     /// <param name="skin">The selected skin.</param>
     /// <param name="isStored">If set to <c>true</c>, the cookie is expected to be set.</param>
-    [TestCase("glass", true)]
+    [TestCase("valid", true)]
     [TestCase("unknown", false)]
-    [TestCase("../glass", false)]
+    [TestCase("../valid", false)]
     public void Set_StoresOnlyExistingSkins(string skin, bool isStored)
     {
+        this.WriteSkin("valid", "{}", "skin.css");
         var controller = this.CreateController();
 
         var result = controller.Set(skin, "~/accounts");

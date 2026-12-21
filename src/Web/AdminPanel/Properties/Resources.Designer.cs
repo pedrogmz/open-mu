@@ -8645,23 +8645,5 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("SkinDefaultDescription", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Glass.
-        /// </summary>
-        public static string SkinGlass {
-            get {
-                return ResourceManager.GetString("SkinGlass", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Glass panels, rounded shapes and soft shadows, based on design tokens..
-        /// </summary>
-        public static string SkinGlassDescription {
-            get {
-                return ResourceManager.GetString("SkinGlassDescription", resourceCulture);
-            }
-        }
     }
 }

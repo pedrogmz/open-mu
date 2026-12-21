@@ -10,7 +10,8 @@ both color modes, e.g. with `[data-bs-theme="dark"]` selectors.
 | Id | Description |
 |---|---|
 | `default` | The plain look of the panel. It loads no additional stylesheet. |
-| `glass` | Glass panels, rounded shapes and soft shadows, based on design tokens (`wwwroot/skins/glass`). |
+
+All other skins come from the skins directory (see below).
 
 ## Configuration
 
@@ -48,16 +49,16 @@ skins/
 ```json
 {
   "name": "Kryon",
-  "description": "Glass with golden accents",
+  "description": "Rounded panels with golden accents",
   "author": "Kryon",
-  "base": "glass",
   "stylesheets": [ "skin.css" ]
 }
 ```
 
 * `name`, `description`, `author`: shown to the users. Only `name` is used for now.
-* `base` (optional): the id of another skin, whose stylesheets are loaded first.
-  So a skin can just override some design tokens of the `glass` skin:
+* `base` (optional): the id of another skin of the skins directory, whose
+  stylesheets are loaded first. So a variant of a skin can just override some of
+  its variables:
 
   ```css
   [data-bs-theme="light"] { --mu-color-primary: #9a6b12; }
@@ -86,5 +87,5 @@ only its stylesheets are loaded. Useful hooks:
 * The layout classes `.page`, `.sidebar`, `.main-header`, `.breadcrumb-bar` and
   `.content`.
 * Scoped styles of the components (`*.razor.css`) have an additional attribute
-  selector. To override them, prefix a selector with `:root`, as the `glass`
-  skin does in its last section.
+  selector. To override them, prefix a selector with `:root`, e.g.
+  `:root .sidebar { background-image: none; }`.

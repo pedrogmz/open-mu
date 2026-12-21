@@ -73,15 +73,15 @@ public class ThemeSelectorTests
         context.JSInterop.Mode = JSRuntimeMode.Loose;
         var component = context.Render<ThemeSelector>(parameters => parameters
             .Add(selector => selector.Theme, "dark")
-            .Add(selector => selector.Skins, [new SelectableSkin("default", "Default"), new SelectableSkin("glass", "Glass")])
-            .Add(selector => selector.Skin, "glass"));
+            .Add(selector => selector.Skins, [new SelectableSkin("default", "Default"), new SelectableSkin("amber", "Amber")])
+            .Add(selector => selector.Skin, "amber"));
 
         component.Find(".theme-selector__toggle").Click();
 
         var items = component.FindAll(".theme-selector__menu .dropdown-item");
         Assert.That(items, Has.Count.EqualTo(5));
         var checkedItems = component.FindAll(".theme-selector__menu .dropdown-item[aria-checked=true]");
-        Assert.That(checkedItems.Select(item => item.TextContent.Trim()), Is.EquivalentTo(new[] { Shared.Properties.Resources.ThemeDark, "Glass" }));
+        Assert.That(checkedItems.Select(item => item.TextContent.Trim()), Is.EquivalentTo(new[] { Shared.Properties.Resources.ThemeDark, "Amber" }));
     }
 
     /// <summary>
@@ -112,7 +112,7 @@ public class ThemeSelectorTests
         context.JSInterop.Mode = JSRuntimeMode.Loose;
         var selected = new List<string>();
         var component = context.Render<ThemeSelector>(parameters => parameters
-            .Add(selector => selector.Skins, [new SelectableSkin("default", "Default"), new SelectableSkin("glass", "Glass")])
+            .Add(selector => selector.Skins, [new SelectableSkin("default", "Default"), new SelectableSkin("amber", "Amber")])
             .Add(selector => selector.Skin, "default")
             .Add(selector => selector.SkinSelected, (string skin) => selected.Add(skin)));
 
@@ -121,7 +121,7 @@ public class ThemeSelectorTests
         component.Find(".theme-selector__toggle").Click();
         component.FindAll(".theme-selector__menu .dropdown-item")[4].Click();
 
-        Assert.That(selected, Is.EqualTo(new[] { "glass" }));
+        Assert.That(selected, Is.EqualTo(new[] { "amber" }));
         Assert.That(component.FindAll(".theme-selector__menu"), Is.Empty);
     }
 }

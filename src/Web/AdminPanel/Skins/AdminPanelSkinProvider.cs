@@ -19,9 +19,9 @@ using MUnique.OpenMU.Web.AdminPanel.Properties;
 /// <code>
 /// {
 ///   "name": "My skin",
-///   "description": "Glass, but in blue",
+///   "description": "Blue accents",
 ///   "author": "Me",
-///   "base": "glass",
+///   "base": "other-skin",
 ///   "stylesheets": [ "skin.css" ]
 /// }
 /// </code>
@@ -37,11 +37,6 @@ public sealed partial class AdminPanelSkinProvider
     public const string DefaultSkinId = "default";
 
     /// <summary>
-    /// The id of the built-in glass skin.
-    /// </summary>
-    public const string GlassSkinId = "glass";
-
-    /// <summary>
     /// The file name of the manifest of a skin of the skins directory.
     /// </summary>
     public const string ManifestFileName = "skin.json";
@@ -49,8 +44,6 @@ public sealed partial class AdminPanelSkinProvider
     private const int MaxBaseDepth = 8;
 
     private static readonly TimeSpan RescanInterval = TimeSpan.FromSeconds(5);
-
-    private static readonly string BuiltInPrefix = $"_content/{typeof(AdminPanelSkinProvider).Assembly.GetName().Name}/skins";
 
     private static readonly JsonSerializerOptions ManifestSerializerOptions = new()
     {
@@ -143,13 +136,6 @@ public sealed partial class AdminPanelSkinProvider
     {
         // Created on each call, so the names follow the culture of the current request.
         yield return new AdminPanelSkin(DefaultSkinId, Resources.SkinDefault, Resources.SkinDefaultDescription, null, [], true);
-        yield return new AdminPanelSkin(
-            GlassSkinId,
-            Resources.SkinGlass,
-            Resources.SkinGlassDescription,
-            null,
-            [$"{BuiltInPrefix}/{GlassSkinId}/tokens.css", $"{BuiltInPrefix}/{GlassSkinId}/skin.css"],
-            true);
     }
 
     private IReadOnlyList<AdminPanelSkin> GetDirectorySkins()
