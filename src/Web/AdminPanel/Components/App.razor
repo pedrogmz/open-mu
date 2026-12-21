@@ -1,5 +1,7 @@
 @using MUnique.OpenMU.Web.AdminPanel.Components.Layout
+@using MUnique.OpenMU.Web.AdminPanel.Skins
 @using MUnique.OpenMU.Web.Shared.Services
+@inject AdminPanelSkinProvider SkinProvider
 
 @code {
     [CascadingParameter]
@@ -10,6 +12,8 @@
 
     private string CurrentBootstrapTheme => ThemeController.GetBootstrapTheme(this.CurrentTheme);
 
+    private AdminPanelSkin CurrentSkin { get; set; } = null!;
+
     /// <summary>
     /// Gets the base path of the panel, e.g. "/admin/" when it's hosted under a sub path behind a reverse proxy.
     /// </summary>
@@ -19,10 +23,17 @@
     /// Gets the bundle of the scoped styles of the hosting application, e.g. the all-in-one startup or the admin panel host.
     /// </summary>
     private string HostStylesheet => $"{System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name}.styles.css";
+
+    /// <inheritdoc />
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        this.CurrentSkin = this.SkinProvider.Resolve(this.HttpContext?.Request.Cookies[SkinController.CookieName]);
+    }
 }
 
 <!DOCTYPE html>
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" data-bs-theme="@this.CurrentBootstrapTheme" data-theme-preference="@this.CurrentTheme">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" data-bs-theme="@this.CurrentBootstrapTheme" data-theme-preference="@this.CurrentTheme" data-skin="@this.CurrentSkin.Id">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,6 +45,11 @@
     <link href="@Assets[this.HostStylesheet]" rel="stylesheet" />
     <link href="@Assets["_content/MUnique.OpenMU.Web.AdminPanel/MUnique.OpenMU.Web.AdminPanel.styles.css"]" rel="stylesheet" />
     @foreach (var stylesheetSrc in Web.AdminPanel.Exports.Stylesheets)
+    {
+      <link href="@Assets[stylesheetSrc]" rel="stylesheet" />
+    }
+    @* The stylesheets of the skin come last, so they can override everything above. *@
+    @foreach (var stylesheetSrc in this.CurrentSkin.Stylesheets)
     {
       <link href="@Assets[stylesheetSrc]" rel="stylesheet" />
     }

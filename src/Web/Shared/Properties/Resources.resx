@@ -769,4 +769,7 @@ Level: {2} - {3}</value>
   <data name="DeactivatePlugInQuestion" xml:space="preserve">
     <value>Do you want to deactivate the plugin "{0}"?</value>
   </data>
+  <data name="Skin" xml:space="preserve">
+    <value>Style</value>
+  </data>
 </root>

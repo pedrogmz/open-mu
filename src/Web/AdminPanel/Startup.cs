@@ -16,6 +16,7 @@ using MUnique.OpenMU.Web.AdminPanel.Auth;
 using MUnique.OpenMU.Web.AdminPanel.Components;
 using MUnique.OpenMU.Web.AdminPanel.Operations;
 using MUnique.OpenMU.Web.AdminPanel.Services;
+using MUnique.OpenMU.Web.AdminPanel.Skins;
 using MUnique.OpenMU.Web.Shared;
 using MUnique.OpenMU.Web.Shared.Components.Modal;
 using MUnique.OpenMU.Web.Shared.Models;
@@ -86,6 +87,9 @@ public class Startup
         services.AddScoped<AdminUserManagementService>();
         services.AddScoped<CastleSiegeManagementService>();
         services.AddAdminPanelAuth(this.Configuration);
+
+        services.Configure<AdminPanelSkinOptions>(this.Configuration.GetSection(AdminPanelSkinOptions.SectionName));
+        services.AddSingleton<AdminPanelSkinProvider>();
     }
 
     /// <summary>

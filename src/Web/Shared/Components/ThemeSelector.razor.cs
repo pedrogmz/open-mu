@@ -26,6 +26,8 @@ public partial class ThemeSelector : IAsyncDisposable
 
     private string? _hydratedTheme;
 
+    private string? _hydratedSkin;
+
     private bool _isOpen;
 
     /// <summary>
@@ -40,6 +42,28 @@ public partial class ThemeSelector : IAsyncDisposable
     public string Theme { get; set; } = ThemeController.DefaultTheme;
 
     /// <summary>
+    /// Gets or sets the skins which can be selected. If there is less than two, the skin section is not shown.
+    /// </summary>
+    [Parameter]
+    public IReadOnlyList<SelectableSkin>? Skins { get; set; }
+
+    /// <summary>
+    /// Gets or sets the id of the current skin as seen by the server-side renderer.
+    /// </summary>
+    /// <remarks>
+    /// Like <see cref="Theme"/>, it's only used until the first interactive render hydrates the value from the live DOM.
+    /// </remarks>
+    [Parameter]
+    public string? Skin { get; set; }
+
+    /// <summary>
+    /// Gets or sets the callback which is invoked with the id of the skin which the user selected.
+    /// The parent applies it, e.g. by navigating to a controller which stores it and reloads the page with its stylesheets.
+    /// </summary>
+    [Parameter]
+    public EventCallback<string> SkinSelected { get; set; }
+
+    /// <summary>
     /// Gets or sets the navigation manager used for the fallback when JavaScript is not available.
     /// </summary>
     [Inject]
@@ -52,6 +76,10 @@ public partial class ThemeSelector : IAsyncDisposable
     private IJSRuntime JS { get; set; } = null!;
 
     private string EffectiveTheme => this._hydratedTheme ?? ThemeController.NormalizeTheme(this.Theme);
+
+    private string? EffectiveSkin => this._hydratedSkin ?? this.Skin;
+
+    private bool HasSkins => this.Skins is { Count: > 1 };
 
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
@@ -86,11 +114,20 @@ public partial class ThemeSelector : IAsyncDisposable
             var theme = await this._jsModule
                 .InvokeAsync<string?>("current")
                 .ConfigureAwait(true);
+            var skin = await this._jsModule
+                .InvokeAsync<string?>("currentSkin")
+                .ConfigureAwait(true);
+            if (!string.IsNullOrEmpty(skin))
+            {
+                this._hydratedSkin = skin;
+            }
+
             if (!string.IsNullOrEmpty(theme))
             {
                 this._hydratedTheme = ThemeController.NormalizeTheme(theme);
-                this.StateHasChanged();
             }
+
+            this.StateHasChanged();
         }
         catch (JSException)
         {
@@ -157,6 +194,15 @@ public partial class ThemeSelector : IAsyncDisposable
         catch (JSException)
         {
             this.NavigateToThemeController(theme);
+        }
+    }
+
+    private async Task SelectSkinAsync(string skin)
+    {
+        this._isOpen = false;
+        if (skin != this.EffectiveSkin)
+        {
+            await this.SkinSelected.InvokeAsync(skin).ConfigureAwait(true);
         }
     }
 

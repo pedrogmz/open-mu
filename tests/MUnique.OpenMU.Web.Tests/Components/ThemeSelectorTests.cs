@@ -46,6 +46,7 @@ public class ThemeSelectorTests
         using var context = new BunitContext();
         var module = context.JSInterop.SetupModule("./_content/MUnique.OpenMU.Web.Shared/Components/ThemeSelector.razor.js");
         module.Setup<string?>("current").SetResult("light");
+        module.Setup<string?>("currentSkin").SetResult(null);
         var setInvocation = module.SetupVoid("set", _ => true);
         setInvocation.SetVoidResult();
         var navigationManager = context.Services.GetRequiredService<NavigationManager>();
@@ -60,5 +61,67 @@ public class ThemeSelectorTests
         Assert.That(component.FindAll(".theme-selector__menu"), Is.Empty);
         Assert.That(component.Find(".theme-selector__toggle .oi-contrast"), Is.Not.Null);
         Assert.That(navigationManager.Uri, Is.EqualTo(initialUri));
+    }
+
+    /// <summary>
+    /// With at least two skins, the menu lists them below the themes, with the current skin checked.
+    /// </summary>
+    [Test]
+    public void Toggle_ListsSkinsWithCurrentSkinChecked()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var component = context.Render<ThemeSelector>(parameters => parameters
+            .Add(selector => selector.Theme, "dark")
+            .Add(selector => selector.Skins, [new SelectableSkin("default", "Default"), new SelectableSkin("glass", "Glass")])
+            .Add(selector => selector.Skin, "glass"));
+
+        component.Find(".theme-selector__toggle").Click();
+
+        var items = component.FindAll(".theme-selector__menu .dropdown-item");
+        Assert.That(items, Has.Count.EqualTo(5));
+        var checkedItems = component.FindAll(".theme-selector__menu .dropdown-item[aria-checked=true]");
+        Assert.That(checkedItems.Select(item => item.TextContent.Trim()), Is.EquivalentTo(new[] { Shared.Properties.Resources.ThemeDark, "Glass" }));
+    }
+
+    /// <summary>
+    /// With a single skin, there is nothing to select, so the menu only lists the themes.
+    /// </summary>
+    [Test]
+    public void Toggle_HidesSkinsWhenThereIsOnlyOne()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var component = context.Render<ThemeSelector>(parameters => parameters
+            .Add(selector => selector.Skins, [new SelectableSkin("default", "Default")])
+            .Add(selector => selector.Skin, "default"));
+
+        component.Find(".theme-selector__toggle").Click();
+
+        Assert.That(component.FindAll(".theme-selector__menu .dropdown-item"), Has.Count.EqualTo(3));
+        Assert.That(component.FindAll(".theme-selector__menu .dropdown-header"), Is.Empty);
+    }
+
+    /// <summary>
+    /// Selecting another skin is passed to the parent, which applies it; selecting the current one does nothing.
+    /// </summary>
+    [Test]
+    public void SelectSkin_InvokesCallbackForAnotherSkin()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var selected = new List<string>();
+        var component = context.Render<ThemeSelector>(parameters => parameters
+            .Add(selector => selector.Skins, [new SelectableSkin("default", "Default"), new SelectableSkin("glass", "Glass")])
+            .Add(selector => selector.Skin, "default")
+            .Add(selector => selector.SkinSelected, (string skin) => selected.Add(skin)));
+
+        component.Find(".theme-selector__toggle").Click();
+        component.FindAll(".theme-selector__menu .dropdown-item")[3].Click();
+        component.Find(".theme-selector__toggle").Click();
+        component.FindAll(".theme-selector__menu .dropdown-item")[4].Click();
+
+        Assert.That(selected, Is.EqualTo(new[] { "glass" }));
+        Assert.That(component.FindAll(".theme-selector__menu"), Is.Empty);
     }
 }

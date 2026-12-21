@@ -8,6 +8,10 @@ export function current() {
     return document.documentElement.getAttribute("data-theme-preference");
 }
 
+export function currentSkin() {
+    return document.documentElement.getAttribute("data-skin");
+}
+
 export function set(cookieName, theme) {
     document.cookie = `${cookieName}=${encodeURIComponent(theme)}; path=/; max-age=${cookieMaxAgeSeconds}; samesite=lax`;
     document.documentElement.setAttribute("data-theme-preference", theme);

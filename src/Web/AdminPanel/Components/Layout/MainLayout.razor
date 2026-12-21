@@ -1,10 +1,12 @@
 ﻿@using MUnique.OpenMU.Web.AdminPanel.Properties
+@using MUnique.OpenMU.Web.AdminPanel.Skins
 @using MUnique.OpenMU.Web.Shared.Services
 @using Microsoft.Extensions.Options
 
 @inherits LayoutComponentBase
 @inject IOptions<AdminPanelAuthOptions> AuthOptions
 @inject NavigationManager NavigationManager
+@inject AdminPanelSkinProvider SkinProvider
 
 @code {
     [CascadingParameter]
@@ -15,14 +17,42 @@
 
     private bool _isTwoFactorSetupPending;
 
+    private IReadOnlyList<SelectableSkin>? _selectableSkins;
+
     private string Theme => ThemeController.NormalizeTheme(
         this.HttpContext?.Request.Cookies[ThemeController.CookieName]);
+
+    private string Skin => this.SkinProvider.Resolve(
+        this.HttpContext?.Request.Cookies[SkinController.CookieName]).Id;
+
+    /// <inheritdoc />
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (this.SkinProvider.IsUserSelectionAllowed)
+        {
+            this._selectableSkins = this.SkinProvider.GetSkins()
+                .Select(skin => new SelectableSkin(skin.Id, skin.Name))
+                .ToList();
+        }
+    }
 
     /// <inheritdoc />
     protected override async Task OnParametersSetAsync()
     {
         await base.OnParametersSetAsync();
         this._isTwoFactorSetupPending = await this.IsTwoFactorSetupPendingAsync();
+    }
+
+    /// <summary>
+    /// Stores the selected skin and reloads the page, so it's rendered with the stylesheets of the skin.
+    /// </summary>
+    private void OnSkinSelected(string skin)
+    {
+        var uri = this.NavigationManager.ToBaseRelativePath(this.NavigationManager.Uri);
+        this.NavigationManager.NavigateTo(
+            $"Skin/Set?skin={Uri.EscapeDataString(skin)}&redirectUri={Uri.EscapeDataString("~/" + uri)}",
+            forceLoad: true);
     }
 
     /// <summary>
@@ -66,7 +96,7 @@
                         <ConfigurationSearch />
                     </div>
                     <div class="header-actions ms-3 d-flex align-items-center">
-                        <ThemeSelector Theme="@this.Theme" />
+                        <ThemeSelector Theme="@this.Theme" Skins="@this._selectableSkins" Skin="@this.Skin" SkinSelected="@this.OnSkinSelected" />
                         <div class="ms-3"><LoginDisplay /></div>
                     </div>
                 </div>

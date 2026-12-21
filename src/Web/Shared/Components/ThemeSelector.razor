@@ -2,6 +2,7 @@
     A dropdown which switches the UI between the light, the dark and the automatic theme,
     which follows the color scheme of the operating system.
     The selection is applied immediately and persisted in a cookie, without reloading the page.
+    If skins are given, the dropdown offers them in a second section; selecting one is handled by the parent.
 *@
 @using MUnique.OpenMU.Web.Shared.Properties
 @using MUnique.OpenMU.Web.Shared.Services
@@ -20,6 +21,10 @@
     {
         <div class="theme-selector__backdrop" @onclick="this.CloseMenu"></div>
         <ul class="dropdown-menu show theme-selector__menu" role="menu">
+            @if (this.HasSkins)
+            {
+                <li><h6 class="dropdown-header">@Resources.Theme</h6></li>
+            }
             @foreach (var theme in Themes)
             {
                 var isActive = theme == this.EffectiveTheme;
@@ -37,6 +42,29 @@
                         }
                     </button>
                 </li>
+            }
+            @if (this.HasSkins)
+            {
+                <li><hr class="dropdown-divider" /></li>
+                <li><h6 class="dropdown-header">@Resources.Skin</h6></li>
+                @foreach (var skin in this.Skins!)
+                {
+                    var isActive = skin.Id == this.EffectiveSkin;
+                    <li>
+                        <button type="button"
+                                class="dropdown-item d-flex align-items-center@(isActive ? " active" : string.Empty)"
+                                role="menuitemradio"
+                                aria-checked="@(isActive ? "true" : "false")"
+                                @onclick="() => this.SelectSkinAsync(skin.Id)">
+                            <span class="oi oi-brush theme-selector__item-icon" aria-hidden="true"></span>
+                            @skin.Name
+                            @if (isActive)
+                            {
+                                <span class="oi oi-check ms-auto ps-3" aria-hidden="true"></span>
+                            }
+                        </button>
+                    </li>
+                }
             }
         </ul>
     }

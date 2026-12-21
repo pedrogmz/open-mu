@@ -2950,4 +2950,16 @@
   <data name="AgentToolGroups" xml:space="preserve">
     <value>Allowed MCP tools</value>
   </data>
+  <data name="SkinDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="SkinDefaultDescription" xml:space="preserve">
+    <value>The plain look of the admin panel.</value>
+  </data>
+  <data name="SkinGlass" xml:space="preserve">
+    <value>Glass</value>
+  </data>
+  <data name="SkinGlassDescription" xml:space="preserve">
+    <value>Glass panels, rounded shapes and soft shadows, based on design tokens.</value>
+  </data>
 </root>

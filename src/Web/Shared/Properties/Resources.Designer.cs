@@ -2023,5 +2023,14 @@ namespace MUnique.OpenMU.Web.Shared.Properties {
                 return ResourceManager.GetString("AllMaps", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Style.
+        /// </summary>
+        public static string Skin {
+            get {
+                return ResourceManager.GetString("Skin", resourceCulture);
+            }
+        }
     }
 }
