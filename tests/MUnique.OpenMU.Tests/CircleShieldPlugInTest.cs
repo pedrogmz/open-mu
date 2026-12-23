@@ -28,7 +28,7 @@ public class CircleShieldPlugInTest
         await defender.MagicEffectList.AddEffectAsync(effect).ConfigureAwait(false);
         await using var attacker = await CreateAttackerAsync(defender, 20).ConfigureAwait(false);
 
-        CreatePlugIn().AttackableGotHit(defender, attacker, new HitInfo(10, 0, DamageAttributes.Undefined));
+        await CreatePlugIn().AttackableGotHitAsync(defender, attacker, new HitInfo(10, 0, DamageAttributes.Undefined)).ConfigureAwait(false);
 
         await WaitForAbilityAsync(attacker, 10).ConfigureAwait(false);
         Assert.That(attacker.Attributes![Stats.CurrentAbility], Is.EqualTo(10));
@@ -45,7 +45,7 @@ public class CircleShieldPlugInTest
         await defender.MagicEffectList.AddEffectAsync(effect).ConfigureAwait(false);
         await using var attacker = await CreateAttackerAsync(defender, 4).ConfigureAwait(false);
 
-        CreatePlugIn().AttackableGotHit(defender, attacker, new HitInfo(10, 0, DamageAttributes.Undefined));
+        await CreatePlugIn().AttackableGotHitAsync(defender, attacker, new HitInfo(10, 0, DamageAttributes.Undefined)).ConfigureAwait(false);
 
         await WaitForAbilityAsync(attacker, 0).ConfigureAwait(false);
         Assert.That(attacker.Attributes![Stats.CurrentAbility], Is.Zero);
@@ -62,7 +62,7 @@ public class CircleShieldPlugInTest
         await defender.MagicEffectList.AddEffectAsync(otherEffect).ConfigureAwait(false);
         await using var attacker = await CreateAttackerAsync(defender, 20).ConfigureAwait(false);
 
-        CreatePlugIn().AttackableGotHit(defender, attacker, new HitInfo(10, 0, DamageAttributes.Undefined));
+        await CreatePlugIn().AttackableGotHitAsync(defender, attacker, new HitInfo(10, 0, DamageAttributes.Undefined)).ConfigureAwait(false);
 
         await Task.Delay(50).ConfigureAwait(false);
         Assert.That(attacker.Attributes![Stats.CurrentAbility], Is.EqualTo(20));
@@ -79,7 +79,7 @@ public class CircleShieldPlugInTest
         await defender.MagicEffectList.AddEffectAsync(effect).ConfigureAwait(false);
         await using var attacker = await CreateAttackerAsync(defender, 20).ConfigureAwait(false);
 
-        CreatePlugIn().AttackableGotHit(defender, attacker, new HitInfo(10, 0, DamageAttributes.Reflected));
+        await CreatePlugIn().AttackableGotHitAsync(defender, attacker, new HitInfo(10, 0, DamageAttributes.Reflected)).ConfigureAwait(false);
 
         await Task.Delay(50).ConfigureAwait(false);
         Assert.That(attacker.Attributes![Stats.CurrentAbility], Is.EqualTo(20));

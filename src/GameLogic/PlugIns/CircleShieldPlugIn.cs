@@ -29,7 +29,7 @@ public class CircleShieldPlugIn : IAttackableGotHitPlugIn, ISupportCustomConfigu
     public object CreateDefaultConfig() => new CircleShieldPlugInConfiguration();
 
     /// <inheritdoc />
-    public void AttackableGotHit(IAttackable attackable, IAttacker attacker, HitInfo hitInfo)
+    public async ValueTask AttackableGotHitAsync(IAttackable attackable, IAttacker attacker, HitInfo hitInfo)
     {
         if (attackable is not Player defender
             || attacker is not Player attackerPlayer
@@ -47,7 +47,7 @@ public class CircleShieldPlugIn : IAttackableGotHitPlugIn, ISupportCustomConfigu
             return;
         }
 
-        _ = ReduceAbilityAsync(attackerPlayer, configuration.AbilityLoss);
+        await ReduceAbilityAsync(attackerPlayer, configuration.AbilityLoss).ConfigureAwait(false);
     }
 
     private static async ValueTask ReduceAbilityAsync(Player player, int abilityLoss)
