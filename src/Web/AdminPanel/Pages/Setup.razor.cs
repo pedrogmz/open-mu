@@ -29,6 +29,12 @@ public partial class Setup
 
     private bool _isImporting;
 
+    /// <summary>
+    /// Whether the current (or last) import is the one of a snapshot, so that its state is
+    /// shown in the section where it was started.
+    /// </summary>
+    private bool _isSnapshotImport;
+
     private string? _importMessage;
 
     private bool _showJsonBackup;
@@ -145,6 +151,7 @@ public partial class Setup
             return;
         }
 
+        this._isSnapshotImport = true;
         this._importMessage = null;
         this._isImporting = true;
         await this.InvokeAsync(this.StateHasChanged).ConfigureAwait(false);
@@ -165,6 +172,7 @@ public partial class Setup
         }
         catch (Exception ex)
         {
+            this.Logger.LogError(ex, "Error during the import of a backup or snapshot.");
             this._importMessage = $"{Resources.BackupImportFailed} {ex.Message}";
             this._importMessageCssClass = "text-danger";
         }
@@ -178,6 +186,7 @@ public partial class Setup
     private async Task OnImportFileChangeAsync(InputFileChangeEventArgs e)
     {
         var file = e.File;
+        this._isSnapshotImport = false;
         this._importMessage = null;
         this._isImporting = true;
         await this.InvokeAsync(this.StateHasChanged).ConfigureAwait(false);
@@ -200,6 +209,7 @@ public partial class Setup
         }
         catch (Exception ex)
         {
+            this.Logger.LogError(ex, "Error during the import of a backup or snapshot.");
             this._importMessage = $"{Resources.BackupImportFailed} {ex.Message}";
             this._importMessageCssClass = "text-danger";
         }

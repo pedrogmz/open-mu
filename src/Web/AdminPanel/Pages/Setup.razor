@@ -78,7 +78,21 @@ else
           <div class="accordion-body">
             <p class="text-muted">@Resources.DatabaseSnapshotDescription</p>
             <a href="admin/backup/snapshot" class="btn btn-secondary">@Resources.ExportSnapshot</a>
-            <p class="text-muted mt-2">@Resources.SelectZipFileToRestoreSnapshot</p>
+            @if (this._isImporting && this._isSnapshotImport)
+            {
+              <div class="d-flex align-items-center gap-2 mt-2">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span>@Resources.ImportingBackupPleaseWait</span>
+              </div>
+            }
+            else if (this._importMessage is not null && this._isSnapshotImport)
+            {
+              <p class="mt-2 @this._importMessageCssClass">@this._importMessage</p>
+            }
+            else
+            {
+              <p class="text-muted mt-2">@Resources.SelectZipFileToRestoreSnapshot</p>
+            }
             <Microsoft.AspNetCore.Components.Forms.InputFile OnChange="this.OnSnapshotFileChangeAsync" accept=".zip" class="form-control mb-2" disabled="@this._isImporting"/>
           </div>
         </div>
@@ -106,14 +120,14 @@ else
           <a href="@($"admin/backup?includeAccounts={(this._includeAccounts ? "true" : "false")}")" class="btn btn-secondary">@Resources.ExportJsonBackup</a>
           <hr/>
           <h5>@Resources.ImportJsonBackup</h5>
-          @if (this._isImporting)
+          @if (this._isImporting && !this._isSnapshotImport)
           {
             <div class="d-flex align-items-center gap-2">
               <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
               <span>@Resources.ImportingBackupPleaseWait</span>
             </div>
           }
-          else if (this._importMessage is not null)
+          else if (this._importMessage is not null && !this._isSnapshotImport)
           {
             <p class="@this._importMessageCssClass">@this._importMessage</p>
           }
