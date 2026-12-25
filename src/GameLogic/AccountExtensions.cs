@@ -32,6 +32,19 @@ public static class AccountExtensions
     }
 
     /// <summary>
+    /// Determines whether the account has unlocked the creation of characters of the class.
+    /// Classes without a <see cref="CharacterClass.CreationAllowedFlag"/> don't need to be unlocked.
+    /// </summary>
+    /// <param name="account">The account.</param>
+    /// <param name="characterClass">The character class.</param>
+    /// <returns><c>true</c>, if the class is unlocked.</returns>
+    public static bool HasUnlocked(this Account account, CharacterClass characterClass)
+    {
+        return characterClass.CreationAllowedFlag == 0
+            || (account.UnlockedCharacterClasses?.Any(unlocked => unlocked.Number == characterClass.Number) ?? false);
+    }
+
+    /// <summary>
     /// Gets the first of the requirements which the account doesn't fulfill.
     /// Only the <see cref="Account.Attributes"/> and the valid <see cref="Account.AttributeGrants"/> count.
     /// </summary>

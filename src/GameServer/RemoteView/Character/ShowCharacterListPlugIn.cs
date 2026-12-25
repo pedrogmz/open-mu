@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameServer.RemoteView.Character;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameServer.RemoteView.Guild;
@@ -53,7 +54,7 @@ public class ShowCharacterListPlugIn : IShowCharacterListPlugIn
     {
         byte aggregatedFlags = 0;
         var result = account.UnlockedCharacterClasses?
-            .Where(c => c.IsActive)
+            .Where(c => c.IsCreatable())
             .Select(c => c.CreationAllowedFlag)
             .Aggregate(aggregatedFlags, (current, flag) => (byte)(current | flag)) ?? 0;
         return (CharacterCreationUnlockFlags)result;

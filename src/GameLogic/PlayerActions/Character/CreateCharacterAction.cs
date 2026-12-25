@@ -64,9 +64,14 @@ public class CreateCharacterAction
             return null;
         }
 
-        // The character starts on the home map, so it must be available in the game.
-        if (!characterClass.CanGetCreated || !characterClass.IsActive || characterClass.HomeMap is not { IsActive: true })
+        if (!characterClass.IsCreatable())
         {
+            return null;
+        }
+
+        if (!account.HasUnlocked(characterClass))
+        {
+            player.Logger.LogWarning("Account {account} tried to create a character of the class {characterClass}, which it didn't unlock.", account.LoginName, characterClass);
             return null;
         }
 

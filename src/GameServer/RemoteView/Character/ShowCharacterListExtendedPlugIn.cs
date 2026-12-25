@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameServer.RemoteView.Character;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameServer.RemoteView.Guild;
@@ -47,16 +48,49 @@ public class ShowCharacterListExtendedPlugIn : IShowCharacterListPlugIn
         {
             await connection.SendCharacterClassCreationUnlockAsync(unlockFlags).ConfigureAwait(false);
         }
+
+        await this.SendCreatableClassesAsync(connection, account).ConfigureAwait(false);
     }
 
     private static CharacterCreationUnlockFlags CreateUnlockFlags(Account account)
     {
         byte aggregatedFlags = 0;
         var result = account.UnlockedCharacterClasses?
-            .Where(c => c.IsActive)
+            .Where(c => c.IsCreatable())
             .Select(c => c.CreationAllowedFlag)
             .Aggregate(aggregatedFlags, (current, flag) => (byte)(current | flag)) ?? 0;
         return (CharacterCreationUnlockFlags)result;
+    }
+
+    private async ValueTask SendCreatableClassesAsync(IConnection connection, Account account)
+    {
+        // The count field is one byte. There are far less classes than that.
+        var classes = this._player.GameContext.Configuration.CharacterClasses
+            .Where(c => c.IsCreatable())
+            .OrderBy(c => c.Number)
+            .Take(byte.MaxValue)
+            .ToList();
+
+        int Write()
+        {
+            var size = CreatableCharacterClassesExtendedRef.GetRequiredSize(classes.Count);
+            var packet = new CreatableCharacterClassesExtendedRef(connection.Output.GetSpan(size)[..size])
+            {
+                Count = (byte)classes.Count,
+            };
+
+            for (var i = 0; i < classes.Count; i++)
+            {
+                var entry = packet[i];
+                entry.ClassNumber = classes[i].Number;
+                entry.IsUnlocked = account.HasUnlocked(classes[i]);
+                entry.LevelRequirement = (ushort)Math.Max(classes[i].LevelRequirementByCreation, (short)0);
+            }
+
+            return size;
+        }
+
+        await connection.SendAsync(Write).ConfigureAwait(false);
     }
 
     private async ValueTask SendCharacterListAsync(IConnection connection, Account account, CharacterCreationUnlockFlags unlockFlags)

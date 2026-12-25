@@ -167,6 +167,20 @@ Route `edit-config-grid/…CharacterClass/`
 Stat attributes and their growth per level, level requirements, the evolution
 path from one class to the next, the home map, and the stat point gain per level.
 
+### Creation of new characters
+
+| Field | Meaning |
+|---|---|
+| Can Get Created | Whether new characters of this class can be created. Switch it off to close a class for everyone, also for accounts which unlocked it. Existing characters stay playable. |
+| Creation Allowed Flag | If it isn't 0, an account has to unlock the class before it can create it. |
+| Level Requirement By Creation | The level at which a character of the account unlocks the class, while its *Unlock ...* plugin is active. With 0, the default level of the plugin counts. |
+
+The server checks this when a character is created. The open source client learns
+it together with the character list (in the `CreatableCharacterClassesExtended`
+message) and shows a closed class as not available, and a locked one with its
+level. A change shows up the next time the character list is loaded. Accounts keep
+the classes they have already unlocked, even if you raise the level later.
+
 ### Maximum of the base stats
 
 A player can't add points to a stat above the *Maximum Value* of its attribute
