@@ -36135,6 +36135,149 @@ public readonly struct WarpRequirementEntry
 
 
 /// <summary>
+/// Is sent by the server when: Right after the CharacterListExtended, when the client is the open source client.
+/// Causes reaction on client side: The client shows the classes which aren't in this message as unavailable in the character creation, and the level requirement of the ones which the account didn't unlock yet. The server checks both again when the client requests the creation.
+/// </summary>
+public readonly struct CreatableCharacterClassesExtended
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CreatableCharacterClassesExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CreatableCharacterClassesExtended(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CreatableCharacterClassesExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CreatableCharacterClassesExtended(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF5;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x11;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the count.
+    /// </summary>
+    public byte Count
+    {
+        get => this._data.Span[5];
+        set => this._data.Span[5] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="CreatableCharacterClass"/> of the specified index.
+    /// </summary>
+        public CreatableCharacterClass this[int index] => new (this._data.Slice(6 + index * CreatableCharacterClass.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CreatableCharacterClassesExtended"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CreatableCharacterClassesExtended(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CreatableCharacterClassesExtended"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CreatableCharacterClassesExtended packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="CreatableCharacterClass"/>.
+    /// </summary>
+    /// <param name="classesCount">The count of <see cref="CreatableCharacterClass"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int classesCount) => classesCount * CreatableCharacterClass.Length + 6;
+
+
+/// <summary>
+/// A character class of which new characters can be created..
+/// </summary>
+public readonly struct CreatableCharacterClass
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CreatableCharacterClass"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CreatableCharacterClass(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 4;
+
+    /// <summary>
+    /// Gets or sets the number of the class, as in the CharacterCreate message.
+    /// </summary>
+    public byte ClassNumber
+    {
+        get => this._data.Span[0];
+        set => this._data.Span[0] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets whether the account can create the class; false, if it has to unlock the class first.
+    /// </summary>
+    public bool IsUnlocked
+    {
+        get => this._data.Span[1..].GetBoolean();
+        set => this._data.Span[1..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the level which another character of the account must reach to unlock the class; 0 when none is configured.
+    /// </summary>
+    public ushort LevelRequirement
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[2..]);
+        set => WriteUInt16LittleEndian(this._data.Span[2..], value);
+    }
+}
+}
+
+
+/// <summary>
 /// Is sent by the server when: The player receives the result of registering Rena or Event Chips at the Golden Archer NPC.
 /// Causes reaction on client side: The client updates the Golden Archer interface with total registered count and remaining count in inventory.
 /// </summary>

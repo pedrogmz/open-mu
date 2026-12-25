@@ -13276,6 +13276,56 @@
       </Structures>
     </Packet>
     <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>11</SubCode>
+      <Name>CreatableCharacterClassesExtended</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>Right after the CharacterListExtended, when the client is the open source client.</SentWhen>
+      <CausedReaction>The client shows the classes which aren't in this message as unavailable in the character creation, and the level requirement of the ones which the account didn't unlock yet. The server checks both again when the client requests the creation.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>Count</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Structure[]</Type>
+          <TypeName>CreatableCharacterClass</TypeName>
+          <Name>Classes</Name>
+          <ItemCountField>Count</ItemCountField>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>CreatableCharacterClass</Name>
+          <Description>A character class of which new characters can be created.</Description>
+          <Length>4</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>Byte</Type>
+              <Name>ClassNumber</Name>
+              <Description>The number of the class, as in the CharacterCreate message.</Description>
+            </Field>
+            <Field>
+              <Index>1</Index>
+              <Type>Boolean</Type>
+              <Name>IsUnlocked</Name>
+              <Description>Whether the account can create the class; false, if it has to unlock the class first.</Description>
+            </Field>
+            <Field>
+              <Index>2</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>LevelRequirement</Name>
+              <Description>The level which another character of the account must reach to unlock the class; 0 when none is configured.</Description>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
       <HeaderType>C1Header</HeaderType>
       <Code>94</Code>
       <Name>EventChipRegistrationResult</Name>

@@ -62,18 +62,34 @@ public abstract class UnlockCharacterAtLevelBase : ICharacterLevelUpPlugIn, IPla
         // own stale copy of the account) lets two siblings pass the duplicate check below at the same
         // time - both insert the same unlock row and the account's saves keep failing with a duplicate
         // key of "PK_AccountCharacterClass" until the next restart.
-        if (level >= this._minimumLevel
-            && player.Account is { IsBot: false } account
-            && account.UnlockedCharacterClasses.All(c => c.Number != this._classNumber))
+        if (player.Account is not { IsBot: false } account
+            || account.UnlockedCharacterClasses.Any(c => c.Number == this._classNumber))
         {
-            var unlockedClass = player.GameContext.Configuration.CharacterClasses.FirstOrDefault(c => c.Number == this._classNumber);
-            if (unlockedClass is null)
-            {
-                player.Logger.LogWarning(this._warningMessage);
-                return;
-            }
-
-            account.UnlockedCharacterClasses.Add(unlockedClass);
+            return;
         }
+
+        var characterClass = player.GameContext.Configuration.CharacterClasses.FirstOrDefault(c => c.Number == this._classNumber);
+        if (level < this.GetRequiredLevel(characterClass))
+        {
+            return;
+        }
+
+        if (characterClass is null)
+        {
+            player.Logger.LogWarning(this._warningMessage);
+            return;
+        }
+
+        account.UnlockedCharacterClasses.Add(characterClass);
+    }
+
+    /// <summary>
+    /// Gets the level which unlocks the class: the configured one, or the default of this plugin when none is configured.
+    /// </summary>
+    /// <param name="characterClass">The character class.</param>
+    /// <returns>The required level.</returns>
+    private int GetRequiredLevel(CharacterClass? characterClass)
+    {
+        return characterClass is { LevelRequirementByCreation: > 0 and var configuredLevel } ? configuredLevel : this._minimumLevel;
     }
 }
