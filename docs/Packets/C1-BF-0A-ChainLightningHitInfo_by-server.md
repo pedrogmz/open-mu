@@ -2,7 +2,7 @@
 
 ## Is sent when
 
-The player applied chain lightning to a target and the server calculated the hits. Also sent once per attack with Breche, its strengthener and Wild Breath (Grow Lancer), with all targets in the area.
+The player applied chain lightning to a target and the server calculated the hits. Also sent once per attack with Breche, its strengthener, Oversting and Wild Breath (Grow Lancer), with all targets in the area.
 
 ## Causes the following actions on the client side
 

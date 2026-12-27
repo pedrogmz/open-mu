@@ -29621,7 +29621,7 @@ public readonly struct IllusionTempleSkillEnd
 
 
 /// <summary>
-/// Is sent by the server when: The player applied chain lightning to a target and the server calculated the hits. Also sent once per attack with Breche, its strengthener and Wild Breath (Grow Lancer), with all targets in the area.
+/// Is sent by the server when: The player applied chain lightning to a target and the server calculated the hits. Also sent once per attack with Breche, its strengthener, Oversting and Wild Breath (Grow Lancer), with all targets in the area.
 /// Causes reaction on client side: The client shows the effect of the skill at the targets, e.g. the chain lightning.
 /// </summary>
 public readonly struct ChainLightningHitInfo

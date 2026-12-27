@@ -40,10 +40,10 @@ public class AreaSkillAttackAction
     private const int MaximumShownTargets = 32;
 
     /// <summary>
-    /// The skills whose effect the game client shows at every target: Breche, its strengthener and Wild Breath of the Grow Lancer.
+    /// The skills whose effect the game client shows at every target: Breche, its strengthener, Oversting and Wild Breath of the Grow Lancer.
     /// The area skill animation doesn't include the targets, so they're sent separately.
     /// </summary>
-    private static readonly HashSet<short> SkillsShownAtTargets = [279, 294, 547];
+    private static readonly HashSet<short> SkillsShownAtTargets = [279, 293, 294, 547];
 
     /// <summary>
     /// Performs the skill by the player at the specified area. Additionally, to the target area, a target object can be specified.

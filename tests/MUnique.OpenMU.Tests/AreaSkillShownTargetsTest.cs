@@ -24,16 +24,18 @@ internal class AreaSkillShownTargetsTest
     private const short ChainLightning = 215;
     private const short SpinStep = 271;
     private const short Breche = 279;
+    private const short Oversting = 293;
     private const short WildBreath = 294;
     private const short BrecheStrengthener = 547;
     private const int MonsterHealth = 10_000_000;
     private static readonly Point PlayerPosition = new(100, 100);
 
     /// <summary>
-    /// Tests that Breche, its strengthener and Wild Breath show all of their targets at once, the nearest ones first.
+    /// Tests that Breche, its strengthener, Oversting and Wild Breath show all of their targets at once, the nearest ones first.
     /// </summary>
     /// <param name="skillNumber">The number of the skill.</param>
     [TestCase(Breche)]
+    [TestCase(Oversting)]
     [TestCase(WildBreath)]
     [TestCase(BrecheStrengthener)]
     public async Task ShowsAllTargetsOnceAsync(short skillNumber)
