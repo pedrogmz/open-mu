@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
     public partial class TradeContextModel
     {
         private TradeContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("6bd3e1aa-d280-44fc-a3ed-09a9628b864a"), entityTypeCount: 51)
+            : base(skipDetectChanges: false, modelId: new Guid("fc1ca766-9dc4-4399-84a1-789130502f8a"), entityTypeCount: 52)
         {
         }
 
@@ -43,6 +43,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
             var gensAbuse = GensAbuseEntityType.Create(this);
             var gensMember = GensMemberEntityType.Create(this);
             var guildChatBinding = GuildChatBindingEntityType.Create(this);
+            var inboxEntry = InboxEntryEntityType.Create(this);
             var item = ItemEntityType.Create(this);
             var itemAppearance = ItemAppearanceEntityType.Create(this);
             var itemAppearanceItemOptionType = ItemAppearanceItemOptionTypeEntityType.Create(this);
@@ -85,6 +86,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
             GensAbuseEntityType.CreateForeignKey1(gensAbuse, character);
             GensAbuseEntityType.CreateForeignKey2(gensAbuse, character);
             GensMemberEntityType.CreateForeignKey1(gensMember, character);
+            InboxEntryEntityType.CreateForeignKey1(inboxEntry, character);
             ItemAppearanceEntityType.CreateForeignKey1(itemAppearance, appearanceData);
             ItemAppearanceItemOptionTypeEntityType.CreateForeignKey1(itemAppearanceItemOptionType, itemAppearance);
             ItemItemOfItemSetEntityType.CreateForeignKey1(itemItemOfItemSet, item);
@@ -128,6 +130,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
             GensAbuseEntityType.CreateAnnotations(gensAbuse);
             GensMemberEntityType.CreateAnnotations(gensMember);
             GuildChatBindingEntityType.CreateAnnotations(guildChatBinding);
+            InboxEntryEntityType.CreateAnnotations(inboxEntry);
             ItemEntityType.CreateAnnotations(item);
             ItemAppearanceEntityType.CreateAnnotations(itemAppearance);
             ItemAppearanceItemOptionTypeEntityType.CreateAnnotations(itemAppearanceItemOptionType);

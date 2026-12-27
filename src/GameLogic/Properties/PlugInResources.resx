@@ -267,6 +267,12 @@
   <data name="GatekeeperNpcPlugin_Description" xml:space="preserve">
     <value>Handle Gatekeeper NPC Request</value>
   </data>
+  <data name="WerewolfQuarrelTalkPlugIn_Name" xml:space="preserve">
+    <value>Werewolf Quarrel</value>
+  </data>
+  <data name="WerewolfQuarrelTalkPlugIn_Description" xml:space="preserve">
+    <value>Handles talking to the Werewolf Quarrel in Crywolf, who lets players enter the Barracks of Balgass during their quest.</value>
+  </data>
   <data name="ResetCharacterNpcPlugin_Name" xml:space="preserve">
     <value>ResetCharacterNpcPlugin</value>
   </data>
@@ -2148,6 +2154,12 @@
   <data name="LuckyCoinFeaturePlugIn_Description" xml:space="preserve">
     <value>Players can register lucky coins at the NPC Delgado, or exchange 10, 20 or 30 of them for an item. The rewards of the exchange are configured here.</value>
   </data>
+  <data name="ItemRegistrationFeaturePlugIn_Name" xml:space="preserve">
+    <value>Item registration</value>
+  </data>
+  <data name="ItemRegistrationFeaturePlugIn_Description" xml:space="preserve">
+    <value>Players can register items at item registration NPCs such as the Golden Archer. The registration rules and rewards are configured here.</value>
+  </data>
   <data name="GladiatorsHonorConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Gladiator's Honor consume handler</value>
   </data>
@@ -2192,6 +2204,18 @@
   </data>
   <data name="WaitingItemsCommandConfiguration_ItemsNamed_Description" xml:space="preserve">
     <value>The number of waiting items which are named, one per message.</value>
+  </data>
+  <data name="ClaimChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Claim chat command</value>
+  </data>
+  <data name="ClaimChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Handles the chat command '/claim'. Lists the gifts in the inbox of the character and moves them to the inventory. When it's deactivated, the compensation page doesn't put gifts into inboxes.</value>
+  </data>
+  <data name="ClaimCommandConfiguration_EntriesListed_Name" xml:space="preserve">
+    <value>Listed gifts</value>
+  </data>
+  <data name="ClaimCommandConfiguration_EntriesListed_Description" xml:space="preserve">
+    <value>The number of gifts in the inbox which are listed, one per message.</value>
   </data>
   <data name="ItemExpirationPlugIn_Name" xml:space="preserve">
     <value>Expiration of time-limited items</value>
@@ -2425,9 +2449,6 @@
   </data>
   <data name="JewelBankJewel_ItemNumber_Description" xml:space="preserve">
     <value>The number of the single jewel's item definition, e.g. 13 for the Jewel of Bless.</value>
-  </data>
-  <data name="InitialItemsPlugIn_Name" xml:space="preserve">
-    <value>Initial items (configurable)</value>
   </data>
   <data name="InitialItemsPlugIn_Description" xml:space="preserve">
     <value>Adds the configured items to the inventory of newly created characters. The items can be added and removed in the configuration of this plug-in.</value>
@@ -2707,5 +2728,50 @@
   </data>
   <data name="TopDamageSettings_IsPartyPooled_Caption" xml:space="preserve">
     <value>Party damage is pooled</value>
+  </data>
+  <data name="InitialItemsPlugIn_Name" xml:space="preserve">
+    <value>Initial items</value>
+  </data>
+  <data name="ChaosCastleContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>Chaos Castle rules</value>
+  </data>
+  <data name="ChaosCastleContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Hosts the Chaos Castle event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
+  </data>
+  <data name="DevilSquareContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>Devil Square rules</value>
+  </data>
+  <data name="DevilSquareContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Hosts the Devil Square event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
+  </data>
+  <data name="BloodCastleContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>Blood Castle rules</value>
+  </data>
+  <data name="BloodCastleContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Hosts the Blood Castle event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
+  </data>
+  <data name="DoppelgangerContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>Doppelganger rules</value>
+  </data>
+  <data name="DoppelgangerContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Hosts the Doppelganger event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
+  </data>
+  <data name="KanturuContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>Kanturu rules</value>
+  </data>
+  <data name="KanturuContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Hosts the Kanturu event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
+  </data>
+  <data name="IllusionTempleContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>Illusion Temple rules</value>
+  </data>
+  <data name="IllusionTempleContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Hosts the Illusion Temple event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
+  </data>
+  <data name="ImperialGuardianContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>Imperial Guardian rules</value>
+  </data>
+  <data name="ImperialGuardianContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Hosts the Imperial Guardian event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
   </data>
 </root>

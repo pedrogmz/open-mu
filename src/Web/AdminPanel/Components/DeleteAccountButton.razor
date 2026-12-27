@@ -1,11 +1,13 @@
 @* A button which deletes an account with all its characters, after asking for a confirmation. *@
 
+@using Microsoft.Extensions.Logging
 @using MUnique.OpenMU.Web.AdminPanel.Operations
 @using Resources = MUnique.OpenMU.Web.AdminPanel.Properties.Resources
 
 @inject AccountWriteOperations AccountOperations
 @inject IModalService ModalService
 @inject IToastService ToastService
+@inject ILogger<DeleteAccountButton> Logger
 
 <button type="button" class="btn btn-danger @this.Class" disabled="@(this._isDeleting || this.Disabled)" @onclick="this.DeleteAsync">
     @if (this._isDeleting)
@@ -14,7 +16,7 @@
     }
     else
     {
-        <span class="oi oi-trash" aria-hidden="true"></span>
+        <span class="oi oi-trash me-1" aria-hidden="true"></span>
     }
     @Resources.Delete
 </button>
@@ -68,6 +70,11 @@
         catch (AdminOperationException ex)
         {
             this.ToastService.ShowError(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "Error during deleting the account {LoginName}", this.LoginName);
+            this.ToastService.ShowError(string.Format(Resources.UnexpectedErrorOccurred, ex.Message));
         }
         finally
         {

@@ -166,6 +166,12 @@
   <data name="GatekeeperNpcPlugin_Description" xml:space="preserve">
     <value>处理守门人 NPC 的交互请求。</value>
   </data>
+  <data name="WerewolfQuarrelTalkPlugIn_Name" xml:space="preserve">
+    <value>暗黑血狼人扩雷交互</value>
+  </data>
+  <data name="WerewolfQuarrelTalkPlugIn_Description" xml:space="preserve">
+    <value>处理玩家与狼魂要塞中暗黑血狼人扩雷的对话，玩家可在任务期间通过其进入巴卡斯兵营。</value>
+  </data>
   <data name="ResetCharacterNpcPlugin_Name" xml:space="preserve">
     <value>角色转生 NPC 交互</value>
   </data>
@@ -1837,6 +1843,12 @@
   <data name="LuckyCoinFeaturePlugIn_Description" xml:space="preserve">
     <value>玩家可以在NPC德尔加多处登记幸运币，或用10、20或30枚幸运币兑换一件物品。兑换的奖励在此配置。</value>
   </data>
+  <data name="ItemRegistrationFeaturePlugIn_Name" xml:space="preserve">
+    <value>物品登记</value>
+  </data>
+  <data name="ItemRegistrationFeaturePlugIn_Description" xml:space="preserve">
+    <value>玩家可以在物品登记NPC（如黄金弓箭手）处登记物品。登记规则与奖励在此配置。</value>
+  </data>
   <data name="GladiatorsHonorConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>角斗士的荣耀使用</value>
   </data>
@@ -1881,6 +1893,18 @@
   </data>
   <data name="WaitingItemsCommandConfiguration_ItemsNamed_Description" xml:space="preserve">
     <value>列出的等待物品数量，每条消息一件。</value>
+  </data>
+  <data name="ClaimChatCommandPlugIn_Name" xml:space="preserve">
+    <value>领取命令</value>
+  </data>
+  <data name="ClaimChatCommandPlugIn_Description" xml:space="preserve">
+    <value>处理 /claim，列出角色收件箱中的礼物并放入背包。停用后，补偿页面不会把礼物放入收件箱。</value>
+  </data>
+  <data name="ClaimCommandConfiguration_EntriesListed_Name" xml:space="preserve">
+    <value>列出的礼物数</value>
+  </data>
+  <data name="ClaimCommandConfiguration_EntriesListed_Description" xml:space="preserve">
+    <value>列出的收件箱礼物数量，每条消息一份。</value>
   </data>
   <data name="ItemExpirationPlugIn_Name" xml:space="preserve">
     <value>限时物品过期</value>
@@ -2148,5 +2172,47 @@
   </data>
   <data name="CircleShieldPlugInConfiguration_AbilityLoss_Name" xml:space="preserve">
     <value>损失的AG</value>
+  </data>
+  <data name="ChaosCastleContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>赤色要塞规则</value>
+  </data>
+  <data name="ChaosCastleContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>按照赤色要塞活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
+  </data>
+  <data name="DevilSquareContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>恶魔广场规则</value>
+  </data>
+  <data name="DevilSquareContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>按照恶魔广场活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
+  </data>
+  <data name="BloodCastleContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>血色城堡规则</value>
+  </data>
+  <data name="BloodCastleContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>按照血色城堡活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
+  </data>
+  <data name="DoppelgangerContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>镜像世界规则</value>
+  </data>
+  <data name="DoppelgangerContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>按照镜像世界活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
+  </data>
+  <data name="KanturuContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>坎特鲁副本规则</value>
+  </data>
+  <data name="KanturuContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>按照坎特鲁副本活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
+  </data>
+  <data name="IllusionTempleContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>幻影寺院规则</value>
+  </data>
+  <data name="IllusionTempleContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>按照幻影寺院活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
+  </data>
+  <data name="ImperialGuardianContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>帝国军要塞规则</value>
+  </data>
+  <data name="ImperialGuardianContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>按照帝国军要塞活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
   </data>
 </root>

@@ -76,6 +76,15 @@
   <data name="Account_State_Description" xml:space="preserve">
     <value></value>
   </data>
+  <data name="Account_BanUntil_Caption" xml:space="preserve">
+    <value>封禁至</value>
+  </data>
+  <data name="Account_BanReason_Caption" xml:space="preserve">
+    <value>封禁原因</value>
+  </data>
+  <data name="Account_BannedBy_Caption" xml:space="preserve">
+    <value>封禁人</value>
+  </data>
   <data name="Account_TimeZone_Caption" xml:space="preserve">
     <value>时区偏移（小时）</value>
   </data>
@@ -907,6 +916,12 @@
   <data name="ConfigurationUpdate_InstalledAt_Description" xml:space="preserve">
     <value></value>
   </data>
+  <data name="ConfigurationUpdate_SkippedVersion_Caption" xml:space="preserve">
+    <value>已跳过的版本</value>
+  </data>
+  <data name="ConfigurationUpdate_SkippedVersion_Description" xml:space="preserve">
+    <value>管理员决定不安装的可选更新的版本。</value>
+  </data>
   <data name="ConfigurationUpdateState_TypeCaption" xml:space="preserve">
     <value>配置更新状态</value>
   </data>
@@ -1246,6 +1261,12 @@
   <data name="DuelConfiguration_TypeDescription" xml:space="preserve">
     <value></value>
   </data>
+  <data name="DuelConfiguration_Variant_Caption" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="DuelConfiguration_Variant_Description" xml:space="preserve">
+    <value>定义决斗的地点：决斗竞技场，或两名玩家所在的地图。</value>
+  </data>
   <data name="DuelConfiguration_MaximumScore_Caption" xml:space="preserve">
     <value>最高分数</value>
   </data>
@@ -1281,6 +1302,24 @@
   </data>
   <data name="DuelConfiguration_DuelAreas_Description" xml:space="preserve">
     <value></value>
+  </data>
+  <data name="DuelVariant_TypeCaption" xml:space="preserve">
+    <value>决斗模式</value>
+  </data>
+  <data name="DuelVariant_TypeDescription" xml:space="preserve">
+    <value>决斗系统的模式，定义决斗的地点。</value>
+  </data>
+  <data name="DuelVariant_DuelArena_Caption" xml:space="preserve">
+    <value>决斗竞技场</value>
+  </data>
+  <data name="DuelVariant_DuelArena_Description" xml:space="preserve">
+    <value>决斗双方被传送到决斗竞技场的空闲区域，其他玩家可以观战。</value>
+  </data>
+  <data name="DuelVariant_CurrentMap_Caption" xml:space="preserve">
+    <value>当前地图</value>
+  </data>
+  <data name="DuelVariant_CurrentMap_Description" xml:space="preserve">
+    <value>决斗在双方所在的地图上进行，与第四季之前相同。</value>
   </data>
   <data name="EnterGate_TypeCaption" xml:space="preserve">
     <value>入口传送门</value>
@@ -2235,6 +2274,12 @@
   </data>
   <data name="ItemCrafting_ItemCraftingHandlerClassName_Description" xml:space="preserve">
     <value></value>
+  </data>
+  <data name="ItemCrafting_MaximumRunCount_Caption" xml:space="preserve">
+    <value>最大执行次数</value>
+  </data>
+  <data name="ItemCrafting_MaximumRunCount_Description" xml:space="preserve">
+    <value>一次可以执行该合成的次数，对话框中需放入所有次数的物品。只有发送次数的客户端才能执行多次。执行多次还需要使用普通的简单合成处理器（不设置处理器类名），结果不修改引用的物品且不是从多个结果中随机选择一个，并且每个所需物品在成功和失败时都会消失；否则该合成只执行一次。</value>
   </data>
   <data name="ItemCrafting_SimpleCraftingSettings_Caption" xml:space="preserve">
     <value>简单合成设置</value>

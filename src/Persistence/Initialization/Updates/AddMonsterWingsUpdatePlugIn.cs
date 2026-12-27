@@ -45,12 +45,11 @@ public class AddMonsterWingsUpdatePlugIn : UpdatePlugInBase
 
     /// <inheritdoc />
     /// <remarks>
-    /// The wings get the movement speed attributes, the item rule flags and a stat profile, so these have to exist first.
+    /// The wings get the movement speed attributes and a stat profile, so these have to exist first. The item rule flags are set for the added wings only.
     /// </remarks>
     public override IEnumerable<UpdateDependency> DependsOn =>
     [
         typeof(AddMovementSpeedAttributesPlugInSeason6).GUID,
-        typeof(AddItemRuleFlagsPlugIn).GUID,
         typeof(AddItemStatProfilesUpdatePlugInSeasonSix).GUID,
     ];
 

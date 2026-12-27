@@ -23,7 +23,6 @@ public partial class Armors
     /// </summary>
     /// <remarks>
     /// The items use the existing item level bonus tables and set bonus options of the other armors.
-    /// Only when they can't be found, new ones are created.
     /// </remarks>
     /// <returns>The created items. When they already exist, none are created.</returns>
     internal IReadOnlyList<ItemDefinition> AddNewSeasonClassArmors()
@@ -33,11 +32,11 @@ public partial class Armors
             return [];
         }
 
-        this.UseExistingBonusTables();
+        this.UseBonusTablesOfExistingItems();
         var existingItems = this.GameConfiguration.Items.ToHashSet();
         this.CreateNewSeasonClassArmors();
         var addedItems = this.GameConfiguration.Items.Where(item => !existingItems.Contains(item)).ToList();
-        this.BuildSets(addedItems);
+        this.BuildSetsOfAddedItems(addedItems);
         return addedItems;
     }
 

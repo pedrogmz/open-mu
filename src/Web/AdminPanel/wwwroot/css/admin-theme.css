@@ -216,15 +216,21 @@ a {
   transition: background-color 0.2s var(--mu-ease), color 0.2s var(--mu-ease);
 }
 
-.sidebar .nav-link:hover {
+:root .sidebar > nav .nav-item .nav-link:hover {
   background-color: var(--mu-color-primary-soft);
   color: var(--mu-color-text);
 }
 
-.sidebar .nav-link.active {
+:root .sidebar > nav .nav-item .nav-link.active {
   background-color: var(--mu-color-menu-item-active-bg);
   color: var(--mu-color-menu-item-active-text);
   box-shadow: var(--mu-shadow-button);
+}
+
+/* The section titles line up with the links, because the items have no padding of their own. */
+.sidebar .nav-section {
+  color: var(--mu-color-menu-item-text);
+  padding: var(--mu-space-3) var(--mu-space-3) var(--mu-space-1);
 }
 
 /* Expanded groups (System, Inspect, ...) are nested in the sidebar instead of floating, so they stay transparent. */

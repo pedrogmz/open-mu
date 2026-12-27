@@ -14,8 +14,8 @@ using MUnique.OpenMU.GameLogic.Attributes;
 /// </summary>
 /// <remarks>
 /// The client shows these stats as unsigned 16-bit integers, so higher values overflowed to zero.
-/// A configured maximum which is already lower is kept. It runs on new databases as well, since the
-/// initial data defines no maximum for these stats.
+/// A configured maximum which is already lower is kept. New databases get the limit by
+/// the initial data, see <see cref="BaseStatLimits"/>.
 /// </remarks>
 public abstract class LimitBaseStatsPlugInBase : UpdatePlugInBase
 {
@@ -32,9 +32,6 @@ public abstract class LimitBaseStatsPlugInBase : UpdatePlugInBase
 
     /// <inheritdoc />
     public override bool IsMandatory => true;
-
-    /// <inheritdoc />
-    public override bool RunsOnNewDatabase => true;
 
     /// <inheritdoc />
     public override DateTime CreatedAt => new(2026, 11, 26, 20, 0, 0, DateTimeKind.Utc);

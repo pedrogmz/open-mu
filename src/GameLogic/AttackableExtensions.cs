@@ -96,7 +96,7 @@ public static class AttackableExtensions
         Player? attackerPlayer = attacker is AttackerSurrogate surrogate ? surrogate.Owner : (attacker is Player player ? player : null);
         bool isPvp = attackerPlayer is not null && defender is Player;
         bool isClassicPvp = isPvp && defender.Attributes[Stats.MaximumShield] == 0;
-        bool isClassicPvpDuel = isClassicPvp && attackerPlayer!.DuelRoom?.Opponent == defender;
+        bool isClassicPvpDuel = isClassicPvp && attackerPlayer!.IsDuelOpponent((Player)defender);
         var duelDmgDec = isClassicPvpDuel ? 0.6 : 1;
 
         DamageAttributes attributes = DamageAttributes.Undefined;
@@ -692,9 +692,7 @@ public static class AttackableExtensions
 
         // Guild-war opponents can be hit, mirroring the handling of skills
         // like Fire Scream / Chain Lightning / Dragon Roar.
-        if (targetPlayer.GuildWarContext is { State: GuildWarState.Started } targetGuildWarContext
-            && attacker.GuildWarContext is { State: GuildWarState.Started } attackerGuildWarContext
-            && targetGuildWarContext == attackerGuildWarContext)
+        if (attacker.IsGuildWarEnemy(targetPlayer))
         {
             return true;
         }
@@ -715,6 +713,23 @@ public static class AttackableExtensions
                && other.DuelRoom == duelRoom
                && duelRoom.IsDuelist(player)
                && duelRoom.IsDuelist(other);
+    }
+
+    /// <summary>
+    /// Determines whether <paramref name="other"/> is an enemy of <paramref name="player"/> in a started guild war.
+    /// </summary>
+    /// <remarks>
+    /// Each team has its own <see cref="GuildWarContext"/>. Only the score is shared by both teams of a war.
+    /// </remarks>
+    /// <param name="player">The player.</param>
+    /// <param name="other">The other player.</param>
+    /// <returns><c>true</c>, if both players are in opposing teams of the same started guild war; otherwise, <c>false</c>.</returns>
+    public static bool IsGuildWarEnemy(this Player player, Player other)
+    {
+        return player.GuildWarContext is { State: GuildWarState.Started } playerWar
+               && other.GuildWarContext is { State: GuildWarState.Started } otherWar
+               && playerWar.Score == otherWar.Score
+               && playerWar.Team != otherWar.Team;
     }
 
     /// <summary>Moves the target randomly.</summary>
@@ -1013,7 +1028,7 @@ public static class AttackableExtensions
         skillMaximumDamage = 0;
         var attackerStats = attacker.Attributes;
         damageType = DamageType.Physical;
-        isSummonerSkill = attackerStats[Stats.MinimumCurseBaseDmg] > 0 && damageType != DamageType.Fenrir;
+        isSummonerSkill = false;
 
         if (skillEntry?.Skill is not { } skill)
         {
@@ -1021,6 +1036,7 @@ public static class AttackableExtensions
         }
 
         damageType = skill.DamageType;
+        isSummonerSkill = attackerStats[Stats.MinimumCurseBaseDmg] > 0 && damageType != DamageType.Fenrir;
         var skillDamage = skillEntry.GetDamage(attacker);
         skillMinimumDamage += skillDamage;
         skillMaximumDamage += skillDamage + (skillDamage / 2);
