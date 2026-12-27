@@ -10810,8 +10810,8 @@
       <SubCode>0A</SubCode>
       <Name>ChainLightningHitInfo</Name>
       <Direction>ServerToClient</Direction>
-      <SentWhen>The player applied chain lightning to a target and the server calculated the hits.</SentWhen>
-      <CausedReaction>The client shows the chain lightning effect.</CausedReaction>
+      <SentWhen>The player applied chain lightning to a target and the server calculated the hits. Also sent once per attack with Breche, its strengthener and Wild Breath (Grow Lancer), with all targets in the area.</SentWhen>
+      <CausedReaction>The client shows the effect of the skill at the targets, e.g. the chain lightning.</CausedReaction>
       <Fields>
         <Field>
           <Index>4</Index>

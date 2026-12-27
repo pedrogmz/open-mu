@@ -35,6 +35,17 @@ public class AreaSkillAttackAction
     private const double HitChanceAfterMinimumAttacks = 0.5;
 
     /// <summary>
+    /// The most targets which are shown for one attack. All of them get hit, but more effects at once add nothing on the screen.
+    /// </summary>
+    private const int MaximumShownTargets = 32;
+
+    /// <summary>
+    /// The skills whose effect the game client shows at every target: Breche, its strengthener and Wild Breath of the Grow Lancer.
+    /// The area skill animation doesn't include the targets, so they're sent separately.
+    /// </summary>
+    private static readonly HashSet<short> SkillsShownAtTargets = [279, 294, 547];
+
+    /// <summary>
     /// Performs the skill by the player at the specified area. Additionally, to the target area, a target object can be specified.
     /// </summary>
     /// <param name="player">The player.</param>
@@ -164,6 +175,24 @@ public class AreaSkillAttackAction
         }
     }
 
+    /// <summary>
+    /// Shows the targets of the attack to all observers, before the hits are applied. The nearest ones come first, as the effect
+    /// of some skills moves from target to target.
+    /// </summary>
+    /// <param name="player">The player who performed the skill.</param>
+    /// <param name="skill">The skill.</param>
+    /// <param name="targets">The targets.</param>
+    private static async ValueTask ShowTargetsAsync(Player player, Skill skill, IReadOnlyCollection<IAttackable> targets)
+    {
+        if (targets.Count == 0)
+        {
+            return;
+        }
+
+        var shownTargets = targets.OrderBy(player.GetDistanceTo).Take(MaximumShownTargets).ToList();
+        await player.ForEachWorldObserverAsync<IShowChainLightningPlugIn>(p => p.ShowLightningChainAnimationAsync(player, skill, shownTargets), true).ConfigureAwait(false);
+    }
+
     private async ValueTask PerformAutomaticHitsAsync(Player player, ushort extraTargetId, Point targetAreaCenter, SkillEntry skillEntry, Skill skill, byte rotation)
     {
         bool isCombo = false;
@@ -176,6 +205,13 @@ public class AreaSkillAttackAction
 
         IAttackable? extraTarget = null;
         var targets = AreaSkillTargetSelector.GetTargets(player, targetAreaCenter, skill, effectiveRotation, extraTargetId);
+        if (SkillsShownAtTargets.Contains(skill.Number))
+        {
+            var allTargets = targets.ToList();
+            await ShowTargetsAsync(player, skill, allTargets).ConfigureAwait(false);
+            targets = allTargets;
+        }
+
         if (skill.AreaSkillSettings is not { } areaSkillSettings
             || AreaSkillSettingsAreDefault(areaSkillSettings))
         {
