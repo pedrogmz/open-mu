@@ -5,15 +5,16 @@
 namespace MUnique.OpenMU.GameLogic.Views.World;
 
 /// <summary>
-/// Interface of a view whose implementation informs about chain lightning skill animations of players.
+/// Interface of a view whose implementation informs about the targets of a skill whose effect is shown at each of them,
+/// such as chain lightning.
 /// </summary>
 public interface IShowChainLightningPlugIn : IViewPlugIn
 {
     /// <summary>
-    /// Shows the chain lightning skill animation.
+    /// Shows the effect of the skill at its targets.
     /// </summary>
     /// <param name="attacker">The attacker.</param>
     /// <param name="skill">The skill.</param>
-    /// <param name="targets">The targets of the lightning chain.</param>
+    /// <param name="targets">The targets, in the order in which the effect reaches them.</param>
     ValueTask ShowLightningChainAnimationAsync(IAttacker attacker, Skill skill, IReadOnlyCollection<IAttackable> targets);
 }
