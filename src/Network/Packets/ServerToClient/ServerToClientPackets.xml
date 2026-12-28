@@ -13313,6 +13313,417 @@
       </Structures>
     </Packet>
     <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>13</SubCode>
+      <Name>MarketStateExtended</Name>
+      <Caption>Market state</Caption>
+      <Length>32</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The open source client requested the state of the market, or the player listed, bought or took back an item.</SentWhen>
+      <CausedReaction>The client enables the buttons of the market when it is available, and shows the coins of the account.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Boolean</Type>
+          <Name>IsAvailable</Name>
+          <Description>If false, the market is closed, e.g. for maintenance.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>CommissionPercentage</Name>
+          <Description>The percentage of the price which a seller does not get.</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>ListingCount</Name>
+          <Description>The number of listings of the account, including the expired ones.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>MaximumListings</Name>
+          <Description>The most listings an account can have.</Description>
+        </Field>
+        <Field>
+          <Index>12</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Coins</Name>
+          <Description>The WCoin (C) of the account.</Description>
+        </Field>
+        <Field>
+          <Index>16</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MinimumPrice</Name>
+        </Field>
+        <Field>
+          <Index>20</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MaximumPrice</Name>
+        </Field>
+        <Field>
+          <Index>24</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>ListingDurationMinutes</Name>
+          <Description>The time after which a new listing expires.</Description>
+        </Field>
+        <Field>
+          <Index>28</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>RecentIncome</Name>
+          <Description>The coins which the account got for its sales of the last 24 hours.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>15</SubCode>
+      <Name>MarketListingsExtended</Name>
+      <Caption>Market listings</Caption>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The open source client requested listings of the market.</SentWhen>
+      <CausedReaction>The client shows them in the window which requested them.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Enum</Type>
+          <TypeName>MarketListingsKind</TypeName>
+          <Name>Kind</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Byte</Type>
+          <Name>Token</Name>
+          <Description>The token of the MarketSearchRequest; otherwise 0.</Description>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>Byte</Type>
+          <Name>Count</Name>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Page</Name>
+          <Description>The number of the page, beginning with 0.</Description>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>PageCount</Name>
+        </Field>
+        <Field>
+          <Index>12</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>TotalCount</Name>
+          <Description>The number of found listings on all pages.</Description>
+        </Field>
+        <Field>
+          <Index>16</Index>
+          <Type>String</Type>
+          <Name>SellerName</Name>
+          <Description>The name of the requested seller; otherwise empty.</Description>
+          <Length>10</Length>
+        </Field>
+        <Field>
+          <Index>26</Index>
+          <Type>Structure[]</Type>
+          <TypeName>MarketListingEntry</TypeName>
+          <Name>Listings</Name>
+          <ItemCountField>Count</ItemCountField>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>MarketListingsKind</Name>
+          <Description>The request which is answered.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Search</Name>
+              <Description>The listings of a search.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Seller</Name>
+              <Description>The listings of one seller.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Own</Name>
+              <Description>The listings of the own account, including the expired ones.</Description>
+              <Value>2</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+      </Enums>
+      <Structures>
+        <Structure>
+          <Name>MarketListingEntry</Name>
+          <Description>An item on the market. Its size depends on the item data.</Description>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>Binary</Type>
+              <Name>ListingId</Name>
+              <Length>16</Length>
+            </Field>
+            <Field>
+              <Index>16</Index>
+              <Type>IntegerLittleEndian</Type>
+              <Name>Price</Name>
+              <Description>The price in WCoin (C).</Description>
+            </Field>
+            <Field>
+              <Index>20</Index>
+              <Type>IntegerLittleEndian</Type>
+              <Name>SecondsLeft</Name>
+              <Description>The time until the listing expires; 0, if it is expired.</Description>
+            </Field>
+            <Field>
+              <Index>24</Index>
+              <Type>String</Type>
+              <Name>SellerName</Name>
+              <Length>10</Length>
+            </Field>
+            <Field>
+              <Index>34</Index>
+              <Type>Boolean</Type>
+              <Name>IsOwn</Name>
+              <Description>If true, it belongs to the own account.</Description>
+            </Field>
+            <Field>
+              <Index>35</Index>
+              <Type>Byte</Type>
+              <Name>ItemLength</Name>
+              <Description>The size of the item data.</Description>
+            </Field>
+            <Field>
+              <Index>36</Index>
+              <Type>Binary</Type>
+              <Name>ItemData</Name>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>17</SubCode>
+      <Name>MarketHistoryExtended</Name>
+      <Caption>Market history</Caption>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The open source client requested the history of the own transactions on the market.</SentWhen>
+      <CausedReaction>The client shows them, the most recent one first.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>Count</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Structure[]</Type>
+          <TypeName>MarketHistoryEntry</TypeName>
+          <Name>Entries</Name>
+          <ItemCountField>Count</ItemCountField>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>MarketHistoryKind</Name>
+          <Description>What happened with the item.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Sold</Name>
+              <Description>The account sold it.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Bought</Name>
+              <Description>The account bought it.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>TakenBack</Name>
+              <Description>The account took it back.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Expired</Name>
+              <Description>The account took it back after the listing expired.</Description>
+              <Value>3</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+      </Enums>
+      <Structures>
+        <Structure>
+          <Name>MarketHistoryEntry</Name>
+          <Description>A transaction of the account.</Description>
+          <Length>84</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>Enum</Type>
+              <TypeName>MarketHistoryExtended.MarketHistoryKind</TypeName>
+              <Name>Kind</Name>
+            </Field>
+            <Field>
+              <Index>1</Index>
+              <Type>String</Type>
+              <Name>OtherName</Name>
+              <Description>The name of the buyer or the seller, if the item was sold or bought.</Description>
+              <Length>10</Length>
+            </Field>
+            <Field>
+              <Index>12</Index>
+              <Type>IntegerLittleEndian</Type>
+              <Name>Timestamp</Name>
+              <Description>The time in seconds since 1970-01-01 (UTC).</Description>
+            </Field>
+            <Field>
+              <Index>16</Index>
+              <Type>IntegerLittleEndian</Type>
+              <Name>Price</Name>
+              <Description>The price in WCoin (C).</Description>
+            </Field>
+            <Field>
+              <Index>20</Index>
+              <Type>IntegerLittleEndian</Type>
+              <Name>Commission</Name>
+              <Description>The part of the price which the seller did not get.</Description>
+            </Field>
+            <Field>
+              <Index>24</Index>
+              <Type>String</Type>
+              <Name>ItemName</Name>
+              <Length>60</Length>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>19</SubCode>
+      <Name>MarketActionResultExtended</Name>
+      <Caption>Market action result</Caption>
+      <Length>22</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player listed, bought or took back an item.</SentWhen>
+      <CausedReaction>The client shows the result and refreshes the windows of the market.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>MarketActionKind</TypeName>
+          <Name>Action</Name>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Enum</Type>
+          <TypeName>MarketActionResultCode</TypeName>
+          <Name>Result</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Binary</Type>
+          <Name>ListingId</Name>
+          <Description>The identifier of the listing. It is empty when an item was listed.</Description>
+          <Length>16</Length>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>MarketActionKind</Name>
+          <Description>The action of the player.</Description>
+          <Values>
+            <EnumValue>
+              <Name>ListItem</Name>
+              <Description>An item was offered.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Buy</Name>
+              <Description>An item was bought.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>TakeBack</Name>
+              <Description>An own item was taken back.</Description>
+              <Value>2</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+          <Name>MarketActionResultCode</Name>
+          <Description>The result of the action.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Success</Name>
+              <Description>The action was carried out.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotAvailable</Name>
+              <Description>The market is closed, or the player does not talk to its NPC.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>ItemNotFound</Name>
+              <Description>There is no such item in the inventory.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>ItemNotSellable</Name>
+              <Description>The item can not be sold to other players.</Description>
+              <Value>3</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>PriceNotAllowed</Name>
+              <Description>The price is too low or too high.</Description>
+              <Value>4</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>TooManyListings</Name>
+              <Description>The account has too many items on the market.</Description>
+              <Value>5</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>ListingNotFound</Name>
+              <Description>The listing does not exist anymore, e.g. because the item was sold.</Description>
+              <Value>6</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>OwnListing</Name>
+              <Description>It is an item of the own account.</Description>
+              <Value>7</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotEnoughCoins</Name>
+              <Description>The account does not have enough coins.</Description>
+              <Value>8</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>InventoryFull</Name>
+              <Description>The item does not fit into the inventory.</Description>
+              <Value>9</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Failed</Name>
+              <Description>The action could not be saved, so nothing was changed.</Description>
+              <Value>10</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+      </Enums>
+    </Packet>
+    <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
       <Code>F5</Code>
       <SubCode>07</SubCode>

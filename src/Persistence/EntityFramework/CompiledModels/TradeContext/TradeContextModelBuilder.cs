@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
     public partial class TradeContextModel
     {
         private TradeContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("fc1ca766-9dc4-4399-84a1-789130502f8a"), entityTypeCount: 52)
+            : base(skipDetectChanges: false, modelId: new Guid("b4aebbe6-38ca-423f-a129-b486ace133ed"), entityTypeCount: 55)
         {
         }
 
@@ -59,6 +59,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
             var letterBody = LetterBodyEntityType.Create(this);
             var letterHeader = LetterHeaderEntityType.Create(this);
             var loginTicket = LoginTicketEntityType.Create(this);
+            var marketClock = MarketClockEntityType.Create(this);
+            var marketListing = MarketListingEntityType.Create(this);
+            var marketTransaction = MarketTransactionEntityType.Create(this);
             var masterSkillDefinitionSkill = MasterSkillDefinitionSkillEntityType.Create(this);
             var miniGameRankingEntry = MiniGameRankingEntryEntityType.Create(this);
             var monsterDefinitionDropItemGroup = MonsterDefinitionDropItemGroupEntityType.Create(this);
@@ -96,6 +99,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
             LetterBodyEntityType.CreateForeignKey2(letterBody, appearanceData);
             LetterHeaderEntityType.CreateForeignKey1(letterHeader, character);
             LoginTicketEntityType.CreateForeignKey1(loginTicket, account);
+            MarketListingEntityType.CreateForeignKey1(marketListing, account);
+            MarketListingEntityType.CreateForeignKey2(marketListing, character);
+            MarketTransactionEntityType.CreateForeignKey1(marketTransaction, marketListing);
             MiniGameRankingEntryEntityType.CreateForeignKey1(miniGameRankingEntry, character);
             PowerUpDefinitionEntityType.CreateForeignKey1(powerUpDefinition, powerUpDefinitionValue);
             QuestMonsterKillRequirementStateEntityType.CreateForeignKey1(questMonsterKillRequirementState, characterQuestState);
@@ -146,6 +152,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
             LetterBodyEntityType.CreateAnnotations(letterBody);
             LetterHeaderEntityType.CreateAnnotations(letterHeader);
             LoginTicketEntityType.CreateAnnotations(loginTicket);
+            MarketClockEntityType.CreateAnnotations(marketClock);
+            MarketListingEntityType.CreateAnnotations(marketListing);
+            MarketTransactionEntityType.CreateAnnotations(marketTransaction);
             MasterSkillDefinitionSkillEntityType.CreateAnnotations(masterSkillDefinitionSkill);
             MiniGameRankingEntryEntityType.CreateAnnotations(miniGameRankingEntry);
             MonsterDefinitionDropItemGroupEntityType.CreateAnnotations(monsterDefinitionDropItemGroup);

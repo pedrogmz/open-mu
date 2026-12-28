@@ -151,6 +151,7 @@ internal class SkillBehaviourGoldenTest
     {
         var mapInitializer = new MapInitializer(configuration, new NullLogger<MapInitializer>(), NullDropGenerator.Instance, null);
         var gameContext = new GameContext(configuration, contextProvider, mapInitializer, new NullLoggerFactory(), new PlugInManager(configuration.PlugInConfigurations.ToList(), new NullLoggerFactory(), null, null), NullDropGenerator.Instance, new ConfigurationChangeMediator());
+        gameContext.StopPeriodicTasks();
         mapInitializer.PlugInManager = gameContext.PlugInManager;
         mapInitializer.PathFinderPool = gameContext.PathFinderPool;
 
@@ -237,6 +238,10 @@ internal class SkillBehaviourGoldenTest
         {
             await monster.DisposeAsync().ConfigureAwait(false);
         }
+
+        // The shared configuration and the timers would keep the context of each cast in memory, several gigabytes in total.
+        gameContext.PlugInManager.ReadConfigurations([]);
+        await gameContext.DisposeAsync().ConfigureAwait(false);
 
         return result.ToString();
     }

@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
     public partial class EntityDataContextModel
     {
         private EntityDataContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("850963b5-dbc2-4843-a5fe-40b4878c9efc"), entityTypeCount: 139)
+            : base(skipDetectChanges: false, modelId: new Guid("66e43bbe-566f-4833-b6aa-7fd1bbd78d49"), entityTypeCount: 142)
         {
         }
 
@@ -118,6 +118,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             var levelBonus = LevelBonusEntityType.Create(this);
             var loginTicket = LoginTicketEntityType.Create(this);
             var magicEffectDefinition = MagicEffectDefinitionEntityType.Create(this);
+            var marketClock = MarketClockEntityType.Create(this);
+            var marketListing = MarketListingEntityType.Create(this);
+            var marketTransaction = MarketTransactionEntityType.Create(this);
             var masterSkillDefinition = MasterSkillDefinitionEntityType.Create(this);
             var masterSkillDefinitionSkill = MasterSkillDefinitionSkillEntityType.Create(this);
             var masterSkillRoot = MasterSkillRootEntityType.Create(this);
@@ -354,6 +357,10 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             MagicEffectDefinitionEntityType.CreateForeignKey3(magicEffectDefinition, powerUpDefinitionValue);
             MagicEffectDefinitionEntityType.CreateForeignKey4(magicEffectDefinition, powerUpDefinitionValue);
             MagicEffectDefinitionEntityType.CreateForeignKey5(magicEffectDefinition, gameConfiguration);
+            MarketListingEntityType.CreateForeignKey1(marketListing, account);
+            MarketListingEntityType.CreateForeignKey2(marketListing, character);
+            MarketListingEntityType.CreateForeignKey3(marketListing, itemStorage);
+            MarketTransactionEntityType.CreateForeignKey1(marketTransaction, marketListing);
             MasterSkillDefinitionEntityType.CreateForeignKey1(masterSkillDefinition, skill);
             MasterSkillDefinitionEntityType.CreateForeignKey2(masterSkillDefinition, masterSkillRoot);
             MasterSkillDefinitionEntityType.CreateForeignKey3(masterSkillDefinition, attributeDefinition);
@@ -533,6 +540,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             LevelBonusEntityType.CreateAnnotations(levelBonus);
             LoginTicketEntityType.CreateAnnotations(loginTicket);
             MagicEffectDefinitionEntityType.CreateAnnotations(magicEffectDefinition);
+            MarketClockEntityType.CreateAnnotations(marketClock);
+            MarketListingEntityType.CreateAnnotations(marketListing);
+            MarketTransactionEntityType.CreateAnnotations(marketTransaction);
             MasterSkillDefinitionEntityType.CreateAnnotations(masterSkillDefinition);
             MasterSkillDefinitionSkillEntityType.CreateAnnotations(masterSkillDefinitionSkill);
             MasterSkillRootEntityType.CreateAnnotations(masterSkillRoot);

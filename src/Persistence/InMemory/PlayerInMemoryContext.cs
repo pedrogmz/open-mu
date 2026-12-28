@@ -167,7 +167,8 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
     /// <inheritdoc />
     public async ValueTask<bool> TryDeleteCharacterAsync(Guid characterId, CancellationToken cancellationToken = default)
     {
-        if ((await this.GetUnclaimedInboxEntriesAsync(characterId, cancellationToken).ConfigureAwait(false)).Count > 0)
+        if ((await this.GetUnclaimedInboxEntriesAsync(characterId, cancellationToken).ConfigureAwait(false)).Count > 0
+            || await this.HasOpenMarketListingsAsync(characterId, cancellationToken).ConfigureAwait(false))
         {
             return false;
         }
@@ -245,6 +246,50 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
         var entries = await this.Provider.GetRepository<InboxEntry>().GetAllAsync(cancellationToken).ConfigureAwait(false);
         return entries.Where(entry => entry.CharacterId == characterId).Select(entry => entry.Number).DefaultIfEmpty().Max() + 1;
     }
+
+    /// <inheritdoc />
+    public async ValueTask<DataModel.Entities.MarketListing?> GetMarketListingAsync(Guid listingId, CancellationToken cancellationToken = default)
+        => (await this.Provider.GetRepository<MarketListing>().GetAllAsync(cancellationToken).ConfigureAwait(false)).FirstOrDefault(listing => listing.Id == listingId);
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketListing>> GetOpenMarketListingsAsync(Guid accountId, CancellationToken cancellationToken = default)
+        => (await this.GetOpenMarketListingsAsync(cancellationToken).ConfigureAwait(false)).Where(listing => listing.AccountId == accountId).OrderBy(listing => listing.CreatedAt).ToList();
+
+    /// <inheritdoc />
+    public async ValueTask<int> CountOpenMarketListingsAsync(Guid accountId, CancellationToken cancellationToken = default)
+        => (await this.GetOpenMarketListingsAsync(accountId, cancellationToken).ConfigureAwait(false)).Count;
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyDictionary<Guid, DateTime>> GetMarketListingExpirationsAsync(DateTime utcNow, CancellationToken cancellationToken = default)
+        => (await this.GetOpenMarketListingsAsync(cancellationToken).ConfigureAwait(false)).Where(listing => listing.ExpiresAt > utcNow).ToDictionary(listing => listing.Id, listing => listing.ExpiresAt);
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketListing>> GetMarketListingsAsync(IReadOnlyCollection<Guid> listingIds, CancellationToken cancellationToken = default)
+        => (await this.Provider.GetRepository<MarketListing>().GetAllAsync(cancellationToken).ConfigureAwait(false)).Where(listing => listingIds.Contains(listing.Id)).ToList();
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketTransaction>> GetMarketTransactionsAsync(Guid accountId, DateTime since, int maximumCount, CancellationToken cancellationToken = default)
+        => (await this.Provider.GetRepository<MarketTransaction>().GetAllAsync(cancellationToken).ConfigureAwait(false))
+            .Where(transaction => (transaction.SellerAccountId == accountId || transaction.BuyerAccountId == accountId) && transaction.Timestamp >= since)
+            .OrderByDescending(transaction => transaction.Timestamp)
+            .Take(maximumCount)
+            .ToList();
+
+    /// <inheritdoc />
+    public async ValueTask<bool> HasOpenMarketListingsAsync(Guid characterId, CancellationToken cancellationToken = default)
+        => (await this.GetOpenMarketListingsAsync(cancellationToken).ConfigureAwait(false)).Any(listing => listing.CharacterId == characterId);
+
+    /// <inheritdoc />
+    public async ValueTask<bool> IsMarketRecordSavedAsync(Guid id, CancellationToken cancellationToken = default)
+        => (await this.Provider.GetRepository<MarketTransaction>().GetAllAsync(cancellationToken).ConfigureAwait(false)).Any(transaction => transaction.Id == id)
+            || (await this.Provider.GetRepository<MarketListing>().GetAllAsync(cancellationToken).ConfigureAwait(false)).Any(listing => listing.Id == id);
+
+    /// <inheritdoc />
+    /// <remarks>
+    /// The data in the memory doesn't outlive the process, so there is no time to make up for.
+    /// </remarks>
+    public ValueTask<TimeSpan> KeepMarketOpenAsync(DateTime utcNow, TimeSpan maximumInterval, CancellationToken cancellationToken = default)
+        => ValueTask.FromResult(TimeSpan.Zero);
 
     /// <inheritdoc />
     public async ValueTask<IReadOnlyList<DataModel.Entities.CashShopCoinGrant>> GetPendingCashShopCoinGrantsAsync(
@@ -656,4 +701,7 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
             (int)GetValue(character, masterLevelAttributeId),
             (int)GetValue(character, resetsAttributeId),
             character.CharacterClass?.GetId());
+
+    private async ValueTask<IEnumerable<MarketListing>> GetOpenMarketListingsAsync(CancellationToken cancellationToken)
+        => (await this.Provider.GetRepository<MarketListing>().GetAllAsync(cancellationToken).ConfigureAwait(false)).Where(listing => listing.Status == DataModel.Entities.MarketListingStatus.Open);
 }

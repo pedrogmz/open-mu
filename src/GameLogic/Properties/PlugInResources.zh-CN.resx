@@ -1954,6 +1954,42 @@
   <data name="InventoryUsedItemIdentifier_ExclusiveGroup_Description" xml:space="preserve">
     <value>同一互斥组中同时只能使用一个物品，例如鹰雕像或山羊雕像。为 0 时，只排除同一定义的其他物品。</value>
   </data>
+  <data name="MarketFeaturePlugIn_Name" xml:space="preserve">
+    <value>市场</value>
+  </data>
+  <data name="MarketFeaturePlugIn_Description" xml:space="preserve">
+    <value>玩家可在市场联盟成员朱莉娅处以商城币（WCoinC）将物品出售给其他玩家。停用期间，已上架的物品和商城币会保留，且上架不会过期。</value>
+  </data>
+  <data name="MarketConfiguration_CommissionPercentage_Name" xml:space="preserve">
+    <value>佣金（%）</value>
+  </data>
+  <data name="MarketConfiguration_CommissionPercentage_Description" xml:space="preserve">
+    <value>卖家不会获得的价格百分比，向下取整为整数商城币。0 表示不收佣金。</value>
+  </data>
+  <data name="MarketConfiguration_MaximumListingsPerAccount_Name" xml:space="preserve">
+    <value>每个账号的最大物品数</value>
+  </data>
+  <data name="MarketConfiguration_MaximumListingsPerAccount_Description" xml:space="preserve">
+    <value>一个账号可同时在市场上拥有的最大物品数，包括已过期但尚未取回的物品。</value>
+  </data>
+  <data name="MarketConfiguration_ListingDuration_Name" xml:space="preserve">
+    <value>上架时长</value>
+  </data>
+  <data name="MarketConfiguration_ListingDuration_Description" xml:space="preserve">
+    <value>超过此时间后，物品无法再被购买，并等待卖家取回。市场关闭的时间不计算在内。更改仅适用于新上架的物品。</value>
+  </data>
+  <data name="MarketConfiguration_MinimumPrice_Name" xml:space="preserve">
+    <value>最低价格</value>
+  </data>
+  <data name="MarketConfiguration_MinimumPrice_Description" xml:space="preserve">
+    <value>卖家可设置的最低价格（商城币），至少为 1。</value>
+  </data>
+  <data name="MarketConfiguration_MaximumPrice_Name" xml:space="preserve">
+    <value>最高价格</value>
+  </data>
+  <data name="MarketConfiguration_MaximumPrice_Description" xml:space="preserve">
+    <value>卖家可设置的最高价格（商城币）。</value>
+  </data>
   <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
     <value>宝石银行</value>
   </data>

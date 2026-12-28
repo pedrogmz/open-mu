@@ -4584,6 +4584,236 @@
       <SentWhen>The player deposits all jewels in the jewel bank window.</SentWhen>
       <CausedReaction>The server moves every jewel which the jewel bank accepts from the inventory into the jewel bank of the account, and answers with the JewelBankStateExtended.</CausedReaction>
     </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>16</SubCode>
+      <Name>MarketStateRequest</Name>
+      <Caption>Market state request</Caption>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The open source client opens the window of the NPC Julia.</SentWhen>
+      <CausedReaction>The server answers with the MarketStateExtended.</CausedReaction>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>18</SubCode>
+      <Name>MarketSearchRequest</Name>
+      <Caption>Market search request</Caption>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player opens the market or changes the search in its window.</SentWhen>
+      <CausedReaction>The server answers with a page of the found listings, see MarketListingsExtended.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>MarketCategory</TypeName>
+          <Name>Category</Name>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Enum</Type>
+          <TypeName>MarketOrder</TypeName>
+          <Name>Order</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Byte</Type>
+          <Name>RequiredOptions</Name>
+          <Description>The options which the items must have, as flags: 1 = luck, 2 = skill, 4 = excellent, 8 = ancient, 16 = sockets.</Description>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>Byte</Type>
+          <Name>MinimumLevel</Name>
+          <Description>The lowest item level.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Page</Name>
+          <Description>The number of the page, beginning with 0.</Description>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>Byte</Type>
+          <Name>Token</Name>
+          <Description>Any number. The answer repeats it, so that the client can ignore the answer of an outdated search.</Description>
+        </Field>
+        <Field>
+          <Index>11</Index>
+          <Type>String</Type>
+          <Name>SearchText</Name>
+          <Description>A part of the name of the item or of the seller. Empty, if it does not matter.</Description>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>MarketCategory</Name>
+          <Description>The kind of the searched items.</Description>
+          <Values>
+            <EnumValue>
+              <Name>All</Name>
+              <Description>All items.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Weapons</Name>
+              <Description>Weapons.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Armor</Name>
+              <Description>Armor parts and shields.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Wings</Name>
+              <Description>Wings and capes.</Description>
+              <Value>3</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Jewels</Name>
+              <Description>Jewels.</Description>
+              <Value>4</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Others</Name>
+              <Description>All other items.</Description>
+              <Value>5</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+          <Name>MarketOrder</Name>
+          <Description>The order of the found listings.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Newest</Name>
+              <Description>The most recent ones first.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>PriceAscending</Name>
+              <Description>The cheapest ones first.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>PriceDescending</Name>
+              <Description>The most expensive ones first.</Description>
+              <Value>2</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+      </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>1A</SubCode>
+      <Name>MarketSellerRequest</Name>
+      <Caption>Market seller request</Caption>
+      <Length>14</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player clicks the name of a seller in the market.</SentWhen>
+      <CausedReaction>The server answers with all listings of that character, see MarketListingsExtended.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>String</Type>
+          <Name>SellerName</Name>
+          <Length>10</Length>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>1C</SubCode>
+      <Name>MarketOwnListingsRequest</Name>
+      <Caption>Market own listings request</Caption>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player opens the window of the own listings.</SentWhen>
+      <CausedReaction>The server answers with all listings of the account, including the expired ones, see MarketListingsExtended.</CausedReaction>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>1E</SubCode>
+      <Name>MarketHistoryRequest</Name>
+      <Caption>Market history request</Caption>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player opens the history of the own transactions on the market.</SentWhen>
+      <CausedReaction>The server answers with the MarketHistoryExtended.</CausedReaction>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>20</SubCode>
+      <Name>MarketListItemRequest</Name>
+      <Caption>Market list item request</Caption>
+      <Length>12</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player offers an item of the inventory on the market.</SentWhen>
+      <CausedReaction>The server moves the item from the inventory to the market, and answers with the MarketActionResultExtended.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>ItemSlot</Name>
+          <Description>The slot of the item in the inventory.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Price</Name>
+          <Description>The price in WCoin (C).</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>22</SubCode>
+      <Name>MarketBuyRequest</Name>
+      <Caption>Market buy request</Caption>
+      <Length>20</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player buys an item of the market.</SentWhen>
+      <CausedReaction>The server takes the price from the coins of the player, puts the item into the inventory, and answers with the MarketActionResultExtended.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Binary</Type>
+          <Name>ListingId</Name>
+          <Description>The identifier of the listing, as the 16 bytes which the server sent.</Description>
+          <Length>16</Length>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>24</SubCode>
+      <Name>MarketTakeBackRequest</Name>
+      <Caption>Market take back request</Caption>
+      <Length>20</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player takes back an own item which was not sold.</SentWhen>
+      <CausedReaction>The server puts the item into the inventory, and answers with the MarketActionResultExtended.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Binary</Type>
+          <Name>ListingId</Name>
+          <Description>The identifier of the listing, as the 16 bytes which the server sent.</Description>
+          <Length>16</Length>
+        </Field>
+      </Fields>
+    </Packet>
   <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>F3</Code>

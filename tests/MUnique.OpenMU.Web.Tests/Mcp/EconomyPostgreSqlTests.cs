@@ -111,6 +111,29 @@ public sealed class EconomyPostgreSqlTests
         Assert.That(page.Items.Count(i => i is { Place: ItemPlace.Inbox, CharacterName: "test1Dk", LoginName: "test1" }), Is.EqualTo(1));
     }
 
+    /// <summary>What is offered on the market belongs to the account of its seller, and isn't reported as an item without owner.</summary>
+    [Test]
+    [Order(2)]
+    public async Task CountsMarketAsync()
+    {
+        var bless = await QueryAsync<Guid>("""SELECT "Id" AS "Value" FROM config."ItemDefinition" WHERE "Group" = 14 AND "Number" = 13""").ConfigureAwait(false);
+        var before = await this._repository!.CountAsync([bless]).ConfigureAwait(false);
+        var storage = Guid.NewGuid();
+        await ExecuteAsync($"""
+            INSERT INTO data."ItemStorage" ("Id", "Money") VALUES ('{storage}', 0);
+            INSERT INTO data."MarketListing" ("Id", "AccountId", "CharacterId", "SellerName", "Price", "Status", "CreatedAt", "ExpiresAt", "DepositId")
+                SELECT gen_random_uuid(), "AccountId", "Id", "Name", 10, 0, now(), now(), '{storage}' FROM data."Character" WHERE "Name" = 'test1Dk';
+            """).ConfigureAwait(false);
+        var item = await InsertItemAsync(bless, "test1Dk", 0).ConfigureAwait(false);
+        await ExecuteAsync($"""UPDATE data."Item" SET "ItemStorageId" = '{storage}' WHERE "Id" = '{item}'""").ConfigureAwait(false);
+
+        var count = await this._repository!.CountAsync([bless]).ConfigureAwait(false);
+        Assert.That(count.Items.Sum(i => i.Items), Is.EqualTo(before.Items.Sum(i => i.Items) + 1));
+        Assert.That(count.Unreadable, Is.EqualTo(before.Unreadable));
+        var page = await this._repository!.FindItemsAsync(bless, 0, 0, 10000).ConfigureAwait(false);
+        Assert.That(page.Items.Count(i => i is { Place: ItemPlace.Market, CharacterName: "test1Dk", LoginName: "test1" }), Is.EqualTo(1));
+    }
+
     /// <summary>A copied rare item is found, even if it was upgraded. An item without the same options is not.</summary>
     [Test]
     [Order(2)]

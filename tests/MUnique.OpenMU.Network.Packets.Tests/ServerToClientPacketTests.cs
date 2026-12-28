@@ -7523,6 +7523,134 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for MarketStateExtended.
+    /// </summary>
+    [Test]
+    public void MarketStateExtended_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 32;
+        var actualLength = MarketStateExtendedRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'IsAvailable' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'IsAvailable' exceeds packet boundary");
+        
+        // Validate field 'CommissionPercentage' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CommissionPercentage' exceeds packet boundary");
+        
+        // Validate field 'ListingCount' boundary
+        Assert.That(6 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ListingCount' exceeds packet boundary");
+        
+        // Validate field 'MaximumListings' boundary
+        Assert.That(8 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumListings' exceeds packet boundary");
+        
+        // Validate field 'Coins' boundary
+        Assert.That(12 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Coins' exceeds packet boundary");
+        
+        // Validate field 'MinimumPrice' boundary
+        Assert.That(16 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MinimumPrice' exceeds packet boundary");
+        
+        // Validate field 'MaximumPrice' boundary
+        Assert.That(20 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumPrice' exceeds packet boundary");
+        
+        // Validate field 'ListingDurationMinutes' boundary
+        Assert.That(24 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ListingDurationMinutes' exceeds packet boundary");
+        
+        // Validate field 'RecentIncome' boundary
+        Assert.That(28 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'RecentIncome' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for MarketListingsExtended.
+    /// </summary>
+    [Test]
+    public void MarketListingsExtended_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Kind' starts at index 5 with size 1
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Kind' has invalid negative index");
+        
+        // Field 'Token' starts at index 6 with size 1
+        Assert.That(6, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Token' has invalid negative index");
+        
+        // Field 'Count' starts at index 7 with size 1
+        Assert.That(7, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Count' has invalid negative index");
+        
+        // Field 'Page' starts at index 8 with size 2
+        Assert.That(8, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Page' has invalid negative index");
+        
+        // Field 'PageCount' starts at index 10 with size 2
+        Assert.That(10, Is.GreaterThanOrEqualTo(0), 
+            "Field 'PageCount' has invalid negative index");
+        
+        // Field 'TotalCount' starts at index 12 with size 4
+        Assert.That(12, Is.GreaterThanOrEqualTo(0), 
+            "Field 'TotalCount' has invalid negative index");
+        
+        // Field 'SellerName' starts at index 16 with size 10
+        Assert.That(16, Is.GreaterThanOrEqualTo(0), 
+            "Field 'SellerName' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for MarketHistoryExtended.
+    /// </summary>
+    [Test]
+    public void MarketHistoryExtended_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Count' starts at index 5 with size 1
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Count' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for MarketActionResultExtended.
+    /// </summary>
+    [Test]
+    public void MarketActionResultExtended_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 22;
+        var actualLength = MarketActionResultExtendedRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Action' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Action' exceeds packet boundary");
+        
+        // Validate field 'Result' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Result' exceeds packet boundary");
+        
+        // Validate field 'ListingId' boundary
+        Assert.That(6 + 16, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ListingId' exceeds packet boundary");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for ExternalChatMessage.
     /// </summary>
     [Test]

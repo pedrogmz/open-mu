@@ -34,6 +34,11 @@ public sealed class EconomyRepository(IAdminUserRepository users) : IEconomyRepo
                 JOIN data."Character" c ON c."Id" = e."CharacterId"
                 JOIN player p ON p."Id" = c."AccountId"
                 WHERE e."AttachmentsId" IS NOT NULL
+            UNION ALL
+            SELECT l."DepositId", p."LoginName", l."SellerName", 4
+                FROM data."MarketListing" l
+                JOIN player p ON p."Id" = l."AccountId"
+                WHERE l."DepositId" IS NOT NULL
         ), place AS (
             SELECT i."Id" AS item, o.login, o.name, o.place FROM owner o JOIN data."Item" i ON i."ItemStorageId" = o.storage
             UNION ALL
@@ -252,6 +257,7 @@ public sealed class EconomyRepository(IAdminUserRepository users) : IEconomyRepo
                         AND NOT EXISTS (SELECT 1 FROM config."MonsterDefinition" m WHERE m."MerchantStoreId" = i."ItemStorageId")
                         AND NOT EXISTS (SELECT 1 FROM data."WaitingItem" w WHERE w."ItemId" = i."Id")
                         AND NOT EXISTS (SELECT 1 FROM data."InboxEntry" e WHERE e."AttachmentsId" = i."ItemStorageId")
+                        AND NOT EXISTS (SELECT 1 FROM data."MarketListing" l WHERE l."DepositId" = i."ItemStorageId")
                         AND NOT EXISTS (SELECT 1 FROM config."QuestReward" q WHERE q."ItemRewardId" = i."Id"))::int AS "WithoutOwner",
                 (SELECT count(*) FROM data."Item" i WHERE i."DefinitionId" IS NULL AND i."Id" IN (SELECT item FROM place))::int AS "WithoutDefinition",
                 (SELECT count(DISTINCT l."ItemId") FROM data."ItemOptionLink" l WHERE l."ItemOptionId" IS NULL AND l."ItemId" IN (SELECT item FROM place))::int AS "WithIncompleteOptions"

@@ -2166,6 +2166,42 @@
   <data name="TalismanOfMobilityConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Plugin, das den Talisman der Mobilität verarbeitet. Die erste Benutzung speichert den Ort des Charakters, die zweite versetzt ihn an den gespeicherten Ort zurück.</value>
   </data>
+  <data name="MarketFeaturePlugIn_Name" xml:space="preserve">
+    <value>Markt</value>
+  </data>
+  <data name="MarketFeaturePlugIn_Description" xml:space="preserve">
+    <value>Spieler verkaufen ihre Gegenstände bei Julia, dem Mitglied der Marktunion, für Cash-Shop-Münzen (WCoinC) an andere Spieler. Solange es deaktiviert ist, bleiben die angebotenen Gegenstände und die Münzen gespeichert, und die Angebote laufen nicht ab.</value>
+  </data>
+  <data name="MarketConfiguration_CommissionPercentage_Name" xml:space="preserve">
+    <value>Provision (%)</value>
+  </data>
+  <data name="MarketConfiguration_CommissionPercentage_Description" xml:space="preserve">
+    <value>Der Prozentsatz des Preises, den der Verkäufer nicht erhält, abgerundet auf ganze Münzen. 0 bedeutet keine Provision.</value>
+  </data>
+  <data name="MarketConfiguration_MaximumListingsPerAccount_Name" xml:space="preserve">
+    <value>Höchstanzahl Gegenstände je Account</value>
+  </data>
+  <data name="MarketConfiguration_MaximumListingsPerAccount_Description" xml:space="preserve">
+    <value>Die höchste Anzahl an Gegenständen, die ein Account gleichzeitig auf dem Markt haben kann, einschließlich abgelaufener, die noch nicht zurückgenommen wurden.</value>
+  </data>
+  <data name="MarketConfiguration_ListingDuration_Name" xml:space="preserve">
+    <value>Dauer eines Angebots</value>
+  </data>
+  <data name="MarketConfiguration_ListingDuration_Description" xml:space="preserve">
+    <value>Nach dieser Zeit kann der Gegenstand nicht mehr gekauft werden und wartet auf seinen Verkäufer. Die Zeit, in der der Markt geschlossen ist, zählt nicht. Eine Änderung gilt für neue Angebote.</value>
+  </data>
+  <data name="MarketConfiguration_MinimumPrice_Name" xml:space="preserve">
+    <value>Mindestpreis</value>
+  </data>
+  <data name="MarketConfiguration_MinimumPrice_Description" xml:space="preserve">
+    <value>Der niedrigste Preis in Münzen, den ein Verkäufer verlangen kann. Er beträgt mindestens 1.</value>
+  </data>
+  <data name="MarketConfiguration_MaximumPrice_Name" xml:space="preserve">
+    <value>Höchstpreis</value>
+  </data>
+  <data name="MarketConfiguration_MaximumPrice_Description" xml:space="preserve">
+    <value>Der höchste Preis in Münzen, den ein Verkäufer verlangen kann.</value>
+  </data>
   <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
     <value>Juwelenbank</value>
   </data>

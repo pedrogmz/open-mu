@@ -1270,6 +1270,12 @@ Inventory Extensions: {18}</value>
   <data name="InboxLetterClaim" xml:space="preserve">
     <value>Type {0} in the chat to take it.</value>
   </data>
+  <data name="CantDeleteCharacterWithMarketListings" xml:space="preserve">
+    <value>Can't delete a character while its items are on the market. Take them back first.</value>
+  </data>
+  <data name="MarketItemSold" xml:space="preserve">
+    <value>Your item was sold on the market: {0}. You received {1} {2}.</value>
+  </data>
   <data name="CantDeleteCharacterWithInboxEntries" xml:space="preserve">
     <value>Can't delete a character while gifts wait in its inbox. Enter the game with it and take them with /claim first.</value>
   </data>

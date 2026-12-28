@@ -80,6 +80,12 @@ public static class CashShopCoinExtensions
             var now = DateTime.UtcNow;
             foreach (var grant in grants)
             {
+                if (grant.AppliedAt is not null)
+                {
+                    // It was applied before, but that couldn't be saved yet. The next save includes it.
+                    continue;
+                }
+
                 if (!Enum.IsDefined(grant.CoinType))
                 {
                     // It stays pending, so it doesn't block the other grants and can be corrected in the database.

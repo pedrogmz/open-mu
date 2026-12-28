@@ -2694,4 +2694,58 @@
   <data name="DuelStopRequestHandlerPlugInSeason3_Description" xml:space="preserve">
     <value>处理第四季之前客户端的停止决斗请求数据包，该数据包使用单独的代码。</value>
   </data>
+  <data name="MarketViewPlugIn_Name" xml:space="preserve">
+    <value>市场（开源客户端）</value>
+  </data>
+  <data name="MarketViewPlugIn_Description" xml:space="preserve">
+    <value>将市场的商品和状态发送给开源客户端。</value>
+  </data>
+  <data name="MarketStateRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：状态请求</value>
+  </data>
+  <data name="MarketStateRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理市场状态的请求。</value>
+  </data>
+  <data name="MarketSearchRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：搜索请求</value>
+  </data>
+  <data name="MarketSearchRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理在市场上搜索物品的请求。</value>
+  </data>
+  <data name="MarketSellerRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：卖家请求</value>
+  </data>
+  <data name="MarketSellerRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理查看某个卖家物品的请求。</value>
+  </data>
+  <data name="MarketOwnListingsRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：自己的商品请求</value>
+  </data>
+  <data name="MarketOwnListingsRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理查看自己在市场上的物品的请求。</value>
+  </data>
+  <data name="MarketHistoryRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：历史请求</value>
+  </data>
+  <data name="MarketHistoryRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理查看自己市场交易记录的请求。</value>
+  </data>
+  <data name="MarketListItemRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：上架请求</value>
+  </data>
+  <data name="MarketListItemRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理在市场上架物品的请求。</value>
+  </data>
+  <data name="MarketBuyRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：购买请求</value>
+  </data>
+  <data name="MarketBuyRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理在市场购买物品的请求。</value>
+  </data>
+  <data name="MarketTakeBackRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：取回请求</value>
+  </data>
+  <data name="MarketTakeBackRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理从市场取回自己物品的请求。</value>
+  </data>
 </root>

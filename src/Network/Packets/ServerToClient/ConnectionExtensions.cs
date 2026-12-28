@@ -7514,6 +7514,82 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="MarketStateExtended" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="isAvailable">If false, the market is closed, e.g. for maintenance.</param>
+    /// <param name="commissionPercentage">The percentage of the price which a seller does not get.</param>
+    /// <param name="listingCount">The number of listings of the account, including the expired ones.</param>
+    /// <param name="maximumListings">The most listings an account can have.</param>
+    /// <param name="coins">The WCoin (C) of the account.</param>
+    /// <param name="minimumPrice">The minimum price.</param>
+    /// <param name="maximumPrice">The maximum price.</param>
+    /// <param name="listingDurationMinutes">The time after which a new listing expires.</param>
+    /// <param name="recentIncome">The coins which the account got for its sales of the last 24 hours.</param>
+    /// <remarks>
+    /// Is sent by the server when: The open source client requested the state of the market, or the player listed, bought or took back an item.
+    /// Causes reaction on client side: The client enables the buttons of the market when it is available, and shows the coins of the account.
+    /// </remarks>
+    public static async ValueTask SendMarketStateExtendedAsync(this IConnection? connection, bool @isAvailable, byte @commissionPercentage, ushort @listingCount, ushort @maximumListings, uint @coins, uint @minimumPrice, uint @maximumPrice, uint @listingDurationMinutes, uint @recentIncome)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketStateExtendedRef.Length;
+            var packet = new MarketStateExtendedRef(connection.Output.GetSpan(length)[..length]);
+            packet.IsAvailable = @isAvailable;
+            packet.CommissionPercentage = @commissionPercentage;
+            packet.ListingCount = @listingCount;
+            packet.MaximumListings = @maximumListings;
+            packet.Coins = @coins;
+            packet.MinimumPrice = @minimumPrice;
+            packet.MaximumPrice = @maximumPrice;
+            packet.ListingDurationMinutes = @listingDurationMinutes;
+            packet.RecentIncome = @recentIncome;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketActionResultExtended" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="action">The action.</param>
+    /// <param name="result">The result.</param>
+    /// <param name="listingId">The identifier of the listing. It is empty when an item was listed.</param>
+    /// <remarks>
+    /// Is sent by the server when: The player listed, bought or took back an item.
+    /// Causes reaction on client side: The client shows the result and refreshes the windows of the market.
+    /// </remarks>
+    public static async ValueTask SendMarketActionResultExtendedAsync(this IConnection? connection, MarketActionResultExtended.MarketActionKind @action, MarketActionResultExtended.MarketActionResultCode @result, Memory<byte> @listingId)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketActionResultExtendedRef.Length;
+            var packet = new MarketActionResultExtendedRef(connection.Output.GetSpan(length)[..length]);
+            packet.Action = @action;
+            packet.Result = @result;
+            @listingId.Span.CopyTo(packet.ListingId);
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="ExternalChatMessage" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

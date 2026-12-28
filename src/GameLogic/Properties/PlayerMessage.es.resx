@@ -1267,6 +1267,12 @@ Extensiones de inventario: {18}</value>
   <data name="InboxLetterClaim" xml:space="preserve">
     <value>Escribe {0} en el chat para tomarlo.</value>
   </data>
+  <data name="CantDeleteCharacterWithMarketListings" xml:space="preserve">
+    <value>No se puede borrar un personaje mientras tenga items en el mercado. Recógelos primero.</value>
+  </data>
+  <data name="MarketItemSold" xml:space="preserve">
+    <value>Se vendió tu item en el mercado: {0}. Recibiste {1} {2}.</value>
+  </data>
   <data name="CantDeleteCharacterWithInboxEntries" xml:space="preserve">
     <value>No se puede borrar un personaje mientras haya regalos en su buzón. Entra al juego con él y tómalos primero con /claim.</value>
   </data>
