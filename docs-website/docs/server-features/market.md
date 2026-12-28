@@ -10,10 +10,8 @@ coin of the [cash shop](./cash-shop.md). An offered item leaves the inventory of
 its seller and waits in the database, so the seller doesn't have to be online.
 The original game doesn't have it, so it's off by default.
 
-:::note
-The server part is complete, but there are no packets and no client windows for
-it yet. Until then, players can't reach the market.
-:::
+The market needs a client which has its windows, such as the open source client.
+Other clients ignore its messages.
 
 ## Activation
 
@@ -71,3 +69,20 @@ are kept when the listing or an account is deleted.
 
 The economy page of the admin panel counts the items on the market for the
 account of their seller.
+
+## Protocol
+
+The messages have the code F5. Requests of the client have an even sub code,
+messages of the server an odd one:
+
+| Request | Answer |
+|---|---|
+| `F5 16` state | `F5 13`: whether the market is open, the limits, the own coins and the income of the last 24 hours |
+| `F5 18` search, `F5 1A` listings of a character, `F5 1C` own listings | `F5 15`: the listings with their items; a search gives pages of 8 |
+| `F5 1E` history | `F5 17`: the last transactions of the account |
+| `F5 20` offer an item, `F5 22` buy, `F5 24` take back | `F5 19`: the result, followed by a new `F5 13` |
+
+While the market is closed, the server just answers the state request, so that
+the client can show that it's closed. Searches read a copy of the listings in
+memory which is at most three seconds old; a purchase always checks the
+database.

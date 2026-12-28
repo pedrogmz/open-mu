@@ -260,6 +260,22 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
         => (await this.GetOpenMarketListingsAsync(accountId, cancellationToken).ConfigureAwait(false)).Count;
 
     /// <inheritdoc />
+    public async ValueTask<IReadOnlyDictionary<Guid, DateTime>> GetMarketListingExpirationsAsync(DateTime utcNow, CancellationToken cancellationToken = default)
+        => (await this.GetOpenMarketListingsAsync(cancellationToken).ConfigureAwait(false)).Where(listing => listing.ExpiresAt > utcNow).ToDictionary(listing => listing.Id, listing => listing.ExpiresAt);
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketListing>> GetMarketListingsAsync(IReadOnlyCollection<Guid> listingIds, CancellationToken cancellationToken = default)
+        => (await this.Provider.GetRepository<MarketListing>().GetAllAsync(cancellationToken).ConfigureAwait(false)).Where(listing => listingIds.Contains(listing.Id)).ToList();
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketTransaction>> GetMarketTransactionsAsync(Guid accountId, DateTime since, int maximumCount, CancellationToken cancellationToken = default)
+        => (await this.Provider.GetRepository<MarketTransaction>().GetAllAsync(cancellationToken).ConfigureAwait(false))
+            .Where(transaction => (transaction.SellerAccountId == accountId || transaction.BuyerAccountId == accountId) && transaction.Timestamp >= since)
+            .OrderByDescending(transaction => transaction.Timestamp)
+            .Take(maximumCount)
+            .ToList();
+
+    /// <inheritdoc />
     public async ValueTask<bool> HasOpenMarketListingsAsync(Guid characterId, CancellationToken cancellationToken = default)
         => (await this.GetOpenMarketListingsAsync(cancellationToken).ConfigureAwait(false)).Any(listing => listing.CharacterId == characterId);
 

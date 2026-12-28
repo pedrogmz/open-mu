@@ -499,6 +499,41 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    public async ValueTask<IReadOnlyDictionary<Guid, DateTime>> GetMarketListingExpirationsAsync(DateTime utcNow, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        return await this.Context.Set<MarketListing>()
+            .Where(listing => listing.Status == DataModel.Entities.MarketListingStatus.Open && listing.ExpiresAt > utcNow)
+            .Select(listing => new { listing.Id, listing.ExpiresAt })
+            .ToDictionaryAsync(listing => listing.Id, listing => listing.ExpiresAt, cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketListing>> GetMarketListingsAsync(IReadOnlyCollection<Guid> listingIds, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using (this.RepositoryProvider.ContextStack.UseContext(this))
+        {
+            var repository = this.RepositoryProvider.GetRepository(typeof(MarketListing)) as MarketListingRepository ?? throw new InvalidOperationException("The market listing repository is missing.");
+            return await repository.GetUntrackedAsync(listingIds, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketTransaction>> GetMarketTransactionsAsync(Guid accountId, DateTime since, int maximumCount, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        return await this.Context.Set<MarketTransaction>()
+            .AsNoTracking()
+            .Where(transaction => (transaction.SellerAccountId == accountId || transaction.BuyerAccountId == accountId) && transaction.Timestamp >= since)
+            .OrderByDescending(transaction => transaction.Timestamp)
+            .Take(maximumCount)
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async ValueTask<bool> HasOpenMarketListingsAsync(Guid characterId, CancellationToken cancellationToken = default)
     {
         using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);

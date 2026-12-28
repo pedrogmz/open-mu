@@ -251,6 +251,32 @@ public interface IPlayerContext : IContext
     ValueTask<int> CountOpenMarketListingsAsync(Guid accountId, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Gets the listings which can be bought at the specified time, without loading them.
+    /// </summary>
+    /// <param name="utcNow">The current UTC time.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The expiration of each listing by its identifier.</returns>
+    ValueTask<IReadOnlyDictionary<Guid, DateTime>> GetMarketListingExpirationsAsync(DateTime utcNow, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Gets listings with their items, just to look at them: they aren't tracked by this context.
+    /// </summary>
+    /// <param name="listingIds">The identifiers of the listings.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The listings which exist.</returns>
+    ValueTask<IReadOnlyList<MarketListing>> GetMarketListingsAsync(IReadOnlyCollection<Guid> listingIds, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Gets the transactions of an account on the market, as seller or as buyer, the most recent one first.
+    /// </summary>
+    /// <param name="accountId">The persistent account identifier.</param>
+    /// <param name="since">The UTC time of the oldest transaction.</param>
+    /// <param name="maximumCount">The most transactions which are returned.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The transactions.</returns>
+    ValueTask<IReadOnlyList<MarketTransaction>> GetMarketTransactionsAsync(Guid accountId, DateTime since, int maximumCount, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Determines whether a character has open listings on the market, including the expired ones.
     /// </summary>
     /// <param name="characterId">The persistent character identifier.</param>

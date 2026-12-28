@@ -4,7 +4,6 @@
 
 namespace MUnique.OpenMU.GameLogic.Market;
 
-using System.Globalization;
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.PlayerShopCurrencies;
@@ -64,6 +63,15 @@ public class MarketActions
     public ValueTask<MarketResult> TakeBackItemAsync(Player player, Guid listingId)
         => RunAsync(player, (configuration, account, character) => CloseListingAsync(player, configuration, account, character, listingId, false));
 
+    /// <summary>
+    /// Determines whether the player talks to the NPC of the market.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player does.</returns>
+    internal static bool IsTalkingToMarketNpc(Player player)
+        => player.PlayerState.CurrentState == PlayerState.NpcDialogOpened
+            && player.OpenedNpc?.Definition.NpcWindow == NpcWindow.JuliaWarpMarketServer;
+
     private static async ValueTask<MarketResult> RunAsync(Player player, Func<MarketConfiguration, Account, Character, ValueTask<MarketResult>> action)
     {
         var result = await player.RunPersistenceExclusiveAsync(async () =>
@@ -73,8 +81,7 @@ public class MarketActions
                 || player.SelectedCharacter is not { } character
                 || player.Inventory is null
                 || player.ShopStorage is not { } shop
-                || player.PlayerState.CurrentState != PlayerState.NpcDialogOpened
-                || player.OpenedNpc?.Definition.NpcWindow != NpcWindow.JuliaWarpMarketServer
+                || !IsTalkingToMarketNpc(player)
                 || MarketFeaturePlugIn.GetConfiguration(player.GameContext) is not { } configuration)
             {
                 return MarketResult.NotAvailable;
@@ -171,7 +178,7 @@ public class MarketActions
         player.Logger.LogInformation(
             "Market: {Player} listed {Item} (item id {ItemId}) for {Price} coins, listing {ListingId}.",
             player,
-            GetDescription(item),
+            MarketItemDescription.Create(item),
             item.GetId(),
             price,
             listing.Id);
@@ -248,7 +255,7 @@ public class MarketActions
             transaction.SellerCharacterId = listing.CharacterId;
             transaction.SellerName = listing.SellerName;
             transaction.ItemId = item.GetId();
-            transaction.ItemDescription = GetDescription(item);
+            transaction.ItemDescription = MarketItemDescription.Create(item);
             transaction.Price = listing.Price;
             listing.Status = isPurchase ? MarketListingStatus.Sold : MarketListingStatus.Returned;
 
@@ -266,7 +273,7 @@ public class MarketActions
                     grant.AccountId = listing.AccountId;
                     grant.CoinType = CoinType;
                     grant.Amount = listing.Price - transaction.Commission;
-                    grant.Reason = transaction.ItemDescription;
+                    grant.Reason = MarketItemDescription.GetName(transaction.ItemDescription);
                     grant.GrantedBy = character.Name;
                     grant.Reference = $"{SaleReferencePrefix}{listing.Id}";
                     grant.CreatedAt = now;
@@ -378,15 +385,5 @@ public class MarketActions
             transaction.ItemId,
             transaction.ListingId,
             transaction.Kind);
-    }
-
-    /// <summary>
-    /// Gets the description of the item with its options, in the default language and without its slot.
-    /// </summary>
-    private static string GetDescription(Item item)
-    {
-        var text = item.ToString(CultureInfo.InvariantCulture);
-        var slotEnd = text.IndexOf(": ", StringComparison.Ordinal);
-        return slotEnd < 0 ? text : text[(slotEnd + 2)..];
     }
 }

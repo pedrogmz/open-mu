@@ -21,6 +21,7 @@ using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
+using MUnique.OpenMU.GameLogic.Views.Market;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.EntityFramework;
 using MUnique.OpenMU.PlugIns;
@@ -194,6 +195,7 @@ internal class MarketPostgreSqlTest
         Assert.That((transaction.SellerName, transaction.BuyerName), Is.EqualTo(("test1Dk", "test2Dk")));
         Assert.That((transaction.ItemId, transaction.Price, transaction.Commission), Is.EqualTo((item.GetId(), Price, commission)));
         Assert.That(transaction.ItemDescription, Does.Contain("+7").And.Contain("Luck").And.Not.Contain("Slot"));
+        Assert.That(MarketItemDescription.GetName(transaction.ItemDescription), Does.EndWith("+7"));
 
         // The bought item is a normal item: its changes are saved, and it can be sold again.
         boughtItem.Level = 8;
@@ -434,6 +436,83 @@ internal class MarketPostgreSqlTest
         Assert.That(await IsInInventoryAsync(item, seller).ConfigureAwait(false), Is.True);
         Assert.That(await QueryAsync<int>("""SELECT "Kind" AS "Value" FROM data."MarketTransaction" """).ConfigureAwait(false), Is.EqualTo((int)MarketTransactionKind.Expiration));
         Assert.That(await CountAsync("CashShopCoinGrant").ConfigureAwait(false), Is.Zero);
+    }
+
+    /// <summary>
+    /// Tests what the windows of the market show while items are listed, sold and expired.
+    /// </summary>
+    [Test]
+    public async Task WindowsShowTheMarketAsync()
+    {
+        var windows = new MarketWindowActions();
+        var search = new MarketSearch(MarketCategory.Weapons, MarketOrder.Newest, MarketItemOptions.Luck, 7, 0, "test1");
+        var seller = await this.CreatePlayerAsync("test1").ConfigureAwait(false);
+        var buyer = await this.CreatePlayerAsync("test2").ConfigureAwait(false);
+        var view = Mock.Get(buyer.ViewPlugIns.GetPlugIn<IMarketViewPlugIn>()!);
+        var sellerView = Mock.Get(seller.ViewPlugIns.GetPlugIn<IMarketViewPlugIn>()!);
+        MarketListingPage page = null!;
+        view.Setup(v => v.ShowSearchResultAsync(It.IsAny<MarketListingPage>(), 5)).Callback((MarketListingPage p, byte _) => page = p);
+        IReadOnlyList<MarketListing> own = [];
+        sellerView.Setup(v => v.ShowOwnListingsAsync(It.IsAny<IReadOnlyList<MarketListing>>())).Callback((IReadOnlyList<MarketListing> l) => own = l);
+        IReadOnlyList<MarketTransaction> history = [];
+        sellerView.Setup(v => v.ShowHistoryAsync(It.IsAny<IReadOnlyList<MarketTransaction>>())).Callback((IReadOnlyList<MarketTransaction> t) => history = t);
+        MarketState state = default;
+        sellerView.Setup(v => v.ShowStateAsync(It.IsAny<MarketState>())).Callback((MarketState s) => state = s);
+
+        await windows.SearchAsync(buyer, search, 5).ConfigureAwait(false);
+        Assert.That(page.TotalCount, Is.Zero);
+
+        var first = await this.AddItemAsync(seller).ConfigureAwait(false);
+        await windows.ListItemAsync(seller, first.ItemSlot, Price).ConfigureAwait(false);
+        var (second, secondId) = await this.ListNewItemAsync(seller).ConfigureAwait(false);
+        await this._plugIn.Catalog.InvalidateAsync().ConfigureAwait(false);
+        await windows.SearchAsync(buyer, search, 5).ConfigureAwait(false);
+        Assert.That(page.Listings.Select(listing => listing.Deposit!.Items.Single().GetId()), Is.EqualTo(new[] { second.GetId(), first.GetId() }));
+        Assert.That(page.Listings.Select(listing => listing.Deposit!.Items.Single().Level), Is.All.EqualTo(7));
+
+        await windows.BuyItemAsync(buyer, secondId).ConfigureAwait(false);
+        view.Verify(v => v.ShowActionResultAsync(MarketActionKind.Buy, MarketResult.Success, secondId), Times.Once);
+        await windows.SearchAsync(buyer, search, 5).ConfigureAwait(false);
+        Assert.That(page.TotalCount, Is.EqualTo(1), "The sold item must disappear at once.");
+
+        await ExecuteAsync("""UPDATE data."MarketListing" SET "ExpiresAt" = now() - interval '1 second' """).ConfigureAwait(false);
+        await this._plugIn.Catalog.InvalidateAsync().ConfigureAwait(false);
+        await windows.SearchAsync(buyer, search, 5).ConfigureAwait(false);
+        Assert.That(page.TotalCount, Is.Zero, "An expired item can't be bought.");
+        await windows.ShowOwnListingsAsync(seller).ConfigureAwait(false);
+        Assert.That(own.Single().Deposit!.Items.Single().GetId(), Is.EqualTo(first.GetId()), "An expired item waits for its seller.");
+
+        await windows.ShowHistoryAsync(seller).ConfigureAwait(false);
+        Assert.That((history.Single().Kind, history.Single().Price), Is.EqualTo((MarketTransactionKind.Sale, Price)));
+        await windows.ShowStateAsync(seller).ConfigureAwait(false);
+        Assert.That((state.ListingCount, state.RecentIncome), Is.EqualTo((1, Price)));
+    }
+
+    /// <summary>
+    /// Tests that nothing is shown to players who don't talk to the NPC, or while the market is closed.
+    /// </summary>
+    [Test]
+    public async Task WindowsNeedTheNpcAndAnOpenMarketAsync()
+    {
+        var windows = new MarketWindowActions();
+        var search = new MarketSearch(MarketCategory.All, MarketOrder.Newest, MarketItemOptions.None, 0, 0, string.Empty);
+        var player = await this.CreatePlayerAsync("test1").ConfigureAwait(false);
+        var view = Mock.Get(player.ViewPlugIns.GetPlugIn<IMarketViewPlugIn>()!);
+
+        this._gameContext.PlugInManager.DeactivatePlugIn<MarketFeaturePlugIn>();
+        await windows.SearchAsync(player, search, 0).ConfigureAwait(false);
+        await windows.ShowSellerAsync(player, "test1Dk").ConfigureAwait(false);
+        await windows.ShowOwnListingsAsync(player).ConfigureAwait(false);
+        await windows.ShowHistoryAsync(player).ConfigureAwait(false);
+        view.VerifyNoOtherCalls();
+        await windows.ShowStateAsync(player).ConfigureAwait(false);
+        view.Verify(v => v.ShowStateAsync(It.Is<MarketState>(state => state.Configuration == null)), Times.Once, "The buttons of the NPC have to know that it's closed.");
+
+        this._gameContext.PlugInManager.ActivatePlugIn<MarketFeaturePlugIn>();
+        await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        await windows.SearchAsync(player, search, 0).ConfigureAwait(false);
+        await windows.ShowStateAsync(player).ConfigureAwait(false);
+        view.VerifyNoOtherCalls();
     }
 
     /// <summary>

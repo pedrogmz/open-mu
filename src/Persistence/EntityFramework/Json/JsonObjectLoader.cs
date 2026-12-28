@@ -121,6 +121,42 @@ public class JsonObjectLoader
         return default;
     }
 
+    /// <summary>
+    /// Loads the objects with the specified ids from the context.
+    /// Please note, that it's expected that the database connection is already established when calling this method.
+    /// </summary>
+    /// <typeparam name="T">The type of the <see cref="IIdentifiable"/> object.</typeparam>
+    /// <param name="ids">The identifiers of the objects which should be loaded.</param>
+    /// <param name="context">The context.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The objects which exist.</returns>
+    public async ValueTask<IReadOnlyList<T>> LoadObjectsAsync<T>(IReadOnlyCollection<Guid> ids, DbContext context, CancellationToken cancellationToken = default)
+        where T : class, IIdentifiable
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var type = EntityDataContext.CompleteModel.FindEntityType(typeof(T)) ?? throw new ArgumentException($"{typeof(T)} is not included in the model of the context.");
+        await using var command = context.Database.GetDbConnection().CreateCommand();
+        command.CommandText = this.GetQuery(type, false) + " where result.\"Id\" = any(@ids);";
+        var idsParameter = command.CreateParameter();
+        idsParameter.ParameterName = "ids";
+        idsParameter.Value = ids.ToArray();
+        command.Parameters.Add(idsParameter);
+
+        var result = new List<T>(ids.Count);
+        await using var reader = await command.ExecuteReaderAsync(CommandBehavior.SequentialAccess, cancellationToken).ConfigureAwait(false);
+        while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+        {
+            await using var textReader = reader.GetStream(2);
+            if (this._deserializer.Deserialize<T>(textReader, this._referenceHandler) is { } item)
+            {
+                result.Add(item);
+            }
+        }
+
+        return result;
+    }
+
     private string GetQuery(IEntityType entityType, bool byId)
     {
         return QueryCache.GetOrAdd(

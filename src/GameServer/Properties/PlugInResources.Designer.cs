@@ -8412,6 +8412,60 @@ namespace MUnique.OpenMU.GameServer.Properties {
             }
         }
 
+        /// <summary>Gets the localized MarketViewPlugIn_Name text.</summary>
+        public static string MarketViewPlugIn_Name => ResourceManager.GetString("MarketViewPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketViewPlugIn_Description text.</summary>
+        public static string MarketViewPlugIn_Description => ResourceManager.GetString("MarketViewPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketStateRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketStateRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketStateRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketStateRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketStateRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketStateRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketSearchRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketSearchRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketSearchRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketSearchRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketSearchRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketSearchRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketSellerRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketSellerRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketSellerRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketSellerRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketSellerRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketSellerRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketOwnListingsRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketOwnListingsRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketOwnListingsRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketOwnListingsRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketOwnListingsRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketOwnListingsRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketHistoryRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketHistoryRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketHistoryRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketHistoryRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketHistoryRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketHistoryRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketListItemRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketListItemRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketListItemRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketListItemRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketListItemRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketListItemRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketBuyRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketBuyRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketBuyRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketBuyRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketBuyRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketBuyRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketTakeBackRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketTakeBackRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketTakeBackRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketTakeBackRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketTakeBackRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketTakeBackRequestHandlerPlugIn_Description", resourceCulture)!;
+
         /// <summary>Gets the localized JewelBankViewPlugIn_Name text.</summary>
         public static string JewelBankViewPlugIn_Name => ResourceManager.GetString("JewelBankViewPlugIn_Name", resourceCulture)!;
 

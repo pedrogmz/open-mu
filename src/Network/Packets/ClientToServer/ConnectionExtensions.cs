@@ -5986,6 +5986,235 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="MarketStateRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The open source client opens the window of the NPC Julia.
+    /// Causes reaction on server side: The server answers with the MarketStateExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketStateRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketStateRequestRef.Length;
+            var packet = new MarketStateRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketSearchRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="category">The category.</param>
+    /// <param name="order">The order.</param>
+    /// <param name="requiredOptions">The options which the items must have, as flags: 1 = luck, 2 = skill, 4 = excellent, 8 = ancient, 16 = sockets.</param>
+    /// <param name="minimumLevel">The lowest item level.</param>
+    /// <param name="page">The number of the page, beginning with 0.</param>
+    /// <param name="token">Any number. The answer repeats it, so that the client can ignore the answer of an outdated search.</param>
+    /// <param name="searchText">A part of the name of the item or of the seller. Empty, if it does not matter.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player opens the market or changes the search in its window.
+    /// Causes reaction on server side: The server answers with a page of the found listings, see MarketListingsExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketSearchRequestAsync(this IConnection? connection, MarketSearchRequest.MarketCategory @category, MarketSearchRequest.MarketOrder @order, byte @requiredOptions, byte @minimumLevel, ushort @page, byte @token, string @searchText)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketSearchRequestRef.GetRequiredSize(searchText);
+            var packet = new MarketSearchRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.Category = @category;
+            packet.Order = @order;
+            packet.RequiredOptions = @requiredOptions;
+            packet.MinimumLevel = @minimumLevel;
+            packet.Page = @page;
+            packet.Token = @token;
+            packet.SearchText = @searchText;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketSellerRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="sellerName">The seller name.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player clicks the name of a seller in the market.
+    /// Causes reaction on server side: The server answers with all listings of that character, see MarketListingsExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketSellerRequestAsync(this IConnection? connection, string @sellerName)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketSellerRequestRef.Length;
+            var packet = new MarketSellerRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.SellerName = @sellerName;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketOwnListingsRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player opens the window of the own listings.
+    /// Causes reaction on server side: The server answers with all listings of the account, including the expired ones, see MarketListingsExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketOwnListingsRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketOwnListingsRequestRef.Length;
+            var packet = new MarketOwnListingsRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketHistoryRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player opens the history of the own transactions on the market.
+    /// Causes reaction on server side: The server answers with the MarketHistoryExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketHistoryRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketHistoryRequestRef.Length;
+            var packet = new MarketHistoryRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketListItemRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="itemSlot">The slot of the item in the inventory.</param>
+    /// <param name="price">The price in WCoin (C).</param>
+    /// <remarks>
+    /// Is sent by the client when: The player offers an item of the inventory on the market.
+    /// Causes reaction on server side: The server moves the item from the inventory to the market, and answers with the MarketActionResultExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketListItemRequestAsync(this IConnection? connection, byte @itemSlot, uint @price)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketListItemRequestRef.Length;
+            var packet = new MarketListItemRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.ItemSlot = @itemSlot;
+            packet.Price = @price;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketBuyRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="listingId">The identifier of the listing, as the 16 bytes which the server sent.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player buys an item of the market.
+    /// Causes reaction on server side: The server takes the price from the coins of the player, puts the item into the inventory, and answers with the MarketActionResultExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketBuyRequestAsync(this IConnection? connection, Memory<byte> @listingId)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketBuyRequestRef.Length;
+            var packet = new MarketBuyRequestRef(connection.Output.GetSpan(length)[..length]);
+            @listingId.Span.CopyTo(packet.ListingId);
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MarketTakeBackRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="listingId">The identifier of the listing, as the 16 bytes which the server sent.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player takes back an own item which was not sold.
+    /// Causes reaction on server side: The server puts the item into the inventory, and answers with the MarketActionResultExtended.
+    /// </remarks>
+    public static async ValueTask SendMarketTakeBackRequestAsync(this IConnection? connection, Memory<byte> @listingId)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketTakeBackRequestRef.Length;
+            var packet = new MarketTakeBackRequestRef(connection.Output.GetSpan(length)[..length]);
+            @listingId.Span.CopyTo(packet.ListingId);
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="CharacterRenameRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

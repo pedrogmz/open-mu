@@ -2957,4 +2957,58 @@
   <data name="AppearanceSerializer097_Description" xml:space="preserve">
     <value>Serializer for the appearance of a player, compatible with the client of version 0.97</value>
   </data>
+  <data name="MarketViewPlugIn_Name" xml:space="preserve">
+    <value>Market (open source client)</value>
+  </data>
+  <data name="MarketViewPlugIn_Description" xml:space="preserve">
+    <value>Sends the listings and the state of the market to the open source client.</value>
+  </data>
+  <data name="MarketStateRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: state request</value>
+  </data>
+  <data name="MarketStateRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request for the state of the market.</value>
+  </data>
+  <data name="MarketSearchRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: search request</value>
+  </data>
+  <data name="MarketSearchRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the search for items on the market.</value>
+  </data>
+  <data name="MarketSellerRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: seller request</value>
+  </data>
+  <data name="MarketSellerRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request for the items of one seller.</value>
+  </data>
+  <data name="MarketOwnListingsRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: own listings request</value>
+  </data>
+  <data name="MarketOwnListingsRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request for the own items on the market.</value>
+  </data>
+  <data name="MarketHistoryRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: history request</value>
+  </data>
+  <data name="MarketHistoryRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request for the own transactions on the market.</value>
+  </data>
+  <data name="MarketListItemRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: list item request</value>
+  </data>
+  <data name="MarketListItemRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request to offer an item on the market.</value>
+  </data>
+  <data name="MarketBuyRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: buy request</value>
+  </data>
+  <data name="MarketBuyRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the purchase of an item on the market.</value>
+  </data>
+  <data name="MarketTakeBackRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: take back request</value>
+  </data>
+  <data name="MarketTakeBackRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request to take back an own item of the market.</value>
+  </data>
 </root>

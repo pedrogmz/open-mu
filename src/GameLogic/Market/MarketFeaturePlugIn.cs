@@ -51,6 +51,11 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
     public MarketConfiguration? Configuration { get; set; }
 
     /// <summary>
+    /// Gets the listings which can be bought.
+    /// </summary>
+    internal MarketCatalog Catalog { get; } = new();
+
+    /// <summary>
     /// Gets the configuration of the market, if it's open.
     /// </summary>
     /// <param name="gameContext">The game context.</param>
