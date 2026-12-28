@@ -131,6 +131,9 @@ internal sealed class BasicModelConverter
             LevelDependentDamage value => this.Convert(value),
             LoginTicket value => this.Convert(value),
             MagicEffectDefinition value => this.Convert(value),
+            MarketClock value => this.Convert(value),
+            MarketListing value => this.Convert(value),
+            MarketTransaction value => this.Convert(value),
             MasterSkillDefinition value => this.Convert(value),
             MasterSkillRoot value => this.Convert(value),
             MiniGameChangeEvent value => this.Convert(value),
@@ -2653,6 +2656,67 @@ internal sealed class BasicModelConverter
             }
         }
 
+        return target;
+    }
+
+    private BasicModel.MarketClock Convert(MarketClock source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.MarketClock)converted;
+        }
+
+        var target = new BasicModel.MarketClock();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.LastOpenAt = source.LastOpenAt;
+        return target;
+    }
+
+    private BasicModel.MarketListing Convert(MarketListing source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.MarketListing)converted;
+        }
+
+        var target = new BasicModel.MarketListing();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.AccountId = source.AccountId;
+        target.CharacterId = source.CharacterId;
+        target.SellerName = source.SellerName;
+        target.Price = source.Price;
+        target.CreatedAt = source.CreatedAt;
+        target.ExpiresAt = source.ExpiresAt;
+        target.Status = source.Status;
+        target.Deposit = (MUnique.OpenMU.DataModel.Entities.ItemStorage)this.ConvertObject(source.Deposit)!;
+        return target;
+    }
+
+    private BasicModel.MarketTransaction Convert(MarketTransaction source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.MarketTransaction)converted;
+        }
+
+        var target = new BasicModel.MarketTransaction();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.ListingId = source.ListingId;
+        target.Kind = source.Kind;
+        target.Timestamp = source.Timestamp;
+        target.SellerAccountId = source.SellerAccountId;
+        target.SellerCharacterId = source.SellerCharacterId;
+        target.SellerName = source.SellerName;
+        target.BuyerAccountId = source.BuyerAccountId;
+        target.BuyerCharacterId = source.BuyerCharacterId;
+        target.BuyerName = source.BuyerName;
+        target.ItemId = source.ItemId;
+        target.ItemDescription = source.ItemDescription;
+        target.Price = source.Price;
+        target.Commission = source.Commission;
         return target;
     }
 

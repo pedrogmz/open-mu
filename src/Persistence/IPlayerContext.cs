@@ -44,8 +44,8 @@ public interface IPlayerContext : IContext
     ValueTask<bool> TrySetLetterReceiverAsync(LetterHeader letterHeader, Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Deletes a saved character with its letters, unless something waits in its inbox.
-    /// Nothing can be added to the inbox between the check and the deletion.
+    /// Deletes a saved character with its letters, unless something waits in its inbox or on the market.
+    /// Nothing can be added there between the check and the deletion.
     /// </summary>
     /// <remarks>
     /// Call it on a new context, which isn't used for anything else: after a failure, the character is still saved, but not
@@ -53,7 +53,7 @@ public interface IPlayerContext : IContext
     /// </remarks>
     /// <param name="characterId">The persistent character identifier.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns><c>true</c>, if the character was deleted; <c>false</c>, if something waits in its inbox, so nothing was changed.</returns>
+    /// <returns><c>true</c>, if the character was deleted; <c>false</c>, if something waits in its inbox or on the market, so nothing was changed.</returns>
     ValueTask<bool> TryDeleteCharacterAsync(Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -222,6 +222,58 @@ public interface IPlayerContext : IContext
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The next number.</returns>
     ValueTask<int> GetNextInboxNumberAsync(Guid characterId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Gets a listing of the market with its item, no matter if it's still open.
+    /// </summary>
+    /// <remarks>
+    /// The listing is tracked by this context, so detach it afterwards; otherwise, the next call returns its outdated state.
+    /// </remarks>
+    /// <param name="listingId">The identifier of the listing.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The listing; <c>null</c>, if it doesn't exist.</returns>
+    ValueTask<MarketListing?> GetMarketListingAsync(Guid listingId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Gets the open listings of an account with their items, including the expired ones, ordered by the time they were added.
+    /// </summary>
+    /// <param name="accountId">The persistent account identifier.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The open listings.</returns>
+    ValueTask<IReadOnlyList<MarketListing>> GetOpenMarketListingsAsync(Guid accountId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Gets the number of open listings of an account, including the expired ones.
+    /// </summary>
+    /// <param name="accountId">The persistent account identifier.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The number of open listings.</returns>
+    ValueTask<int> CountOpenMarketListingsAsync(Guid accountId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Determines whether a character has open listings on the market, including the expired ones.
+    /// </summary>
+    /// <param name="characterId">The persistent character identifier.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns><c>true</c>, if it has.</returns>
+    ValueTask<bool> HasOpenMarketListingsAsync(Guid characterId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Determines whether a listing or a transaction of the market is saved, e.g. after the connection was lost while saving it.
+    /// </summary>
+    /// <param name="id">The identifier of the listing or of the transaction.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns><c>true</c>, if it's saved.</returns>
+    ValueTask<bool> IsMarketRecordSavedAsync(Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Remembers that the market is open. If it was closed before, the expiration of the listings is postponed by that time.
+    /// </summary>
+    /// <param name="utcNow">The current UTC time.</param>
+    /// <param name="maximumInterval">The maximum time between two calls while the market is open; after a longer time, it was closed.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The time by which the listings were postponed; <see cref="TimeSpan.Zero"/>, if the market wasn't closed.</returns>
+    ValueTask<TimeSpan> KeepMarketOpenAsync(DateTime utcNow, TimeSpan maximumInterval, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Gets the grants of cash shop coins to an account which are not applied yet, ordered by the time they were granted.

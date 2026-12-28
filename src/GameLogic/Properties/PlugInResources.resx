@@ -2414,6 +2414,42 @@
   <data name="TalismanOfMobilityConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Plugin which handles the Talisman of Mobility. The first usage saves the place of the character, the second one warps it back to the saved place.</value>
   </data>
+  <data name="MarketFeaturePlugIn_Name" xml:space="preserve">
+    <value>Market</value>
+  </data>
+  <data name="MarketFeaturePlugIn_Description" xml:space="preserve">
+    <value>Players sell their items to other players for cash shop coins (WCoinC) at the Market Union Member Julia. While it is deactivated, the listed items and the coins stay saved, and the listings do not expire.</value>
+  </data>
+  <data name="MarketConfiguration_CommissionPercentage_Name" xml:space="preserve">
+    <value>Commission (%)</value>
+  </data>
+  <data name="MarketConfiguration_CommissionPercentage_Description" xml:space="preserve">
+    <value>The percentage of the price which the seller does not get, rounded down to whole coins. 0 means no commission.</value>
+  </data>
+  <data name="MarketConfiguration_MaximumListingsPerAccount_Name" xml:space="preserve">
+    <value>Maximum items per account</value>
+  </data>
+  <data name="MarketConfiguration_MaximumListingsPerAccount_Description" xml:space="preserve">
+    <value>The most items which an account can have on the market at the same time, including expired ones which were not taken back yet.</value>
+  </data>
+  <data name="MarketConfiguration_ListingDuration_Name" xml:space="preserve">
+    <value>Duration of a listing</value>
+  </data>
+  <data name="MarketConfiguration_ListingDuration_Description" xml:space="preserve">
+    <value>After this time, the item can not be bought anymore and waits for its seller. The time in which the market is closed does not count. A change applies to new listings.</value>
+  </data>
+  <data name="MarketConfiguration_MinimumPrice_Name" xml:space="preserve">
+    <value>Minimum price</value>
+  </data>
+  <data name="MarketConfiguration_MinimumPrice_Description" xml:space="preserve">
+    <value>The lowest price in coins which a seller can ask for. It is at least 1.</value>
+  </data>
+  <data name="MarketConfiguration_MaximumPrice_Name" xml:space="preserve">
+    <value>Maximum price</value>
+  </data>
+  <data name="MarketConfiguration_MaximumPrice_Description" xml:space="preserve">
+    <value>The highest price in coins which a seller can ask for.</value>
+  </data>
   <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
     <value>Jewel bank</value>
   </data>

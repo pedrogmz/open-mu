@@ -77,6 +77,7 @@ const sidebars = {
         "server-features/waiting-items",
         "server-features/jewel-bank",
         "server-features/inbox",
+        "server-features/market",
       ],
     },
     {

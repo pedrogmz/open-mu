@@ -2246,6 +2246,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Can't delete a character while its items are on the market. Take them back first..
+        /// </summary>
+        public static string CantDeleteCharacterWithMarketListings {
+            get {
+                return ResourceManager.GetString("CantDeleteCharacterWithMarketListings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your item was sold on the market: {0}. You received {1} {2}..
+        /// </summary>
+        public static string MarketItemSold {
+            get {
+                return ResourceManager.GetString("MarketItemSold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Can't delete a character while gifts wait in its inbox. Enter the game with it and take them with /claim first..
         /// </summary>
         public static string CantDeleteCharacterWithInboxEntries {

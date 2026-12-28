@@ -1,0 +1,73 @@
+---
+title: Market
+sidebar_label: Market
+sidebar_position: 8
+description: Players sell their items to each other for coins of the cash shop, even while they are offline.
+---
+
+On the market, players sell the items they obtained by playing for WCoinC, the
+coin of the [cash shop](./cash-shop.md). An offered item leaves the inventory of
+its seller and waits in the database, so the seller doesn't have to be online.
+The original game doesn't have it, so it's off by default.
+
+:::note
+The server part is complete, but there are no packets and no client windows for
+it yet. Until then, players can't reach the market.
+:::
+
+## Activation
+
+Activate the plugin **Market** in the admin panel (*Plugins*). It can be
+deactivated at any time, e.g. for maintenance: nobody can offer, buy or take
+back items then, but the items and the coins stay stored.
+
+### Settings
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Commission percentage | 0 | The percentage of the price which the seller doesn't get, rounded down |
+| Maximum listings per account | 20 | The most items an account offers at the same time, including the expired ones |
+| Listing duration | 14 days | The time after which a listing expires |
+| Minimum price, maximum price | 1 to 1,000,000 | The prices a seller can ask for |
+
+A changed commission applies to all following purchases, also of items which are
+already offered. The other settings apply to new listings.
+
+## Rules
+
+* All actions require that the player talks to the NPC *Market Union Member
+  Julia* (number 547).
+* An item can be offered if it can be sold in a personal store. It must be in the
+  inventory, not worn and not in the personal store. Items with a time limit are
+  refused.
+* The coins of a sale are credited to the seller at the next login, or within
+  a few seconds if the seller is online.
+* An expired item can't be bought anymore. It waits for its seller without a time
+  limit, who takes it back like any other unsold item.
+* The time while the market is closed, or the server is down, doesn't count for
+  the expiration, if it's longer than five minutes.
+* A character with items on the market can't be deleted.
+
+## Protection against duplicated items
+
+An item is always moved, never copied: its row in the database belongs either to
+the inventory of a player or to the deposit of a listing. The item, the coins,
+the state of the listing and the record of the transaction are saved together in
+one database transaction.
+
+* When several players buy the same item, or the seller takes it back at the same
+  moment, the database accepts just the first of them. The others keep their
+  coins.
+* When the connection to the database is lost during an action and it's unknown
+  whether it was saved, the player is disconnected. The next login loads what the
+  database has.
+
+## Records
+
+Every sale, withdrawal and return of an expired item is logged with a message
+that begins with `Market:`, and stored in the table `data."MarketTransaction"`
+with the seller, the buyer, the item, the price and the commission. These records
+are kept when the listing or an account is deleted.
+
+The economy page of the admin panel counts the items on the market for the
+account of their seller.

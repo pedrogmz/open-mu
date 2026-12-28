@@ -18,4 +18,7 @@ public enum ItemPlace
 
     /// <summary>The item waits in the inbox of a character until the player claims it.</summary>
     Inbox,
+
+    /// <summary>The item is offered on the market, or waits there until its seller takes it back.</summary>
+    Market,
 }

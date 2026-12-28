@@ -76,6 +76,11 @@ public class EntityDataContext : ExtendedTypeContext
     internal DbSet<CashShopCoinGrant> CashShopCoinGrants => this.Set<CashShopCoinGrant>();
 
     /// <summary>
+    /// Gets the clock of the market.
+    /// </summary>
+    internal DbSet<MarketClock> MarketClocks => this.Set<MarketClock>();
+
+    /// <summary>
     /// Gets the links of the accounts to users of external services.
     /// </summary>
     internal DbSet<AccountExternalLink> AccountExternalLinks => this.Set<AccountExternalLink>();
@@ -160,6 +165,8 @@ public class EntityDataContext : ExtendedTypeContext
         modelBuilder.Entity<GensMember>().Apply();
         modelBuilder.Entity<GensAbuse>().Apply();
         modelBuilder.Entity<InboxEntry>().Apply();
+        modelBuilder.Entity<MarketListing>().Apply();
+        modelBuilder.Entity<MarketTransaction>().Apply();
         modelBuilder.Entity<ItemCrafting>().Apply();
         modelBuilder.Entity<ItemDefinition>().Apply();
         modelBuilder.Entity<ItemLevelBonusTable>().Apply();

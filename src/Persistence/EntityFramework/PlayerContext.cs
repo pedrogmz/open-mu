@@ -21,6 +21,11 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
     private const int LoginTicketLockClass = 0x4C54494B;
 
     /// <summary>
+    /// The identifier of the only <see cref="MarketClock"/>.
+    /// </summary>
+    private static readonly Guid MarketClockId = new("00000000-0000-0000-0000-000000000001");
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="PlayerContext" /> class.
     /// </summary>
     /// <param name="context">The context.</param>
@@ -94,10 +99,11 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
         using var c = this.RepositoryProvider.ContextStack.UseContext(this);
         await using var transaction = await this.Context.Database.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
 
-        // Adding an inbox entry locks the row of its character by the foreign key. So, an entry which is being added is
+        // Adding an inbox entry or a market listing locks the row of its character by the foreign key. So, one which is being added is
         // awaited here, and later ones have to wait for the end of this transaction and are rejected then.
         await this.Context.Database.ExecuteSqlAsync($"""SELECT 1 FROM data."Character" WHERE "Id" = {characterId} FOR UPDATE""", cancellationToken).ConfigureAwait(false);
-        if (await this.Context.Set<InboxEntry>().AnyAsync(entry => entry.CharacterId == characterId && entry.ClaimedAt == null, cancellationToken).ConfigureAwait(false))
+        if (await this.Context.Set<InboxEntry>().AnyAsync(entry => entry.CharacterId == characterId && entry.ClaimedAt == null, cancellationToken).ConfigureAwait(false)
+            || await this.Context.Set<MarketListing>().AnyAsync(listing => listing.CharacterId == characterId && listing.Status == DataModel.Entities.MarketListingStatus.Open, cancellationToken).ConfigureAwait(false))
         {
             return false;
         }
@@ -443,6 +449,104 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
             .MaxAsync(entry => (int?)entry.Number, cancellationToken)
             .ConfigureAwait(false);
         return (last ?? 0) + 1;
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<DataModel.Entities.MarketListing?> GetMarketListingAsync(Guid listingId, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using (this.RepositoryProvider.ContextStack.UseContext(this))
+        {
+            var repository = this.RepositoryProvider.GetRepository<MarketListing>() ?? throw new InvalidOperationException("The market listing repository is missing.");
+            return await repository.GetByIdAsync(listingId, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<DataModel.Entities.MarketListing>> GetOpenMarketListingsAsync(Guid accountId, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using (this.RepositoryProvider.ContextStack.UseContext(this))
+        {
+            var ids = await this.Context.Set<MarketListing>()
+                .Where(listing => listing.AccountId == accountId && listing.Status == DataModel.Entities.MarketListingStatus.Open)
+                .OrderBy(listing => listing.CreatedAt)
+                .Select(listing => listing.Id)
+                .ToListAsync(cancellationToken)
+                .ConfigureAwait(false);
+            var repository = this.RepositoryProvider.GetRepository<MarketListing>() ?? throw new InvalidOperationException("The market listing repository is missing.");
+            var listings = new List<DataModel.Entities.MarketListing>(ids.Count);
+            foreach (var id in ids)
+            {
+                // The repository loads the items as well.
+                if (await repository.GetByIdAsync(id, cancellationToken).ConfigureAwait(false) is { Status: DataModel.Entities.MarketListingStatus.Open } listing)
+                {
+                    listings.Add(listing);
+                }
+            }
+
+            return listings;
+        }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<int> CountOpenMarketListingsAsync(Guid accountId, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        return await this.Context.Set<MarketListing>()
+            .CountAsync(listing => listing.AccountId == accountId && listing.Status == DataModel.Entities.MarketListingStatus.Open, cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<bool> HasOpenMarketListingsAsync(Guid characterId, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        return await this.Context.Set<MarketListing>()
+            .AnyAsync(listing => listing.CharacterId == characterId && listing.Status == DataModel.Entities.MarketListingStatus.Open, cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<bool> IsMarketRecordSavedAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        return await this.Context.Set<MarketTransaction>().AnyAsync(transaction => transaction.Id == id, cancellationToken).ConfigureAwait(false)
+            || await this.Context.Set<MarketListing>().AnyAsync(listing => listing.Id == id, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<TimeSpan> KeepMarketOpenAsync(DateTime utcNow, TimeSpan maximumInterval, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        await using var transaction = await this.Context.Database.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+        await this.Context.Database.ExecuteSqlAsync(
+            $"""INSERT INTO data."MarketClock" ("Id", "LastOpenAt") VALUES ({MarketClockId}, {utcNow}) ON CONFLICT ("Id") DO NOTHING""",
+            cancellationToken).ConfigureAwait(false);
+
+        // The lock makes it safe for several game servers: just the first one after a break postpones the listings.
+        var lastOpenAt = (await this.Context.Database
+            .SqlQuery<DateTime>($"""SELECT "LastOpenAt" AS "Value" FROM data."MarketClock" WHERE "Id" = {MarketClockId} FOR UPDATE""")
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false)).Single();
+        if (utcNow <= lastOpenAt)
+        {
+            return TimeSpan.Zero;
+        }
+
+        var closedFor = utcNow - lastOpenAt > maximumInterval ? utcNow - lastOpenAt : TimeSpan.Zero;
+        if (closedFor > TimeSpan.Zero)
+        {
+            await this.Context.Database.ExecuteSqlAsync(
+                $"""UPDATE data."MarketListing" SET "ExpiresAt" = "ExpiresAt" + {closedFor} WHERE "Status" = {(int)DataModel.Entities.MarketListingStatus.Open} AND "ExpiresAt" > {lastOpenAt}""",
+                cancellationToken).ConfigureAwait(false);
+        }
+
+        await this.Context.Database.ExecuteSqlAsync(
+            $"""UPDATE data."MarketClock" SET "LastOpenAt" = {utcNow} WHERE "Id" = {MarketClockId}""",
+            cancellationToken).ConfigureAwait(false);
+        await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
+        return closedFor;
     }
 
     /// <inheritdoc />

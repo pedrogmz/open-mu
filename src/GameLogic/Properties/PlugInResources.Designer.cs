@@ -9471,6 +9471,42 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         /// <summary>Gets the localized TalismanOfMobilityConsumeHandlerPlugIn_Name text.</summary>
         public static string TalismanOfMobilityConsumeHandlerPlugIn_Name => ResourceManager.GetString("TalismanOfMobilityConsumeHandlerPlugIn_Name", resourceCulture)!;
 
+        /// <summary>Gets the localized MarketFeaturePlugIn_Name text.</summary>
+        public static string MarketFeaturePlugIn_Name => ResourceManager.GetString("MarketFeaturePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketFeaturePlugIn_Description text.</summary>
+        public static string MarketFeaturePlugIn_Description => ResourceManager.GetString("MarketFeaturePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_CommissionPercentage_Name text.</summary>
+        public static string MarketConfiguration_CommissionPercentage_Name => ResourceManager.GetString("MarketConfiguration_CommissionPercentage_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_CommissionPercentage_Description text.</summary>
+        public static string MarketConfiguration_CommissionPercentage_Description => ResourceManager.GetString("MarketConfiguration_CommissionPercentage_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_MaximumListingsPerAccount_Name text.</summary>
+        public static string MarketConfiguration_MaximumListingsPerAccount_Name => ResourceManager.GetString("MarketConfiguration_MaximumListingsPerAccount_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_MaximumListingsPerAccount_Description text.</summary>
+        public static string MarketConfiguration_MaximumListingsPerAccount_Description => ResourceManager.GetString("MarketConfiguration_MaximumListingsPerAccount_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_ListingDuration_Name text.</summary>
+        public static string MarketConfiguration_ListingDuration_Name => ResourceManager.GetString("MarketConfiguration_ListingDuration_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_ListingDuration_Description text.</summary>
+        public static string MarketConfiguration_ListingDuration_Description => ResourceManager.GetString("MarketConfiguration_ListingDuration_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_MinimumPrice_Name text.</summary>
+        public static string MarketConfiguration_MinimumPrice_Name => ResourceManager.GetString("MarketConfiguration_MinimumPrice_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_MinimumPrice_Description text.</summary>
+        public static string MarketConfiguration_MinimumPrice_Description => ResourceManager.GetString("MarketConfiguration_MinimumPrice_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_MaximumPrice_Name text.</summary>
+        public static string MarketConfiguration_MaximumPrice_Name => ResourceManager.GetString("MarketConfiguration_MaximumPrice_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_MaximumPrice_Description text.</summary>
+        public static string MarketConfiguration_MaximumPrice_Description => ResourceManager.GetString("MarketConfiguration_MaximumPrice_Description", resourceCulture)!;
+
         /// <summary>Gets the localized JewelBankFeaturePlugIn_Name text.</summary>
         public static string JewelBankFeaturePlugIn_Name => ResourceManager.GetString("JewelBankFeaturePlugIn_Name", resourceCulture)!;
 

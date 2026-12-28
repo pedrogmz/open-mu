@@ -81,7 +81,8 @@ public class DeleteCharacterAction
             using var context = player.GameContext.PersistenceContextProvider.CreateNewPlayerContext(player.GameContext.Configuration);
             if (!await context.TryDeleteCharacterAsync(character.Id).ConfigureAwait(false))
             {
-                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.CantDeleteCharacterWithInboxEntries)).ConfigureAwait(false);
+                var isOnMarket = await context.HasOpenMarketListingsAsync(character.Id).ConfigureAwait(false);
+                await player.ShowLocalizedBlueMessageAsync(isOnMarket ? nameof(PlayerMessage.CantDeleteCharacterWithMarketListings) : nameof(PlayerMessage.CantDeleteCharacterWithInboxEntries)).ConfigureAwait(false);
                 return CharacterDeleteResult.Unsuccessful;
             }
         }

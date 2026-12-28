@@ -1117,6 +1117,12 @@ Inventarerweiterungen: {18}</value>
   <data name="InboxLetterClaim" xml:space="preserve">
     <value>Geben Sie {0} im Chat ein, um es anzunehmen.</value>
   </data>
+  <data name="CantDeleteCharacterWithMarketListings" xml:space="preserve">
+    <value>Ein Charakter, dessen Gegenstände auf dem Markt sind, kann nicht gelöscht werden. Nehmen Sie sie zuerst zurück.</value>
+  </data>
+  <data name="MarketItemSold" xml:space="preserve">
+    <value>Ihr Gegenstand wurde auf dem Markt verkauft: {0}. Sie haben {1} {2} erhalten.</value>
+  </data>
   <data name="CantDeleteCharacterWithInboxEntries" xml:space="preserve">
     <value>Ein Charakter, in dessen Posteingang Geschenke warten, kann nicht gelöscht werden. Betreten Sie zuerst mit ihm das Spiel und nehmen Sie sie mit /claim an.</value>
   </data>
