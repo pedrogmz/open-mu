@@ -4525,6 +4525,69 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string GuardPhrase_Text_Name {
+            get {
+                return ResourceManager.GetString("GuardPhrase_Text_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NPCs which say the phrases. An NPC which opens a dialog or a shop keeps its function and says nothing..
+        /// </summary>
+        public static string GuardPhrasesConfiguration_Guards_Description {
+            get {
+                return ResourceManager.GetString("GuardPhrasesConfiguration_Guards_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guards.
+        /// </summary>
+        public static string GuardPhrasesConfiguration_Guards_Name {
+            get {
+                return ResourceManager.GetString("GuardPhrasesConfiguration_Guards_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The phrases, of which a random one is said. The game client shows up to 90 characters, fewer with accents or other special characters; the rest is cut off..
+        /// </summary>
+        public static string GuardPhrasesConfiguration_Phrases_Description {
+            get {
+                return ResourceManager.GetString("GuardPhrasesConfiguration_Phrases_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Phrases.
+        /// </summary>
+        public static string GuardPhrasesConfiguration_Phrases_Name {
+            get {
+                return ResourceManager.GetString("GuardPhrasesConfiguration_Phrases_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The guards say a random phrase of a configured list when a player talks to them..
+        /// </summary>
+        public static string GuardPhrasesFeaturePlugIn_Description {
+            get {
+                return ResourceManager.GetString("GuardPhrasesFeaturePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guard phrases.
+        /// </summary>
+        public static string GuardPhrasesFeaturePlugIn_Name {
+            get {
+                return ResourceManager.GetString("GuardPhrasesFeaturePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Takes the guild master position from guild masters which weren&apos;t seen in the game for the configured days. It goes to the most senior active member; a guild without active members is dissolved. The check is deactivated by default..
         /// </summary>
         public static string GuildMasterInactivityPlugIn_Description {

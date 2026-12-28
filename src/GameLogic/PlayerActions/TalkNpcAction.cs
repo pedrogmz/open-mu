@@ -8,6 +8,7 @@ using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.PlugIns.GuardPhrases;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Guild;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
@@ -194,6 +195,13 @@ public class TalkNpcAction
 
         if (!eventArgs.HasBeenHandled)
         {
+            if (player.GameContext.FeaturePlugIns.GetPlugIn<GuardPhrasesFeaturePlugIn>()?.GetRandomPhrase(player, npc) is { } phrase)
+            {
+                await ShowTextAsync(session, phrase).ConfigureAwait(false);
+                await session.CompleteAsync().ConfigureAwait(false);
+                return;
+            }
+
             if (await session.TryPresentAsync(() => player.ShowLocalizedBlueMessageAsync(
                 nameof(PlayerMessage.TalkingNotImplementedFormat),
                 npcStats.Number,
@@ -331,7 +339,12 @@ public class TalkNpcAction
     private static async ValueTask ShowMessageAsync(DialogSession session, string messageKey, params object?[] arguments)
     {
         var player = session.Player;
-        var message = player.GetLocalizedMessage(messageKey, arguments);
+        await ShowTextAsync(session, player.GetLocalizedMessage(messageKey, arguments)).ConfigureAwait(false);
+    }
+
+    private static async ValueTask ShowTextAsync(DialogSession session, string message)
+    {
+        var player = session.Player;
         var npc = session.Npc;
         await session.TryPresentAsync(() => player.InvokeViewPlugInAsync<IShowMessageOfObjectPlugIn>(
             p => p.ShowMessageOfObjectAsync(message, npc))).ConfigureAwait(false);

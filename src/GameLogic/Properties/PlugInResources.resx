@@ -2774,4 +2774,25 @@
   <data name="ImperialGuardianContextFactoryPlugIn_Description" xml:space="preserve">
     <value>Hosts the Imperial Guardian event with its own rules. When it's deactivated, and no other plugin replaces it, the event runs without these rules.</value>
   </data>
+  <data name="GuardPhrasesFeaturePlugIn_Name" xml:space="preserve">
+    <value>Guard phrases</value>
+  </data>
+  <data name="GuardPhrasesFeaturePlugIn_Description" xml:space="preserve">
+    <value>The guards say a random phrase of a configured list when a player talks to them.</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Guards_Name" xml:space="preserve">
+    <value>Guards</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Guards_Description" xml:space="preserve">
+    <value>The NPCs which say the phrases. An NPC which opens a dialog or a shop keeps its function and says nothing.</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Phrases_Name" xml:space="preserve">
+    <value>Phrases</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Phrases_Description" xml:space="preserve">
+    <value>The phrases, of which a random one is said. The game client shows up to 90 characters, fewer with accents or other special characters; the rest is cut off.</value>
+  </data>
+  <data name="GuardPhrase_Text_Name" xml:space="preserve">
+    <value>Text</value>
+  </data>
 </root>

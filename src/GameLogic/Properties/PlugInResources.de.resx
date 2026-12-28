@@ -2445,4 +2445,25 @@
   <data name="ImperialGuardianContextFactoryPlugIn_Description" xml:space="preserve">
     <value>Führt das Event Imperial Guardian mit seinen eigenen Regeln aus. Ist es deaktiviert und kein anderes Plugin ersetzt es, läuft das Event ohne diese Regeln.</value>
   </data>
+  <data name="GuardPhrasesFeaturePlugIn_Name" xml:space="preserve">
+    <value>Sprüche der Wachen</value>
+  </data>
+  <data name="GuardPhrasesFeaturePlugIn_Description" xml:space="preserve">
+    <value>Die Wachen sagen einen zufälligen Spruch aus einer konfigurierten Liste, wenn ein Spieler sie anspricht.</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Guards_Name" xml:space="preserve">
+    <value>Wachen</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Guards_Description" xml:space="preserve">
+    <value>Die NPCs, welche die Sprüche sagen. Ein NPC, der einen Dialog oder Laden öffnet, behält seine Funktion und sagt nichts.</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Phrases_Name" xml:space="preserve">
+    <value>Sprüche</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Phrases_Description" xml:space="preserve">
+    <value>Die Sprüche, von denen ein zufälliger gesagt wird. Der Spielclient zeigt bis zu 90 Zeichen, bei Umlauten oder anderen Sonderzeichen weniger; der Rest wird abgeschnitten.</value>
+  </data>
+  <data name="GuardPhrase_Text_Name" xml:space="preserve">
+    <value>Text</value>
+  </data>
 </root>

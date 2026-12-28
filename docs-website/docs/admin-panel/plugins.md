@@ -225,6 +225,23 @@ The announcements are shown in their order; after the last one, it starts over
 with the first one. Each game server has its own rotation. The text can be translated:
 players see the translation for their language, if there is one.
 
+## Guard phrases
+
+The feature plugin *Guard phrases* lets the guards say something when a player
+talks to them. Its configuration has:
+
+* the *Guards*, i.e. the NPCs which say the phrases,
+* the *Phrases*, of which a random one is shown above the head of the guard.
+
+The default configuration contains the guards of the towns, the arena, Crywolf
+and the Valley of Loren, and a list of phrases in English and Spanish. Players
+see the translation for their language, if there is one. The game client shows
+up to 90 bytes of a phrase, so accents and other special characters count more
+than once; the rest is cut off.
+
+A guard which has a function, like the ones of the castle siege, keeps it. It
+only says a phrase while its function isn't available.
+
 ## Client serial check
 
 The feature plugin *Client serial check* refuses the login of game clients

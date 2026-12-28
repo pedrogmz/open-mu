@@ -2215,4 +2215,25 @@
   <data name="ImperialGuardianContextFactoryPlugIn_Description" xml:space="preserve">
     <value>按照帝国军要塞活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
   </data>
+  <data name="GuardPhrasesFeaturePlugIn_Name" xml:space="preserve">
+    <value>卫兵台词</value>
+  </data>
+  <data name="GuardPhrasesFeaturePlugIn_Description" xml:space="preserve">
+    <value>玩家与卫兵对话时，卫兵会从配置的列表中随机说一句台词。</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Guards_Name" xml:space="preserve">
+    <value>卫兵</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Guards_Description" xml:space="preserve">
+    <value>会说台词的 NPC。会打开对话框或商店的 NPC 保留其功能，不会说台词。</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Phrases_Name" xml:space="preserve">
+    <value>台词</value>
+  </data>
+  <data name="GuardPhrasesConfiguration_Phrases_Description" xml:space="preserve">
+    <value>台词列表，每次随机说一句。游戏客户端最多显示 90 个字节（约 30 个汉字），超出部分会被截断。</value>
+  </data>
+  <data name="GuardPhrase_Text_Name" xml:space="preserve">
+    <value>文本</value>
+  </data>
 </root>
