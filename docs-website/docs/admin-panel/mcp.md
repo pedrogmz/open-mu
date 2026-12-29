@@ -459,6 +459,7 @@ Configuration tools require Administrator and explicitly enabled MCP writes.
 The read-only catalog also includes `rates_get`, `drops_explain`,
 `spawns_list`, `content_list`, `effect_times_list`, `item_sources`,
 `economy_census`, `economy_trend`, `economy_item_holders`, `economy_duplicates`,
+`market_listings`, `market_transactions`,
 `sources_search`, `source_items`, `recipes_list` and `warps_list`. Every
 configuration write and offline character write uses two calls:
 
@@ -499,6 +500,7 @@ it does not restart servers automatically.
 | `rates_get`, `rates_set` | Inspect/set experience and money rates |
 | `drops_explain`, `drops_update` | Inspect groups/change chances or add items |
 | `economy_census`, `economy_trend`, `economy_item_holders`, `economy_duplicates` | Read the [economy reports](economy.md): zen and jewels (counted within the last hour, or again with `refresh`), who has an item, possible duplicates |
+| `market_listings`, `market_transactions` | Read the [market](market.md): the items which players offer, and all sales and returns |
 | `item_sources`, `sources_search`, `source_items` | Find [where an item comes from](item-drops.md#item-sources), and what a source provides, with real chances |
 | `spawns_list`, `spawns_update` | Inspect/change monster spawn rectangles; areas where nothing can spawn are refused |
 | `recipes_list`, `recipes_update` | Inspect/change the price and success rate of [crafting recipes](game-configuration.md#crafting-recipes) |

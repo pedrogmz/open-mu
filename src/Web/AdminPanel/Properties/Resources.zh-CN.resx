@@ -2936,4 +2936,88 @@
   <data name="NavAccess" xml:space="preserve">
     <value>访问与集成</value>
   </data>
+  <data name="MarketDescription" xml:space="preserve">
+    <value>玩家之间出售的物品，以及所有已售出或已取回的物品。</value>
+  </data>
+  <data name="MarketListings" xml:space="preserve">
+    <value>市场上的物品</value>
+  </data>
+  <data name="MarketTransactions" xml:space="preserve">
+    <value>交易记录</value>
+  </data>
+  <data name="MarketIsClosed" xml:space="preserve">
+    <value>市场已关闭，因为其插件未启用。在重新开放之前，无法出售、购买或取回物品，物品也不会过期。</value>
+  </data>
+  <data name="MarketSellerOrAccount" xml:space="preserve">
+    <value>卖家或账号</value>
+  </data>
+  <data name="MarketPlayer" xml:space="preserve">
+    <value>玩家或账号</value>
+  </data>
+  <data name="MarketSeller" xml:space="preserve">
+    <value>卖家</value>
+  </data>
+  <data name="MarketBuyer" xml:space="preserve">
+    <value>买家</value>
+  </data>
+  <data name="MarketPrice" xml:space="preserve">
+    <value>价格（{0}）</value>
+  </data>
+  <data name="MarketCommission" xml:space="preserve">
+    <value>手续费</value>
+  </data>
+  <data name="MarketCreatedAt" xml:space="preserve">
+    <value>上架时间 (UTC)</value>
+  </data>
+  <data name="MarketExpiresAt" xml:space="preserve">
+    <value>到期时间 (UTC)</value>
+  </data>
+  <data name="MarketTime" xml:space="preserve">
+    <value>时间 (UTC)</value>
+  </data>
+  <data name="MarketForSale" xml:space="preserve">
+    <value>出售中</value>
+  </data>
+  <data name="MarketExpired" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="MarketOrder" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="MarketNewest" xml:space="preserve">
+    <value>最新</value>
+  </data>
+  <data name="MarketLowestPrice" xml:space="preserve">
+    <value>价格最低</value>
+  </data>
+  <data name="MarketHighestPrice" xml:space="preserve">
+    <value>价格最高</value>
+  </data>
+  <data name="MarketFirstToExpire" xml:space="preserve">
+    <value>最先到期</value>
+  </data>
+  <data name="MarketKind" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="MarketSale" xml:space="preserve">
+    <value>售出</value>
+  </data>
+  <data name="MarketWithdrawal" xml:space="preserve">
+    <value>已取回</value>
+  </data>
+  <data name="MarketExpiration" xml:space="preserve">
+    <value>过期后取回</value>
+  </data>
+  <data name="MarketMissingItem" xml:space="preserve">
+    <value>物品缺失</value>
+  </data>
+  <data name="MarketListingTotals" xml:space="preserve">
+    <value>出售中：{0:N0}。已过期，等待卖家取回：{1:N0}。</value>
+  </data>
+  <data name="MarketTransactionTotals" xml:space="preserve">
+    <value>交易：{0:N0}。售出：{1:N0}，总计 {2:N0} {3}，手续费 {4:N0}。</value>
+  </data>
+  <data name="Market" xml:space="preserve">
+    <value>市场</value>
+  </data>
 </root>

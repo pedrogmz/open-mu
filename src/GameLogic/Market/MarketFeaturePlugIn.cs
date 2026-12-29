@@ -28,6 +28,11 @@ using MUnique.OpenMU.PlugIns;
 public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ISupportCustomConfiguration<MarketConfiguration>, ISupportDefaultCustomConfiguration, IDisabledByDefault
 {
     /// <summary>
+    /// After this time without a call, the market was closed.
+    /// </summary>
+    public static readonly TimeSpan MaximumClockInterval = TimeSpan.FromMinutes(5);
+
+    /// <summary>
     /// The interval in which the open market is remembered.
     /// </summary>
     private static readonly TimeSpan ClockInterval = TimeSpan.FromMinutes(1);
@@ -36,11 +41,6 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
     /// The interval in which the stalls of the sellers are updated.
     /// </summary>
     private static readonly TimeSpan StallsInterval = TimeSpan.FromSeconds(5);
-
-    /// <summary>
-    /// After this time without a call, the market was closed.
-    /// </summary>
-    private static readonly TimeSpan MaximumClockInterval = TimeSpan.FromMinutes(5);
 
     /// <summary>
     /// The accounts whose items were sold, and which may be online. The coins of a seller are never changed by the

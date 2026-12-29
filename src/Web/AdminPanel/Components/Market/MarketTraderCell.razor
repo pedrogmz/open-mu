@@ -1,0 +1,23 @@
+@using MUnique.OpenMU.Persistence.Market
+
+@if (this.Trader.CurrentName is { } name)
+{
+    <a href="characters/@Uri.EscapeDataString(name)">@this.Trader.Name</a>
+}
+else
+{
+    @this.Trader.Name
+}
+@if (this.Trader.LoginName is { } account)
+{
+    <span class="text-muted small"> (@account)</span>
+}
+
+@code {
+    /// <summary>
+    /// Gets or sets the seller or buyer.
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public MarketTrader Trader { get; set; } = null!;
+}

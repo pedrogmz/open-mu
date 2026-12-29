@@ -39,6 +39,7 @@ public static class PanelPages
         new("guilds", () => Resources.Guilds, AdminPolicies.Viewer),
         new("leaderboards", () => Resources.Leaderboards, AdminPolicies.Viewer),
         new("economy", () => Resources.Economy, AdminPolicies.Viewer),
+        new("market", () => Resources.Market, AdminPolicies.Viewer),
         new("compensation", () => Resources.Compensation, AdminPolicies.Administrator),
         new("castle-siege", () => Resources.CastleSiege, AdminPolicies.Administrator),
         new("audit", () => Resources.AuditHistory, AdminPolicies.Administrator),

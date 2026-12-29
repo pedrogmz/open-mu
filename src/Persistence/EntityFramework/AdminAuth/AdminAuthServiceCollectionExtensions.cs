@@ -9,7 +9,9 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Persistence.Economy;
 using MUnique.OpenMU.Persistence.EntityFramework.Economy;
+using MUnique.OpenMU.Persistence.EntityFramework.Market;
 using MUnique.OpenMU.Persistence.EntityFramework.Search;
+using MUnique.OpenMU.Persistence.Market;
 using MUnique.OpenMU.Persistence.Search;
 
 /// <summary>
@@ -47,6 +49,7 @@ public static class AdminAuthServiceCollectionExtensions
     public static IServiceCollection AddGameDatabaseQueries(this IServiceCollection services)
     {
         services.AddSingleton<IEconomyRepository, EconomyRepository>();
+        services.AddSingleton<IMarketReportRepository, MarketReportRepository>();
         services.AddSingleton<INameSearchRepository, NameSearchRepository>();
         return services;
     }

@@ -1,0 +1,190 @@
+@page "/market"
+
+@using System.Globalization
+@using MUnique.OpenMU.DataModel.Entities
+@using MUnique.OpenMU.Persistence.Market
+@using MUnique.OpenMU.Web.AdminPanel.Components.Market
+@using MUnique.OpenMU.Web.AdminPanel.Properties
+
+<PageTitle>OpenMU: @Resources.Market</PageTitle>
+<Breadcrumb IsFirstFromRoot="true" Caption="@Resources.Market" />
+
+<h1>@Resources.Market</h1>
+<p class="text-muted">@Resources.MarketDescription</p>
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link @(this.IsTransactions ? null : "active")" href="market">@Resources.MarketListings</a></li>
+    <li class="nav-item"><a class="nav-link @(this.IsTransactions ? "active" : null)" href="market?view=@TransactionsView">@Resources.MarketTransactions</a></li>
+</ul>
+
+@if (this.IsTransactions)
+{
+    <form class="row g-2 align-items-end mb-3" id="transaction-search" @onsubmit="@this.SearchTransactionsAsync">
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label" for="kind">@Resources.MarketKind</label>
+            <select id="kind" class="form-select" @bind="this._kind">
+                <option value="">@Resources.All</option>
+                @foreach (var kind in Enum.GetValues<MarketTransactionKind>())
+                {
+                    <option value="@kind">@GetCaption(kind)</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="sold-item">@Resources.Item</label>
+            <input id="sold-item" class="form-control" maxlength="100" @bind="this._soldItem" />
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="player">@Resources.MarketPlayer</label>
+            <input id="player" class="form-control" maxlength="100" @bind="this._player" />
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label" for="since">@Resources.FromDateUtc</label>
+            <input id="since" type="date" class="form-control" @bind="this._since" />
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label" for="until">@Resources.ToDateUtc</label>
+            <input id="until" type="date" class="form-control" @bind="this._until" />
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary" disabled="@this._isLoading"><span class="oi oi-magnifying-glass" aria-hidden="true"></span> @Resources.Search</button>
+        </div>
+    </form>
+    @if (this._transactions is { } transactions)
+    {
+        <p id="transaction-totals">@string.Format(CultureInfo.CurrentCulture, Resources.MarketTransactionTotals, transactions.Total, transactions.Sales, transactions.SalesPrice, CoinName, transactions.Commission)</p>
+        @if (transactions.Transactions.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle" id="transactions">
+                    <thead>
+                    <tr>
+                        <th>@Resources.MarketTime</th>
+                        <th>@Resources.MarketKind</th>
+                        <th>@Resources.Item</th>
+                        <th class="text-end text-nowrap">@string.Format(CultureInfo.CurrentCulture, Resources.MarketPrice, CoinName)</th>
+                        <th class="text-end">@Resources.MarketCommission</th>
+                        <th>@Resources.MarketSeller</th>
+                        <th>@Resources.MarketBuyer</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var transaction in transactions.Transactions)
+                    {
+                        <tr @key="transaction.Id">
+                            <td class="text-nowrap">@Format(transaction.Timestamp)</td>
+                            <td><span class="badge @(transaction.Kind == MarketTransactionKind.Sale ? "text-bg-success" : "text-bg-secondary")">@GetCaption(transaction.Kind)</span></td>
+                            <td>@transaction.ItemDescription</td>
+                            <td class="text-end">@Format(transaction.Price)</td>
+                            <td class="text-end">@(transaction.Kind == MarketTransactionKind.Sale ? Format(transaction.Commission) : null)</td>
+                            <td><MarketTraderCell Trader="@transaction.Seller" /></td>
+                            <td>@if (transaction.Buyer is { } buyer) { <MarketTraderCell Trader="@buyer" /> }</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+        @if (transactions.Total > PageSize)
+        {
+            <Pager CurrentPage="@this._transactionsPage" TotalPages="@GetPageCount(transactions.Total)" Disabled="@this._isLoading" PageChanged="@this.LoadTransactionsAsync" />
+        }
+    }
+}
+else
+{
+    @if (this._listings is { IsOpen: false })
+    {
+        <div class="alert alert-warning" role="alert" id="closed">@Resources.MarketIsClosed</div>
+    }
+    <form class="row g-2 align-items-end mb-3" id="listing-search" @onsubmit="@this.SearchListingsAsync">
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="item">@Resources.Item</label>
+            <input id="item" class="form-control" maxlength="100" @bind="this._item" />
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="seller">@Resources.MarketSellerOrAccount</label>
+            <input id="seller" class="form-control" maxlength="100" @bind="this._seller" />
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="state">@Resources.Status</label>
+            <select id="state" class="form-select" @bind="this._state">
+                <option value="">@Resources.All</option>
+                <option value="@ForSaleState">@Resources.MarketForSale</option>
+                <option value="@ExpiredState">@Resources.MarketExpired</option>
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="order">@Resources.MarketOrder</label>
+            <select id="order" class="form-select" @bind="this._order">
+                @foreach (var order in Enum.GetValues<MarketListingOrder>())
+                {
+                    <option value="@order">@GetCaption(order)</option>
+                }
+            </select>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary" disabled="@this._isLoading"><span class="oi oi-magnifying-glass" aria-hidden="true"></span> @Resources.Search</button>
+        </div>
+    </form>
+    @if (this._listings is { } listings)
+    {
+        <p id="listing-totals">@string.Format(CultureInfo.CurrentCulture, Resources.MarketListingTotals, listings.ForSale, listings.Expired)</p>
+        @if (listings.Items.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle" id="listings">
+                    <thead>
+                    <tr>
+                        <th style="min-width: 12rem">@Resources.Item</th>
+                        <th>@Resources.Options</th>
+                        <th class="text-end text-nowrap">@string.Format(CultureInfo.CurrentCulture, Resources.MarketPrice, CoinName)</th>
+                        <th>@Resources.MarketSeller</th>
+                        <th>@Resources.Account</th>
+                        <th>@Resources.MarketCreatedAt</th>
+                        <th>@Resources.MarketExpiresAt</th>
+                        <th>@Resources.Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var listing in listings.Items)
+                    {
+                        <tr @key="listing.Id">
+                            <td>
+                                @if (listing.Item is { } item)
+                                {
+                                    @item.Description.Name
+                                    @if (item.Pieces is > 1)
+                                    {
+                                        <span class="text-muted"> × @Format(item.Pieces.Value)</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-danger">@Resources.MarketMissingItem</span>
+                                }
+                            </td>
+                            <td class="small">@string.Join(", ", listing.Item?.Description.Options ?? [])</td>
+                            <td class="text-end">@Format(listing.Price)</td>
+                            <td><a href="characters/@Uri.EscapeDataString(listing.CharacterName)">@listing.CharacterName</a></td>
+                            <td>@listing.LoginName</td>
+                            <td class="text-nowrap">@Format(listing.CreatedAt)</td>
+                            <td class="text-nowrap">@Format(listing.ExpiresAt)</td>
+                            <td><span class="badge @(listing.IsExpired ? "text-bg-secondary" : "text-bg-success")">@(listing.IsExpired ? Resources.MarketExpired : Resources.MarketForSale)</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+        @if (listings.Total > PageSize)
+        {
+            <Pager CurrentPage="@this._listingsPage" TotalPages="@GetPageCount(listings.Total)" Disabled="@this._isLoading" PageChanged="@this.LoadListingsAsync" />
+        }
+    }
+}
+
+@if (this._isLoading)
+{
+    <div class="spinner-border" role="status"><span class="visually-hidden">@Resources.Loading</span></div>
+}
