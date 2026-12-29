@@ -5,7 +5,9 @@
 namespace MUnique.OpenMU.GameLogic.Market;
 
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.PlayerShopCurrencies;
 using MUnique.OpenMU.GameLogic.PlugIns;
@@ -31,6 +33,11 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
     private static readonly TimeSpan ClockInterval = TimeSpan.FromMinutes(1);
 
     /// <summary>
+    /// The interval in which the stalls of the sellers are updated.
+    /// </summary>
+    private static readonly TimeSpan StallsInterval = TimeSpan.FromSeconds(5);
+
+    /// <summary>
     /// After this time without a call, the market was closed.
     /// </summary>
     private static readonly TimeSpan MaximumClockInterval = TimeSpan.FromMinutes(5);
@@ -46,6 +53,15 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
     private static readonly ConcurrentDictionary<Guid, bool> AccountsWithSales = new();
 
     private readonly PerServerSchedule _clockSchedule = new();
+
+    private readonly PerServerSchedule _stallsSchedule = new();
+
+    /// <summary>
+    /// The stalls of each game server.
+    /// </summary>
+    private readonly ConditionalWeakTable<IGameContext, MarketStalls> _stalls = new();
+
+    private int _isSubscribedToDeactivation;
 
     /// <inheritdoc />
     public MarketConfiguration? Configuration { get; set; }
@@ -85,6 +101,16 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
             await KeepOpenAsync(gameContext).ConfigureAwait(false);
         }
 
+        if (this._stallsSchedule.TryStartRun(gameContext, StallsInterval))
+        {
+            if (Interlocked.Exchange(ref this._isSubscribedToDeactivation, 1) == 0)
+            {
+                gameContext.PlugInManager.PlugInDeactivated += this.OnPlugInDeactivated;
+            }
+
+            await UpdateStallsAsync(gameContext, this._stalls.GetValue(gameContext, context => new MarketStalls(context))).ConfigureAwait(false);
+        }
+
         if (AccountsWithSales.IsEmpty)
         {
             return;
@@ -104,7 +130,11 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
     }
 
     /// <inheritdoc />
-    public void ForceStart() => this._clockSchedule.ForceStart();
+    public void ForceStart()
+    {
+        this._clockSchedule.ForceStart();
+        this._stallsSchedule.ForceStart();
+    }
 
     /// <summary>
     /// Remembers that an account sold an item, so that it soon receives the coins if it's online.
@@ -126,6 +156,18 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
         catch (Exception ex)
         {
             gameContext.LoggerFactory.CreateLogger<MarketFeaturePlugIn>().LogError(ex, "Couldn't save that the market is open.");
+        }
+    }
+
+    private static async Task UpdateStallsAsync(IGameContext gameContext, MarketStalls stalls)
+    {
+        try
+        {
+            await stalls.UpdateAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            gameContext.LoggerFactory.CreateLogger<MarketFeaturePlugIn>().LogError(ex, "Couldn't update the stalls of the market.");
         }
     }
 
@@ -164,6 +206,23 @@ public class MarketFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerS
         {
             AddSale(account.GetId());
             player.Logger.LogError(ex, "Couldn't give the coins of the sold items to player {Player}; it's tried again.", player);
+        }
+    }
+
+    /// <summary>
+    /// Removes the stalls, because the periodic task isn't executed anymore.
+    /// </summary>
+    private void OnPlugInDeactivated(object? sender, PlugInEventArgs e)
+    {
+        if (e.PlugInType != this.GetType())
+        {
+            return;
+        }
+
+        foreach (var (gameContext, stalls) in this._stalls)
+        {
+            // Without the feature there are no sellers. It handles its exceptions itself.
+            _ = UpdateStallsAsync(gameContext, stalls);
         }
     }
 }

@@ -22,6 +22,7 @@ using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.Market;
+using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.EntityFramework;
 using MUnique.OpenMU.PlugIns;
@@ -665,6 +666,154 @@ internal class MarketPostgreSqlTest
         Assert.That(await QueryAsync<int>($"""SELECT count(*)::int AS "Value" FROM data."Item" WHERE "Id" = '{item.GetId()}'""").ConfigureAwait(false), Is.Zero);
     }
 
+    /// <summary>
+    /// Tests that a seller has one stall on the market map while items are for sale, also while being offline.
+    /// </summary>
+    [Test]
+    public async Task SellerHasOneStallWhileItemsAreForSaleAsync()
+    {
+        var seller = await this.CreatePlayerAsync("test1").ConfigureAwait(false);
+        var map = (await this._gameContext.GetMapAsync((ushort)MarketStalls.MapNumber).ConfigureAwait(false))!;
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>(), Is.Empty);
+
+        var (_, firstId) = await this.ListNewItemAsync(seller).ConfigureAwait(false);
+        await seller.DisconnectAsync().ConfigureAwait(false);
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        var stall = map.GetObjects<MarketStall>().Single();
+        Assert.That((stall.SellerName, stall.ItemCount), Is.EqualTo(("test1Dk", 1)));
+        Assert.That(stall.Appearance.CharacterClass, Is.Not.Null);
+        Assert.That(stall.Appearance.EquippedItems, Is.Not.Empty, "The stall must wear the equipment of the seller.");
+        Assert.That(map.Terrain.WalkMap[stall.Position.X, stall.Position.Y], Is.True);
+        Assert.That(map.GetObject(stall.Id), Is.SameAs(stall));
+
+        seller = await this.CreatePlayerAsync("test1").ConfigureAwait(false);
+        var (_, secondId) = await this.ListNewItemAsync(seller).ConfigureAwait(false);
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>().Single(), Is.SameAs(stall), "It stays at its place.");
+        Assert.That(stall.ItemCount, Is.EqualTo(2));
+
+        Assert.That(await this._actions.TakeBackItemAsync(seller, firstId).ConfigureAwait(false), Is.EqualTo(MarketResult.Success));
+        Assert.That(await this._actions.TakeBackItemAsync(seller, secondId).ConfigureAwait(false), Is.EqualTo(MarketResult.Success));
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>(), Is.Empty);
+        Assert.That(stall.CurrentMap, Is.Null);
+    }
+
+    /// <summary>
+    /// Tests that the configured number of stalls isn't exceeded, and that they have different places.
+    /// </summary>
+    [Test]
+    public async Task NumberOfStallsIsLimitedAsync()
+    {
+        foreach (var name in new[] { "test1", "test2", "test3" })
+        {
+            await this.ListNewItemAsync(await this.CreatePlayerAsync(name).ConfigureAwait(false)).ConfigureAwait(false);
+        }
+
+        var map = (await this._gameContext.GetMapAsync((ushort)MarketStalls.MapNumber).ConfigureAwait(false))!;
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>().Select(stall => stall.Position).Distinct().Count(), Is.EqualTo(3));
+        var gate = map.Definition.ExitGates.First(g => g.IsSpawnGate);
+        Assert.That(map.GetObjects<MarketStall>().Any(stall => stall.Position.X >= gate.X1 && stall.Position.X <= gate.X2 && stall.Position.Y >= gate.Y1 && stall.Position.Y <= gate.Y2), Is.False, "Players arrive there.");
+
+        this._plugIn.Configuration = new MarketConfiguration { MaximumStalls = 2 };
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>().Select(stall => stall.SellerName), Is.EquivalentTo(new[] { "test2Dk", "test3Dk" }));
+
+        this._plugIn.Configuration = new MarketConfiguration { MaximumStalls = 0 };
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>(), Is.Empty);
+    }
+
+    /// <summary>
+    /// Tests that the stalls disappear when the market is closed, although its periodic task isn't executed anymore.
+    /// </summary>
+    [Test]
+    public async Task ClosedMarketHasNoStallsAsync()
+    {
+        await this.ListNewItemAsync(await this.CreatePlayerAsync("test1").ConfigureAwait(false)).ConfigureAwait(false);
+        var map = (await this._gameContext.GetMapAsync((ushort)MarketStalls.MapNumber).ConfigureAwait(false))!;
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>(), Has.Count.EqualTo(1));
+
+        this._gameContext.PlugInManager.DeactivatePlugIn<MarketFeaturePlugIn>();
+        Assert.That(() => map.GetObjects<MarketStall>(), Is.Empty.After(5000, 20));
+
+        this._gameContext.PlugInManager.ActivatePlugIn<MarketFeaturePlugIn>();
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        Assert.That(map.GetObjects<MarketStall>(), Has.Count.EqualTo(1));
+    }
+
+    /// <summary>
+    /// Tests that a player can buy the items of a stall in view without the NPC, and nothing else.
+    /// </summary>
+    [Test]
+    public async Task StallSellsOnlyItsItemsAsync()
+    {
+        var windows = new MarketWindowActions();
+        var seller = await this.CreatePlayerAsync("test1").ConfigureAwait(false);
+        var (item, listingId) = await this.ListNewItemAsync(seller).ConfigureAwait(false);
+        var (_, otherId) = await this.ListNewItemAsync(await this.CreatePlayerAsync("test2").ConfigureAwait(false)).ConfigureAwait(false);
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        var (buyer, stall) = await this.CreateVisitorAsync("test3", "test1Dk").ConfigureAwait(false);
+        var view = Mock.Get(buyer.ViewPlugIns.GetPlugIn<IMarketViewPlugIn>()!);
+        var ownItem = await this.AddItemAsync(buyer).ConfigureAwait(false);
+
+        Assert.That(await this._actions.BuyItemAsync(buyer, listingId).ConfigureAwait(false), Is.EqualTo(MarketResult.NotAvailable), "The stall wasn't visited yet.");
+        await windows.ShowStallAsync(buyer, stall.Id).ConfigureAwait(false);
+        view.Verify(v => v.ShowSellerAsync("test1Dk", It.Is<IReadOnlyList<MarketListing>>(listings => listings.Single().GetId() == listingId)), Times.Once);
+        view.Verify(v => v.ShowStateAsync(It.Is<MarketState>(state => state.Configuration != null)), Times.Once);
+
+        Assert.That(await this._actions.BuyItemAsync(buyer, otherId).ConfigureAwait(false), Is.EqualTo(MarketResult.ListingNotFound), "It belongs to another stall.");
+        Assert.That(await this._actions.ListItemAsync(buyer, ownItem.ItemSlot, Price).ConfigureAwait(false), Is.EqualTo(MarketResult.NotAvailable), "Selling requires the NPC.");
+
+        var position = buyer.Position;
+        buyer.Position = new Point((byte)(stall.Position.X + buyer.InfoRange + 1), stall.Position.Y);
+        Assert.That(await this._actions.BuyItemAsync(buyer, listingId).ConfigureAwait(false), Is.EqualTo(MarketResult.NotAvailable), "The stall is out of view.");
+        buyer.Position = position;
+
+        await buyer.PlayerState.TryAdvanceToAsync(PlayerState.TradeRequested).ConfigureAwait(false);
+        Assert.That(await this._actions.BuyItemAsync(buyer, listingId).ConfigureAwait(false), Is.EqualTo(MarketResult.NotAvailable), "The player is trading.");
+        await buyer.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+
+        Assert.That(await this._actions.BuyItemAsync(buyer, listingId).ConfigureAwait(false), Is.EqualTo(MarketResult.Success));
+        Assert.That(buyer.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld), "The player can walk on.");
+        Assert.That(await IsInInventoryAsync(item, buyer).ConfigureAwait(false), Is.True);
+        await AssertNothingDuplicatedAsync().ConfigureAwait(false);
+
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        await windows.ShowStallAsync(buyer, stall.Id).ConfigureAwait(false);
+        view.Verify(v => v.ShowSellerAsync(string.Empty, It.Is<IReadOnlyList<MarketListing>>(listings => listings.Count == 0)), Times.Once, "Everything was sold.");
+    }
+
+    /// <summary>
+    /// Tests that no trade can start during a purchase at a stall. A trade restores the inventory when it's cancelled, so
+    /// it could bring back what the purchase changed.
+    /// </summary>
+    [Test]
+    public async Task NoTradeStartsDuringPurchaseAtStallAsync()
+    {
+        var (_, listingId) = await this.ListNewItemAsync(await this.CreatePlayerAsync("test1").ConfigureAwait(false)).ConfigureAwait(false);
+        await this.UpdateStallsAsync().ConfigureAwait(false);
+        var (buyer, stall) = await this.CreateVisitorAsync("test3", "test1Dk").ConfigureAwait(false);
+        await new MarketWindowActions().ShowStallAsync(buyer, stall.Id).ConfigureAwait(false);
+
+        // The purchase waits for the row of the listing, which another transaction holds.
+        await using var context = new EntityDataContext();
+        await using var transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false);
+        await context.Database.ExecuteSqlAsync($"""SELECT 1 FROM data."MarketListing" WHERE "Id" = {listingId} FOR UPDATE""").ConfigureAwait(false);
+        var purchase = Task.Run(async () => await this._actions.BuyItemAsync(buyer, listingId).ConfigureAwait(false));
+        Assert.That(() => buyer.PlayerState.CurrentState, Is.EqualTo(PlayerState.NpcDialogOpened).After(5000, 5));
+        Assert.That(await buyer.PlayerState.TryAdvanceToAsync(PlayerState.TradeRequested).ConfigureAwait(false), Is.False);
+        Assert.That(purchase.IsCompleted, Is.False);
+        await transaction.RollbackAsync().ConfigureAwait(false);
+
+        Assert.That(await purchase.ConfigureAwait(false), Is.EqualTo(MarketResult.Success));
+        Assert.That(buyer.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld));
+        await AssertNothingDuplicatedAsync().ConfigureAwait(false);
+    }
+
     private static async Task<MarketResult[]> RunAtTheSameTimeAsync(IEnumerable<Func<ValueTask<MarketResult>>> actions)
     {
         var start = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -762,6 +911,37 @@ internal class MarketPostgreSqlTest
         await player.PlayerState.TryAdvanceToAsync(PlayerState.Authenticated).ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.CharacterSelection).ConfigureAwait(false);
         return player;
+    }
+
+    /// <summary>
+    /// Runs the periodic task of the market, like the game server does.
+    /// </summary>
+    private async Task UpdateStallsAsync()
+    {
+        await this._plugIn.Catalog.InvalidateAsync().ConfigureAwait(false);
+        var task = this._gameContext.PlugInManager.GetPlugInPoint<IPeriodicTaskPlugIn>()!;
+        foreach (var plugIn in this._gameContext.PlugInManager.GetActivePlugInsOf<IPeriodicTaskPlugIn>())
+        {
+            plugIn.ForceStart();
+        }
+
+        await task.ExecuteTaskAsync(this._gameContext).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Creates a player who walks around next to the stall of a seller.
+    /// </summary>
+    private async Task<(Player Player, MarketStall Stall)> CreateVisitorAsync(string loginName, string sellerName)
+    {
+        var player = await this.CreatePlayerAsync(loginName).ConfigureAwait(false);
+        var map = (await this._gameContext.GetMapAsync((ushort)MarketStalls.MapNumber).ConfigureAwait(false))!;
+        var stall = map.GetObjects<MarketStall>().Single(s => s.SellerName == sellerName);
+        player.OpenedNpc = null;
+        await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        await player.WarpToAsync(map.Definition.ExitGates.First(gate => gate.IsSpawnGate)).ConfigureAwait(false);
+        await player.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
+        player.Position = stall.Position;
+        return (player, stall);
     }
 
     private async Task<Player> CreatePlayerAsync(string loginName)

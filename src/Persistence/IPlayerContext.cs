@@ -267,6 +267,14 @@ public interface IPlayerContext : IContext
     ValueTask<IReadOnlyList<MarketListing>> GetMarketListingsAsync(IReadOnlyCollection<Guid> listingIds, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Gets characters with their inventories, just to look at them: they aren't tracked by this context.
+    /// </summary>
+    /// <param name="characterIds">The identifiers of the characters.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The characters which exist, by their identifiers.</returns>
+    ValueTask<IReadOnlyDictionary<Guid, Character>> GetMarketSellersAsync(IReadOnlyCollection<Guid> characterIds, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Gets the transactions of an account on the market, as seller or as buyer, the most recent one first.
     /// </summary>
     /// <param name="accountId">The persistent account identifier.</param>

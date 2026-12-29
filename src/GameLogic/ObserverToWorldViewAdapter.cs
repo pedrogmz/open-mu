@@ -5,7 +5,9 @@
 namespace MUnique.OpenMU.GameLogic;
 
 using System.Diagnostics;
+using MUnique.OpenMU.GameLogic.Market;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.Views.Market;
 using MUnique.OpenMU.GameLogic.Views.World;
 using Nito.AsyncEx;
 
@@ -71,6 +73,10 @@ public sealed class ObserverToWorldViewAdapter : AsyncDisposable, IBucketMapObse
             else if (item is NonPlayerCharacter { IsInvisible: false } npc)
             {
                 await this._adaptee.InvokeViewPlugInAsync<INewNpcsInScopePlugIn>(p => p.NewNpcsInScopeAsync(npc.GetAsEnumerable())).ConfigureAwait(false);
+            }
+            else if (item is MarketStall stall)
+            {
+                await this._adaptee.InvokeViewPlugInAsync<IShowMarketStallsPlugIn>(p => p.ShowMarketStallsAsync([stall], true)).ConfigureAwait(false);
             }
             else if (item is DroppedItem droppedItem)
             {
@@ -208,6 +214,12 @@ public sealed class ObserverToWorldViewAdapter : AsyncDisposable, IBucketMapObse
         if (npcs.Any())
         {
             await this._adaptee.InvokeViewPlugInAsync<INewNpcsInScopePlugIn>(p => p.NewNpcsInScopeAsync(npcs, false)).ConfigureAwait(false);
+        }
+
+        var stalls = newItems.OfType<MarketStall>().ToList();
+        if (stalls.Count > 0)
+        {
+            await this._adaptee.InvokeViewPlugInAsync<IShowMarketStallsPlugIn>(p => p.ShowMarketStallsAsync(stalls, false)).ConfigureAwait(false);
         }
 
         var droppedItems = newObjects.OfType<DroppedItem>();

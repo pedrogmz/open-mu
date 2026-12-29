@@ -7,9 +7,12 @@ using Nito.AsyncEx;
 namespace MUnique.OpenMU.Tests;
 
 using Moq;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Market;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.GameLogic.Views.Market;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
@@ -44,6 +47,32 @@ public class ObserverToWorldAdapterTest
 
         await adapter.LocateableAddedAsync(nonPlayer).ConfigureAwait(false);
         view.Verify(v => v.NewNpcsInScopeAsync(It.Is<IEnumerable<NonPlayerCharacter>>(arg => arg.Contains(nonPlayer)), true), Times.Once);
+    }
+
+    /// <summary>
+    /// Tests that a stall of the market is reported to its own view plugin, and disappears like every other object.
+    /// </summary>
+    [Test]
+    public async ValueTask MarketStallIsShownAndRemovedAsync()
+    {
+        var worldObserver = new Mock<IWorldObserver>();
+        var stallView = new Mock<IShowMarketStallsPlugIn>();
+        var scopeView = new Mock<IObjectsOutOfScopePlugIn>();
+        var viewPlugIns = new Mock<ICustomPlugInContainer<IViewPlugIn>>();
+        viewPlugIns.Setup(v => v.GetPlugIn<IShowMarketStallsPlugIn>()).Returns(stallView.Object);
+        viewPlugIns.Setup(v => v.GetPlugIn<IObjectsOutOfScopePlugIn>()).Returns(scopeView.Object);
+        worldObserver.Setup(o => o.ViewPlugIns).Returns(viewPlugIns.Object);
+        var adapter = new ObserverToWorldViewAdapter(worldObserver.Object, 12);
+        var map = new GameMap(new DataModel.Configuration.GameMapDefinition(), TimeSpan.FromSeconds(10), 8);
+        var stall = new MarketStall(new Character { Name = "Seller" }, Guid.NewGuid(), map, new Point(128, 128));
+        await map.AddAsync(stall).ConfigureAwait(false);
+
+        await adapter.LocateableAddedAsync(stall).ConfigureAwait(false);
+        await adapter.NewLocateablesInScopeAsync([stall]).ConfigureAwait(false);
+        await adapter.LocateableRemovedAsync(stall).ConfigureAwait(false);
+
+        stallView.Verify(v => v.ShowMarketStallsAsync(It.Is<IReadOnlyCollection<MarketStall>>(arg => arg.Single() == stall), true), Times.Once);
+        scopeView.Verify(v => v.ObjectsOutOfScopeAsync(It.Is<IEnumerable<IIdentifiable>>(arg => arg.Single() == stall)), Times.Once);
     }
 
     /// <summary>

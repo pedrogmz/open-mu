@@ -385,6 +385,7 @@
   * [C2 F5 15 - MarketListingsExtended (by server)](C2-F5-15-MarketListingsExtended_by-server.md)
   * [C2 F5 17 - MarketHistoryExtended (by server)](C2-F5-17-MarketHistoryExtended_by-server.md)
   * [C1 F5 19 - MarketActionResultExtended (by server)](C1-F5-19-MarketActionResultExtended_by-server.md)
+  * [C2 F5 1B - MarketStallsExtended (by server)](C2-F5-1B-MarketStallsExtended_by-server.md)
   * [C1 F6 00 - QuestEventLimitResult (by server)](C1-F6-00-QuestEventLimitResult_by-server.md)
   * [C1 F6 03 - QuestEventResponse (by server)](C1-F6-03-QuestEventResponse_by-server.md)
   * [C1 F6 04 - QuestStartedByItem (by server)](C1-F6-04-QuestStartedByItem_by-server.md)

@@ -60,12 +60,14 @@ internal class MarketListingRepository : GenericRepository<MarketListing>
     }
 
     /// <summary>
-    /// Gets listings with their items, without tracking them.
+    /// Loads objects of an account, e.g. listings with their items, without tracking them.
     /// </summary>
-    /// <param name="ids">The identifiers of the listings.</param>
+    /// <typeparam name="T">The type of the objects.</typeparam>
+    /// <param name="ids">The identifiers of the objects.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>The listings which exist.</returns>
-    public async ValueTask<IReadOnlyList<MarketListing>> GetUntrackedAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default)
+    /// <returns>The objects which exist.</returns>
+    public async ValueTask<IReadOnlyList<T>> LoadUntrackedAsync<T>(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default)
+        where T : class, IIdentifiable
     {
         cancellationToken.ThrowIfCancellationRequested();
         (this.RepositoryProvider as ICacheAwareRepositoryProvider)?.EnsureCachesForCurrentGameConfiguration();
@@ -75,7 +77,7 @@ internal class MarketListingRepository : GenericRepository<MarketListing>
         try
         {
             var objectLoader = new AccountJsonObjectLoader((this.RepositoryProvider as CacheAwareRepositoryProvider)?.ConfigurationReferences);
-            return await objectLoader.LoadObjectsAsync<MarketListing>(ids, context.Context, cancellationToken).ConfigureAwait(false);
+            return await objectLoader.LoadObjectsAsync<T>(ids, context.Context, cancellationToken).ConfigureAwait(false);
         }
         finally
         {

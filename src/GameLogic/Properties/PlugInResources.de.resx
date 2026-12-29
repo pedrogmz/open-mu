@@ -2202,6 +2202,12 @@
   <data name="MarketConfiguration_MaximumPrice_Description" xml:space="preserve">
     <value>Der höchste Preis in Münzen, den ein Verkäufer verlangen kann.</value>
   </data>
+  <data name="MarketConfiguration_MaximumStalls_Name" xml:space="preserve">
+    <value>Höchstzahl der Stände</value>
+  </data>
+  <data name="MarketConfiguration_MaximumStalls_Description" xml:space="preserve">
+    <value>Die Höchstzahl der Stände, die im Loren-Markt angezeigt werden. Jeder Charakter mit Gegenständen auf dem Markt bekommt einen; bei zu vielen diejenigen, die zuletzt etwas angeboten haben. Bei 0 werden keine Stände angezeigt.</value>
+  </data>
   <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
     <value>Juwelenbank</value>
   </data>

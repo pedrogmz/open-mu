@@ -4814,6 +4814,25 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>26</SubCode>
+      <Name>MarketStallRequest</Name>
+      <Caption>Market stall request</Caption>
+      <Length>6</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player clicked on the stall of a seller on the market map.</SentWhen>
+      <CausedReaction>The server answers with the MarketStateExtended and the MarketListingsExtended of the seller. The player can buy these items without talking to the NPC of the market.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>StallId</Name>
+          <Description>The object identifier of the stall, as in the MarketStallsExtended.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>F3</Code>

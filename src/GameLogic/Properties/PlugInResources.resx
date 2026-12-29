@@ -2450,6 +2450,12 @@
   <data name="MarketConfiguration_MaximumPrice_Description" xml:space="preserve">
     <value>The highest price in coins which a seller can ask for.</value>
   </data>
+  <data name="MarketConfiguration_MaximumStalls_Name" xml:space="preserve">
+    <value>Maximum stalls</value>
+  </data>
+  <data name="MarketConfiguration_MaximumStalls_Description" xml:space="preserve">
+    <value>The most stalls which are shown in Loren Market. Each character with items on the market gets one; if there are too many, the ones who listed an item most recently. With 0, no stalls are shown.</value>
+  </data>
   <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
     <value>Jewel bank</value>
   </data>

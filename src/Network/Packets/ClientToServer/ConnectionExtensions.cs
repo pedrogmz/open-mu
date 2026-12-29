@@ -6215,6 +6215,34 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="MarketStallRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="stallId">The object identifier of the stall, as in the MarketStallsExtended.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player clicked on the stall of a seller on the market map.
+    /// Causes reaction on server side: The server answers with the MarketStateExtended and the MarketListingsExtended of the seller. The player can buy these items without talking to the NPC of the market.
+    /// </remarks>
+    public static async ValueTask SendMarketStallRequestAsync(this IConnection? connection, ushort @stallId)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MarketStallRequestRef.Length;
+            var packet = new MarketStallRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.StallId = @stallId;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="CharacterRenameRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

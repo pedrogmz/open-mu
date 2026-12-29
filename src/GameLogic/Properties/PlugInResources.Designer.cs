@@ -9570,6 +9570,12 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         /// <summary>Gets the localized MarketConfiguration_MaximumPrice_Description text.</summary>
         public static string MarketConfiguration_MaximumPrice_Description => ResourceManager.GetString("MarketConfiguration_MaximumPrice_Description", resourceCulture)!;
 
+        /// <summary>Gets the localized MarketConfiguration_MaximumStalls_Name text.</summary>
+        public static string MarketConfiguration_MaximumStalls_Name => ResourceManager.GetString("MarketConfiguration_MaximumStalls_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketConfiguration_MaximumStalls_Description text.</summary>
+        public static string MarketConfiguration_MaximumStalls_Description => ResourceManager.GetString("MarketConfiguration_MaximumStalls_Description", resourceCulture)!;
+
         /// <summary>Gets the localized JewelBankFeaturePlugIn_Name text.</summary>
         public static string JewelBankFeaturePlugIn_Name => ResourceManager.GetString("JewelBankFeaturePlugIn_Name", resourceCulture)!;
 

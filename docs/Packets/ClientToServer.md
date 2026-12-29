@@ -207,6 +207,7 @@
   * [C1 F5 20 - MarketListItemRequest (by client)](C1-F5-20-MarketListItemRequest_by-client.md)
   * [C1 F5 22 - MarketBuyRequest (by client)](C1-F5-22-MarketBuyRequest_by-client.md)
   * [C1 F5 24 - MarketTakeBackRequest (by client)](C1-F5-24-MarketTakeBackRequest_by-client.md)
+  * [C1 F5 26 - MarketStallRequest (by client)](C1-F5-26-MarketStallRequest_by-client.md)
   * [C1 F6 0A - QuestSelectRequest (by client)](C1-F6-0A-QuestSelectRequest_by-client.md)
   * [C1 F6 0B - QuestProceedRequest (by client)](C1-F6-0B-QuestProceedRequest_by-client.md)
   * [C1 F6 0D - QuestCompletionRequest (by client)](C1-F6-0D-QuestCompletionRequest_by-client.md)

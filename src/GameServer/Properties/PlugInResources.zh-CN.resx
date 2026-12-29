@@ -2718,6 +2718,18 @@
   <data name="MarketSellerRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>处理查看某个卖家物品的请求。</value>
   </data>
+  <data name="MarketStallRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>市场：摊位请求</value>
+  </data>
+  <data name="MarketStallRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理查看罗兰市场中某个摊位物品的请求。</value>
+  </data>
+  <data name="ShowMarketStallsPlugIn_Name" xml:space="preserve">
+    <value>市场摊位（开源客户端）</value>
+  </data>
+  <data name="ShowMarketStallsPlugIn_Description" xml:space="preserve">
+    <value>向开源客户端显示罗兰市场中卖家的摊位。</value>
+  </data>
   <data name="MarketOwnListingsRequestHandlerPlugIn_Name" xml:space="preserve">
     <value>市场：自己的商品请求</value>
   </data>

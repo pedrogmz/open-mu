@@ -13,6 +13,7 @@ using MUnique.OpenMU.GameServer.RemoteView.Market;
 using MUnique.OpenMU.Network;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
 using MUnique.OpenMU.Network.PlugIns;
+using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
 using BasicModel = MUnique.OpenMU.Persistence.BasicModel;
 
@@ -116,6 +117,30 @@ internal class MarketViewPlugInTest
         }
 
         Assert.That(codes, Is.EqualTo(results.Select(result => result.ToString())));
+    }
+
+    /// <summary>
+    /// Tests that a stall is sent as the character of its seller, followed by the number of its items.
+    /// </summary>
+    [Test]
+    public async Task StallIsSentAsCharacterAsync()
+    {
+        var character = new BasicModel.Character { Name = "TenLetters", CharacterClass = new BasicModel.CharacterClass { Number = 16 }, Inventory = new BasicModel.ItemStorage() };
+        var stall = new MarketStall(character, Guid.NewGuid(), null!, new Point(120, 130)) { Id = 0x1234, ItemCount = 300 };
+        var plugInManager = new PlugInManager(null, new NullLoggerFactory(), null, null);
+        plugInManager.RegisterPlugIn<IViewPlugIn, AppearanceSerializerExtended>();
+        var (player, output) = PlayerTestHelper.CreateRemotePlayer(plugInManager, new ClientVersion(106, 3, ClientLanguage.Invariant));
+
+        await new ShowMarketStallsPlugIn(player).ShowMarketStallsAsync([stall], true).ConfigureAwait(false);
+
+        var data = output.ToArray();
+        var characterSize = data.AsSpan().GetPacketSize();
+        AddCharacterToScopeExtended characterPacket = data.AsMemory(0, characterSize);
+        MarketStallsExtended stallsPacket = data.AsMemory(characterSize);
+        Assert.That((characterPacket.Id, characterPacket.Name), Is.EqualTo(((ushort)(0x1234 | 0x8000), "TenLetters")));
+        Assert.That((characterPacket.CurrentPositionX, characterPacket.CurrentPositionY), Is.EqualTo((120, 130)));
+        Assert.That(stallsPacket.Header.Length, Is.EqualTo(data.Length - characterSize));
+        Assert.That((stallsPacket.StallCount, stallsPacket[0].StallId, stallsPacket[0].ItemCount), Is.EqualTo((1, 0x1234, 300)));
     }
 
     private static MarketListing CreateListing(Guid accountId, string sellerName, int price, int socketCount)
