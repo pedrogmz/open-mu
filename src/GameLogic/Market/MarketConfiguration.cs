@@ -41,6 +41,13 @@ public class MarketConfiguration
     public int MaximumPrice { get; set; } = 1_000_000;
 
     /// <summary>
+    /// Gets or sets the most stalls of sellers which are shown on the market map. With 0, there are none.
+    /// </summary>
+    [Range(0, 200)]
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.MarketConfiguration_MaximumStalls_Name), Description = nameof(PlugInResources.MarketConfiguration_MaximumStalls_Description))]
+    public int MaximumStalls { get; set; } = 40;
+
+    /// <summary>
     /// Determines whether a seller can ask for a price.
     /// </summary>
     /// <param name="price">The price.</param>

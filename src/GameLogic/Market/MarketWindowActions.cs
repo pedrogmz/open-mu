@@ -12,7 +12,7 @@ using MUnique.OpenMU.Persistence;
 /// What players do in the windows of the market: looking at the items, and carrying out the <see cref="MarketActions"/>.
 /// </summary>
 /// <remarks>
-/// Everything requires that the player talks to the NPC of the market.
+/// Everything requires that the player talks to the NPC of the market, except looking at the items of a stall and buying them.
 /// </remarks>
 public class MarketWindowActions
 {
@@ -39,7 +39,7 @@ public class MarketWindowActions
     /// <returns>The task.</returns>
     public async ValueTask ShowStateAsync(Player player)
     {
-        if (player.Account is not { } account || !MarketActions.IsTalkingToMarketNpc(player))
+        if (player.Account is not { } account || !(MarketActions.IsTalkingToMarketNpc(player) || IsAtStall(player)))
         {
             return;
         }
@@ -91,15 +91,37 @@ public class MarketWindowActions
             return;
         }
 
-        var listings = (await GetCatalog(player).GetListingsAsync(player.GameContext).ConfigureAwait(false))
-            .Where(listing => string.Equals(listing.SellerName, sellerName, StringComparison.OrdinalIgnoreCase))
-            .OrderByDescending(listing => listing.CreatedAt)
-            .Take(MaximumListLength)
-            .ToList();
+        var listings = await GetListingsAsync(player, listing => string.Equals(listing.SellerName, sellerName, StringComparison.OrdinalIgnoreCase)).ConfigureAwait(false);
 
         // The requested name isn't sent back, because it may be anything.
         var name = listings.FirstOrDefault()?.SellerName ?? string.Empty;
         await player.InvokeViewPlugInAsync<IMarketViewPlugIn>(p => p.ShowSellerAsync(name, listings)).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Shows the listings of a stall on the market map. The player can buy them there, without talking to the NPC.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="stallId">The identifier of the stall on the map.</param>
+    /// <returns>The task.</returns>
+    public async ValueTask ShowStallAsync(Player player, ushort stallId)
+    {
+        if (MarketFeaturePlugIn.GetConfiguration(player.GameContext) is null)
+        {
+            return;
+        }
+
+        player.VisitedMarketStall = player.CurrentMap?.GetObject(stallId) as MarketStall;
+        if (!(IsAtStall(player) || (MarketActions.IsTalkingToMarketNpc(player) && MarketActions.IsNearVisitedStall(player))) || player.VisitedMarketStall is not { } stall)
+        {
+            // It's gone, e.g. because everything was sold.
+            await player.InvokeViewPlugInAsync<IMarketViewPlugIn>(p => p.ShowSellerAsync(string.Empty, [])).ConfigureAwait(false);
+            return;
+        }
+
+        var listings = await GetListingsAsync(player, listing => listing.CharacterId == stall.CharacterId).ConfigureAwait(false);
+        await this.ShowStateAsync(player).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IMarketViewPlugIn>(p => p.ShowSellerAsync(stall.SellerName, listings)).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -170,6 +192,19 @@ public class MarketWindowActions
 
     private static MarketCatalog GetCatalog(Player player)
         => player.GameContext.FeaturePlugIns.GetPlugIn<MarketFeaturePlugIn>()?.Catalog ?? throw new InvalidOperationException("The market is closed.");
+
+    /// <summary>
+    /// Determines whether the player looks at a stall while walking around, i.e. without talking to an NPC or trading.
+    /// </summary>
+    private static bool IsAtStall(Player player)
+        => player.PlayerState.CurrentState == PlayerState.EnteredWorld && MarketActions.IsNearVisitedStall(player);
+
+    private static async ValueTask<IReadOnlyList<MarketListing>> GetListingsAsync(Player player, Func<MarketListing, bool> filter)
+        => (await GetCatalog(player).GetListingsAsync(player.GameContext).ConfigureAwait(false))
+            .Where(filter)
+            .OrderByDescending(listing => listing.CreatedAt)
+            .Take(MaximumListLength)
+            .ToList();
 
     private static IPlayerContext CreateContext(Player player)
         => player.GameContext.PersistenceContextProvider.CreateNewPlayerContext(player.GameContext.Configuration);

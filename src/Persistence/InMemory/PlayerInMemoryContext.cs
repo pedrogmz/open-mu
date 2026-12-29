@@ -268,6 +268,10 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
         => (await this.Provider.GetRepository<MarketListing>().GetAllAsync(cancellationToken).ConfigureAwait(false)).Where(listing => listingIds.Contains(listing.Id)).ToList();
 
     /// <inheritdoc />
+    public async ValueTask<IReadOnlyDictionary<Guid, DataModel.Entities.Character>> GetMarketSellersAsync(IReadOnlyCollection<Guid> characterIds, CancellationToken cancellationToken = default)
+        => (await this.Provider.GetRepository<Character>().GetAllAsync(cancellationToken).ConfigureAwait(false)).Where(character => characterIds.Contains(character.Id)).ToDictionary(character => character.Id, character => (DataModel.Entities.Character)character);
+
+    /// <inheritdoc />
     public async ValueTask<IReadOnlyList<DataModel.Entities.MarketTransaction>> GetMarketTransactionsAsync(Guid accountId, DateTime since, int maximumCount, CancellationToken cancellationToken = default)
         => (await this.Provider.GetRepository<MarketTransaction>().GetAllAsync(cancellationToken).ConfigureAwait(false))
             .Where(transaction => (transaction.SellerAccountId == accountId || transaction.BuyerAccountId == accountId) && transaction.Timestamp >= since)

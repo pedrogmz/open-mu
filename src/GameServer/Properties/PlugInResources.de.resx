@@ -2871,6 +2871,18 @@
   <data name="MarketSellerRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>Verarbeitet die Anfrage nach den Gegenständen eines Verkäufers.</value>
   </data>
+  <data name="MarketStallRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Markt: Standanfrage</value>
+  </data>
+  <data name="MarketStallRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Anfrage nach den Gegenständen eines Standes im Loren-Markt.</value>
+  </data>
+  <data name="ShowMarketStallsPlugIn_Name" xml:space="preserve">
+    <value>Marktstände (Open-Source-Client)</value>
+  </data>
+  <data name="ShowMarketStallsPlugIn_Description" xml:space="preserve">
+    <value>Zeigt dem Open-Source-Client die Stände der Verkäufer im Loren-Markt.</value>
+  </data>
   <data name="MarketOwnListingsRequestHandlerPlugIn_Name" xml:space="preserve">
     <value>Markt: Anfrage der eigenen Angebote</value>
   </data>

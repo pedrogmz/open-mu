@@ -2981,6 +2981,18 @@
   <data name="MarketSellerRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>Handles the request for the items of one seller.</value>
   </data>
+  <data name="MarketStallRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Market: stall request</value>
+  </data>
+  <data name="MarketStallRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request for the items of a stall in Loren Market.</value>
+  </data>
+  <data name="ShowMarketStallsPlugIn_Name" xml:space="preserve">
+    <value>Market stalls (open source client)</value>
+  </data>
+  <data name="ShowMarketStallsPlugIn_Description" xml:space="preserve">
+    <value>Shows the stalls of the sellers in Loren Market to the open source client.</value>
+  </data>
   <data name="MarketOwnListingsRequestHandlerPlugIn_Name" xml:space="preserve">
     <value>Market: own listings request</value>
   </data>

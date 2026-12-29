@@ -649,6 +649,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     public WeakReference<Player>? LastRequestedPlayerStore { get; set; }
 
     /// <summary>
+    /// Gets or sets the stall of the market whose items the player looked at most recently.
+    /// </summary>
+    public Market.MarketStall? VisitedMarketStall { get; set; }
+
+    /// <summary>
     /// Gets or sets the cancellation token source for the targeted skills with channeling.
     /// </summary>
     public SkillCancellationTokenSource? SkillCancelTokenSource { get; set; }

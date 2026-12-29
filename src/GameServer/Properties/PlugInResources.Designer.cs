@@ -8436,6 +8436,18 @@ namespace MUnique.OpenMU.GameServer.Properties {
         /// <summary>Gets the localized MarketSellerRequestHandlerPlugIn_Description text.</summary>
         public static string MarketSellerRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketSellerRequestHandlerPlugIn_Description", resourceCulture)!;
 
+        /// <summary>Gets the localized MarketStallRequestHandlerPlugIn_Name text.</summary>
+        public static string MarketStallRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketStallRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MarketStallRequestHandlerPlugIn_Description text.</summary>
+        public static string MarketStallRequestHandlerPlugIn_Description => ResourceManager.GetString("MarketStallRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ShowMarketStallsPlugIn_Name text.</summary>
+        public static string ShowMarketStallsPlugIn_Name => ResourceManager.GetString("ShowMarketStallsPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ShowMarketStallsPlugIn_Description text.</summary>
+        public static string ShowMarketStallsPlugIn_Description => ResourceManager.GetString("ShowMarketStallsPlugIn_Description", resourceCulture)!;
+
         /// <summary>Gets the localized MarketOwnListingsRequestHandlerPlugIn_Name text.</summary>
         public static string MarketOwnListingsRequestHandlerPlugIn_Name => ResourceManager.GetString("MarketOwnListingsRequestHandlerPlugIn_Name", resourceCulture)!;
 

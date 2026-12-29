@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.Bots;
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Threading;
+using MUnique.OpenMU.GameLogic.Market;
 using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.Pathfinding;
@@ -318,7 +319,9 @@ public class BotMerchantPlugIn
             }
 
             var arrival = new Point((byte)((gate.X1 + gate.X2) / 2), (byte)((gate.Y1 + gate.Y2) / 2));
-            var stalls = shifts.Where(s => s.Map.Number == mapNumber).Select(s => s.Stall).ToList();
+            var stalls = shifts.Where(s => s.Map.Number == mapNumber).Select(s => s.Stall)
+                .Concat(map.GetObjects<MarketStall>().Select(s => s.Position))
+                .ToList();
             return new MarketPlace(definition, map, arrival, stalls);
         }
     }

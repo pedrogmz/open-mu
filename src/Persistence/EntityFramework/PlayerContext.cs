@@ -516,7 +516,19 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
         using (this.RepositoryProvider.ContextStack.UseContext(this))
         {
             var repository = this.RepositoryProvider.GetRepository(typeof(MarketListing)) as MarketListingRepository ?? throw new InvalidOperationException("The market listing repository is missing.");
-            return await repository.GetUntrackedAsync(listingIds, cancellationToken).ConfigureAwait(false);
+            return await repository.LoadUntrackedAsync<MarketListing>(listingIds, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyDictionary<Guid, DataModel.Entities.Character>> GetMarketSellersAsync(IReadOnlyCollection<Guid> characterIds, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using (this.RepositoryProvider.ContextStack.UseContext(this))
+        {
+            var repository = this.RepositoryProvider.GetRepository(typeof(MarketListing)) as MarketListingRepository ?? throw new InvalidOperationException("The market listing repository is missing.");
+            var characters = await repository.LoadUntrackedAsync<Character>(characterIds, cancellationToken).ConfigureAwait(false);
+            return characters.ToDictionary(character => character.Id, character => (DataModel.Entities.Character)character);
         }
     }
 

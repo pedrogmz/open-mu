@@ -1990,6 +1990,12 @@
   <data name="MarketConfiguration_MaximumPrice_Description" xml:space="preserve">
     <value>卖家可设置的最高价格（商城币）。</value>
   </data>
+  <data name="MarketConfiguration_MaximumStalls_Name" xml:space="preserve">
+    <value>最大摊位数</value>
+  </data>
+  <data name="MarketConfiguration_MaximumStalls_Description" xml:space="preserve">
+    <value>罗兰市场中显示的最大摊位数。每个在市场上有商品的角色都有一个摊位；如果过多，则优先显示最近上架物品的角色。设为 0 则不显示摊位。</value>
+  </data>
   <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
     <value>宝石银行</value>
   </data>

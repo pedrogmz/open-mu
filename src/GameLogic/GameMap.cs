@@ -128,6 +128,17 @@ public class GameMap
     }
 
     /// <summary>
+    /// Gets all objects of the specified type which are currently on this map.
+    /// </summary>
+    /// <typeparam name="T">The type of the objects.</typeparam>
+    /// <returns>The objects of this type.</returns>
+    public IList<T> GetObjects<T>()
+        where T : ILocateable
+    {
+        return this._objectsInMap.Values.OfType<T>().ToList();
+    }
+
+    /// <summary>
     /// Gets the attackables in range of the specified coordinates.
     /// </summary>
     /// <param name="point">The coordinates.</param>

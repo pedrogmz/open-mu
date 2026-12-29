@@ -43,7 +43,7 @@ public class MarketActions
     /// <param name="price">The price in coins.</param>
     /// <returns>The result.</returns>
     public ValueTask<MarketResult> ListItemAsync(Player player, byte itemSlot, int price)
-        => RunAsync(player, (configuration, account, character) => ListItemAsync(player, configuration, account, character, itemSlot, price));
+        => RunAsync(player, null, (configuration, account, character) => ListItemAsync(player, configuration, account, character, itemSlot, price));
 
     /// <summary>
     /// Buys an item: takes its price from the coins of the player and moves the item to the inventory.
@@ -51,8 +51,33 @@ public class MarketActions
     /// <param name="player">The player who buys the item.</param>
     /// <param name="listingId">The identifier of the listing.</param>
     /// <returns>The result.</returns>
-    public ValueTask<MarketResult> BuyItemAsync(Player player, Guid listingId)
-        => RunAsync(player, (configuration, account, character) => CloseListingAsync(player, configuration, account, character, listingId, true));
+    /// <remarks>
+    /// It's possible at the NPC of the market, and at the stall of the seller. A player at a stall is just walking around, so
+    /// somebody could start a trade during the purchase, and its backup of the inventory could bring back an item which was
+    /// refused by the database. Therefore, the player is as busy as at the NPC until the purchase is done.
+    /// </remarks>
+    public async ValueTask<MarketResult> BuyItemAsync(Player player, Guid listingId)
+    {
+        if (player.PlayerState.CurrentState != PlayerState.EnteredWorld || !IsNearVisitedStall(player) || player.VisitedMarketStall is not { } stall)
+        {
+            return await RunAsync(player, null, (configuration, account, character) => CloseListingAsync(player, configuration, account, character, listingId, true, null)).ConfigureAwait(false);
+        }
+
+        if (!await player.PlayerState.TryAdvanceToAsync(PlayerState.NpcDialogOpened).ConfigureAwait(false))
+        {
+            return MarketResult.NotAvailable;
+        }
+
+        try
+        {
+            return await RunAsync(player, stall, (configuration, account, character) => CloseListingAsync(player, configuration, account, character, listingId, true, stall.CharacterId)).ConfigureAwait(false);
+        }
+        finally
+        {
+            // Not when the player died or left the game meanwhile.
+            await using var stateChange = await player.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld, () => player.PlayerState.CurrentState == PlayerState.NpcDialogOpened && player.OpenedNpc is null).ConfigureAwait(false);
+        }
+    }
 
     /// <summary>
     /// Moves an item, which wasn't sold, back to the inventory of its seller, no matter if the listing is expired.
@@ -61,7 +86,7 @@ public class MarketActions
     /// <param name="listingId">The identifier of the listing.</param>
     /// <returns>The result.</returns>
     public ValueTask<MarketResult> TakeBackItemAsync(Player player, Guid listingId)
-        => RunAsync(player, (configuration, account, character) => CloseListingAsync(player, configuration, account, character, listingId, false));
+        => RunAsync(player, null, (configuration, account, character) => CloseListingAsync(player, configuration, account, character, listingId, false, null));
 
     /// <summary>
     /// Determines whether the player talks to the NPC of the market.
@@ -72,7 +97,23 @@ public class MarketActions
         => player.PlayerState.CurrentState == PlayerState.NpcDialogOpened
             && player.OpenedNpc?.Definition.NpcWindow == NpcWindow.JuliaWarpMarketServer;
 
-    private static async ValueTask<MarketResult> RunAsync(Player player, Func<MarketConfiguration, Account, Character, ValueTask<MarketResult>> action)
+    /// <summary>
+    /// Determines whether the stall which was visited most recently is still there, and in the view of the player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player can see the stall.</returns>
+    internal static bool IsNearVisitedStall(Player player)
+        => player.VisitedMarketStall is { CurrentMap: { } map } stall
+            && player.CurrentMap == map
+            && player.IsInRange(stall.Position, player.InfoRange);
+
+    /// <summary>
+    /// Runs an action while nothing else changes the player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="stall">The stall at which the player is; <c>null</c>, if the action requires the NPC.</param>
+    /// <param name="action">The action.</param>
+    private static async ValueTask<MarketResult> RunAsync(Player player, MarketStall? stall, Func<MarketConfiguration, Account, Character, ValueTask<MarketResult>> action)
     {
         var result = await player.RunPersistenceExclusiveAsync(async () =>
         {
@@ -81,7 +122,7 @@ public class MarketActions
                 || player.SelectedCharacter is not { } character
                 || player.Inventory is null
                 || player.ShopStorage is not { } shop
-                || !IsTalkingToMarketNpc(player)
+                || !(stall is null ? IsTalkingToMarketNpc(player) : player.PlayerState.CurrentState == PlayerState.NpcDialogOpened)
                 || MarketFeaturePlugIn.GetConfiguration(player.GameContext) is not { } configuration)
             {
                 return MarketResult.NotAvailable;
@@ -186,7 +227,7 @@ public class MarketActions
         return MarketResult.Success;
     }
 
-    private static async ValueTask<MarketResult> CloseListingAsync(Player player, MarketConfiguration configuration, Account account, Character character, Guid listingId, bool isPurchase)
+    private static async ValueTask<MarketResult> CloseListingAsync(Player player, MarketConfiguration configuration, Account account, Character character, Guid listingId, bool isPurchase, Guid? sellerId)
     {
         var context = player.PersistenceContext;
         if (isPurchase)
@@ -216,6 +257,7 @@ public class MarketActions
             var isOwn = listing.AccountId == account.GetId();
             if (listing.Status != MarketListingStatus.Open
                 || (isPurchase ? isExpired : !isOwn)
+                || (sellerId is not null && listing.CharacterId != sellerId)
                 || listing.Deposit is not { } deposit
                 || deposit.Items.SingleOrDefault() is not { Definition: not null } item)
             {
