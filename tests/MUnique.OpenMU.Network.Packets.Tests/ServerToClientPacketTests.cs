@@ -7665,6 +7665,48 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for DevilSquareStateExtended.
+    /// </summary>
+    [Test]
+    public void DevilSquareStateExtended_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 18;
+        var actualLength = DevilSquareStateExtendedRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'WaveNumber' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'WaveNumber' exceeds packet boundary");
+        
+        // Validate field 'WaveCount' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'WaveCount' exceeds packet boundary");
+        
+        // Validate field 'RemainingSeconds' boundary
+        Assert.That(6 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'RemainingSeconds' exceeds packet boundary");
+        
+        // Validate field 'SecondsUntilNextWave' boundary
+        Assert.That(8 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'SecondsUntilNextWave' exceeds packet boundary");
+        
+        // Validate field 'Score' boundary
+        Assert.That(10 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Score' exceeds packet boundary");
+        
+        // Validate field 'RemainingBosses' boundary
+        Assert.That(14 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'RemainingBosses' exceeds packet boundary");
+        
+        // Validate field 'MaximumBosses' boundary
+        Assert.That(16 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumBosses' exceeds packet boundary");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for ExternalChatMessage.
     /// </summary>
     [Test]

@@ -13769,6 +13769,61 @@
       </Structures>
     </Packet>
     <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>1D</SubCode>
+      <Name>DevilSquareStateExtended</Name>
+      <Caption>Devil square state</Caption>
+      <Length>18</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>Every second while a devil square event is running, and once when it ended.</SentWhen>
+      <CausedReaction>The open source client shows the current wave, the time until the next one, the score and the remaining bosses. It hides them when the event ended.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>WaveNumber</Name>
+          <Description>The position of the most recently started wave, starting at 1. 0, when no wave has started yet.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>WaveCount</Name>
+          <Description>The number of waves of the event.</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>RemainingSeconds</Name>
+          <Description>The remaining time of the event. 0, when it ended.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>SecondsUntilNextWave</Name>
+          <Description>The time until the next wave starts. 0xFFFF, when it is the last wave.</Description>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Score</Name>
+          <Description>The score of the player.</Description>
+        </Field>
+        <Field>
+          <Index>14</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>RemainingBosses</Name>
+          <Description>The number of living monsters of the wave which do not respawn.</Description>
+        </Field>
+        <Field>
+          <Index>16</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>MaximumBosses</Name>
+          <Description>The number of monsters of the wave which do not respawn. 0, when all of them respawn.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
       <Code>F5</Code>
       <SubCode>07</SubCode>

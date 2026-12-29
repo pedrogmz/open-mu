@@ -1282,6 +1282,12 @@
   <data name="ChaosCastleStateViewPlugIn_Description" xml:space="preserve">
     <value> 的默认实现，通过专用数据包将相关信息发送至游戏客户端。</value>
   </data>
+  <data name="DevilSquareStateViewPlugIn_Name" xml:space="preserve">
+    <value>恶魔广场状态显示</value>
+  </data>
+  <data name="DevilSquareStateViewPlugIn_Description" xml:space="preserve">
+    <value>在开源客户端中显示恶魔广场的当前波次、距下一波的时间、积分以及剩余首领数量。</value>
+  </data>
   <data name="DoppelgangerEnterRequestHandlerPlugIn_Name" xml:space="preserve">
     <value>镜像世界入场请求处理</value>
   </data>
