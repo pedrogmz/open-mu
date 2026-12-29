@@ -7590,6 +7590,46 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="DevilSquareStateExtended" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="waveNumber">The position of the most recently started wave, starting at 1. 0, when no wave has started yet.</param>
+    /// <param name="waveCount">The number of waves of the event.</param>
+    /// <param name="remainingSeconds">The remaining time of the event. 0, when it ended.</param>
+    /// <param name="secondsUntilNextWave">The time until the next wave starts. 0xFFFF, when it is the last wave.</param>
+    /// <param name="score">The score of the player.</param>
+    /// <param name="remainingBosses">The number of living monsters of the wave which do not respawn.</param>
+    /// <param name="maximumBosses">The number of monsters of the wave which do not respawn. 0, when all of them respawn.</param>
+    /// <remarks>
+    /// Is sent by the server when: Every second while a devil square event is running, and once when it ended.
+    /// Causes reaction on client side: The open source client shows the current wave, the time until the next one, the score and the remaining bosses. It hides them when the event ended.
+    /// </remarks>
+    public static async ValueTask SendDevilSquareStateExtendedAsync(this IConnection? connection, byte @waveNumber, byte @waveCount, ushort @remainingSeconds, ushort @secondsUntilNextWave, uint @score, ushort @remainingBosses, ushort @maximumBosses)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = DevilSquareStateExtendedRef.Length;
+            var packet = new DevilSquareStateExtendedRef(connection.Output.GetSpan(length)[..length]);
+            packet.WaveNumber = @waveNumber;
+            packet.WaveCount = @waveCount;
+            packet.RemainingSeconds = @remainingSeconds;
+            packet.SecondsUntilNextWave = @secondsUntilNextWave;
+            packet.Score = @score;
+            packet.RemainingBosses = @remainingBosses;
+            packet.MaximumBosses = @maximumBosses;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="ExternalChatMessage" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

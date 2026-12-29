@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.MiniGames;
 
 using System.Collections.Concurrent;
 using System.Threading;
+using MUnique.OpenMU.GameLogic.NPC;
 using Nito.Disposables.Internals;
 
 /// <summary>
@@ -13,7 +14,14 @@ using Nito.Disposables.Internals;
 /// </summary>
 public sealed class DevilSquareContext : MiniGameContext
 {
+    private static readonly TimeSpan StateUpdateInterval = TimeSpan.FromSeconds(1);
+
     private readonly ConcurrentDictionary<string, PlayerGameState> _gameStates = new();
+
+    /// <summary>
+    /// The number of killed monsters which don't respawn, by the number of their wave.
+    /// </summary>
+    private readonly ConcurrentDictionary<byte, int> _killedBosses = new();
 
     private IReadOnlyCollection<(string Name, int Score, int BonusExp, int BonusMoney)>? _highScoreTable;
 
@@ -34,6 +42,11 @@ public sealed class DevilSquareContext : MiniGameContext
     {
         base.OnMonsterDied(sender, e);
 
+        if (sender is AttackableNpcBase { SpawnArea: { SpawnTrigger: SpawnTrigger.OnceAtWaveStart } spawnArea })
+        {
+            this._killedBosses.AddOrUpdate(spawnArea.WaveNumber, 1, (_, count) => count + 1);
+        }
+
         if (this._gameStates.TryGetValue(e.KillerName, out var state))
         {
             state.AddScore(this.Definition.GameLevel);
@@ -51,6 +64,9 @@ public sealed class DevilSquareContext : MiniGameContext
         }
 
         await base.OnGameStartAsync(players).ConfigureAwait(false);
+
+        var gameEndedToken = this.GameEndedToken;
+        _ = Task.Run(() => this.RunStateUpdatesAsync(gameEndedToken));
     }
 
     /// <inheritdoc />
@@ -91,6 +107,81 @@ public sealed class DevilSquareContext : MiniGameContext
         {
             await player.InvokeViewPlugInAsync<IMiniGameScoreTableViewPlugin>(p => p.ShowScoreTableAsync((byte)state.Rank, table)).ConfigureAwait(false);
         }
+    }
+
+    private async Task RunStateUpdatesAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(StateUpdateInterval);
+            do
+            {
+                await this.UpdateStateForAllAsync(this.CreateStatus()).ConfigureAwait(false);
+            }
+            while (await timer.WaitForNextTickAsync(cancellationToken).ConfigureAwait(false));
+        }
+        catch (OperationCanceledException)
+        {
+            // Expected when the game ends. The players stay on the map for a while, so they need to know about it.
+            await this.SendEndedStateAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "{context}: Unexpected error during the update of the devil square state.", this);
+        }
+    }
+
+    private async ValueTask SendEndedStateAsync()
+    {
+        try
+        {
+            await this.UpdateStateForAllAsync(this.CreateStatus() with { RemainingTime = TimeSpan.Zero, TimeUntilNextWave = null }).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "{context}: Unexpected error when sending the end of the devil square.", this);
+        }
+    }
+
+    private async ValueTask UpdateStateForAllAsync(DevilSquareStatus status)
+    {
+        await this.ForEachPlayerAsync(player =>
+        {
+            var score = this._gameStates.TryGetValue(player.Name, out var state) ? state.Score : 0;
+            return player.InvokeViewPlugInAsync<IDevilSquareStateViewPlugIn>(p => p.UpdateStateAsync(status with { Score = score })).AsTask();
+        }).ConfigureAwait(false);
+    }
+
+    private DevilSquareStatus CreateStatus()
+    {
+        var elapsed = this.ElapsedTime;
+        var waves = this.Definition.SpawnWaves.OrderBy(wave => wave.StartTime).ThenBy(wave => wave.WaveNumber).ToList();
+
+        // Waves may overlap. The most recently started one is what the players want to know about.
+        var startedCount = waves.Count(wave => wave.StartTime <= elapsed);
+        var currentWave = startedCount > 0 ? waves[startedCount - 1] : null;
+        TimeSpan? timeUntilNextWave = startedCount < waves.Count ? waves[startedCount].StartTime - elapsed : null;
+
+        var maximumBosses = currentWave is null ? 0 : this.CountBosses(currentWave.WaveNumber);
+        var killedBosses = currentWave is null ? 0 : this._killedBosses.GetValueOrDefault(currentWave.WaveNumber);
+        var remainingTime = this.Definition.GameDuration.AtLeast(CountdownMessageDuration) - elapsed;
+
+        return new DevilSquareStatus(
+            startedCount,
+            waves.Count,
+            remainingTime.AtLeast(TimeSpan.Zero),
+            timeUntilNextWave,
+            0,
+            Math.Max(0, maximumBosses - killedBosses),
+            maximumBosses);
+    }
+
+    private int CountBosses(byte waveNumber)
+    {
+        return this.Map.Definition.MonsterSpawns
+            .Where(spawn => spawn.SpawnTrigger == SpawnTrigger.OnceAtWaveStart && spawn.WaveNumber == waveNumber)
+            .Where(spawn => spawn.MonsterDefinition is { IsActive: true })
+            .Sum(spawn => spawn.Quantity);
     }
 
     private PlayerGameState? GetGameStateOfFinisher(Player finisher)

@@ -1341,6 +1341,12 @@
   <data name="ChaosCastleStateViewPlugIn_Description" xml:space="preserve">
     <value>Die Standardimplementierung von IChaosCastleStateViewPlugin, die alles mit spezifischen Datenpaketen an den Spielclient weiterleitet.</value>
   </data>
+  <data name="DevilSquareStateViewPlugIn_Name" xml:space="preserve">
+    <value>Ansicht des Devil-Square-Status</value>
+  </data>
+  <data name="DevilSquareStateViewPlugIn_Description" xml:space="preserve">
+    <value>Zeigt im Open-Source-Client die aktuelle Welle, die Zeit bis zur nächsten, die Punkte und die verbleibenden Bosse eines Devil Square an.</value>
+  </data>
   <data name="DoppelgangerEnterRequestHandlerPlugIn_Name" xml:space="preserve">
     <value>Handler für Doppelgänger-Eintrittsanfragen</value>
   </data>

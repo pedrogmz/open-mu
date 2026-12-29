@@ -180,6 +180,11 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     protected virtual TimeSpan RemainingTime => TimeSpan.Zero;
 
     /// <summary>
+    /// Gets the elapsed time since the game started, or <see cref="TimeSpan.Zero"/> when it didn't start yet.
+    /// </summary>
+    protected TimeSpan ElapsedTime => this._elapsedTimeSinceStart?.Elapsed ?? TimeSpan.Zero;
+
+    /// <summary>
     /// Gets a value indicating whether a winner is existing.
     /// </summary>
     protected virtual Player? Winner => null;

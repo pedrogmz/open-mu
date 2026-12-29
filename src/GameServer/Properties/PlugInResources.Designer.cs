@@ -2545,6 +2545,24 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Shows the current wave, the time until the next one, the score and the remaining bosses of a devil square in the open source client..
+        /// </summary>
+        public static string DevilSquareStateViewPlugIn_Description {
+            get {
+                return ResourceManager.GetString("DevilSquareStateViewPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Devil Square State View.
+        /// </summary>
+        public static string DevilSquareStateViewPlugIn_Name {
+            get {
+                return ResourceManager.GetString("DevilSquareStateViewPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Handles the request of the Discord integration info (F5 02)..
         /// </summary>
         public static string DiscordIntegrationInfoRequestHandlerPlugIn_Description {
