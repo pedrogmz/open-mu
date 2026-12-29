@@ -55,6 +55,7 @@ with `-adminpanel:disabled`.
 | [Online accounts](online-accounts.md) | Who is logged in, disconnect players, offline sessions |
 | [Guilds](guilds.md) | See and change guilds: notice, members, alliances and rivalries |
 | [Economy](economy.md) | The zen and jewels of all players and their trend, who has an item, possible duplicates |
+| [Market](market.md) | The items which players offer on the [market](../server-features/market.md), and all of its transactions |
 | [Compensation](compensation.md) | Send zen, an item or coins to many players at once, but never twice |
 | [Leaderboards](#leaderboards) | The best characters of Blood Castle, Devil Square, Chaos Castle and the other mini games |
 | [Game configuration](game-configuration.md) | Everything about the game world: system settings, items, monsters, skills, maps, drops, … |

@@ -87,8 +87,9 @@ that begins with `Market:`, and stored in the table `data."MarketTransaction"`
 with the seller, the buyer, the item, the price and the commission. These records
 are kept when the listing or an account is deleted.
 
-The economy page of the admin panel counts the items on the market for the
-account of their seller.
+The [market page](../admin-panel/market.md) of the admin panel shows all items on
+the market and all of these records. The [economy page](../admin-panel/economy.md)
+counts the items on the market for the account of their seller.
 
 ## Protocol
 

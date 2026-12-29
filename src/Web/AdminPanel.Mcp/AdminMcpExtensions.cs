@@ -99,7 +99,8 @@ public static class AdminMcpExtensions
             .WithTools<GameDataReadTools>()
             .WithTools<PluginOperationReadTools>()
             .WithTools<CompensationReadTools>()
-            .WithTools<EconomyReadTools>();
+            .WithTools<EconomyReadTools>()
+            .WithTools<MarketReadTools>();
         if (!options.ReadOnly)
         {
             server.WithTools<AdminWriteTools>().WithTools<ConfigurationWriteTools>().WithTools<LiveGameWriteTools>().WithTools<CharacterWriteTools>().WithTools<GuildWriteTools>().WithTools<GameChannelWriteTools>().WithTools<GameDataWriteTools>().WithTools<PluginOperationWriteTools>().WithTools<CompensationWriteTools>();

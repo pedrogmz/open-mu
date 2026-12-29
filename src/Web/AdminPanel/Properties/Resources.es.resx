@@ -4212,4 +4212,88 @@
   <data name="NavAccess" xml:space="preserve">
     <value>Acceso e integraciones</value>
   </data>
+  <data name="MarketDescription" xml:space="preserve">
+    <value>Los items que los jugadores ofrecen entre sí, y todo lo que se vendió o se retiró.</value>
+  </data>
+  <data name="MarketListings" xml:space="preserve">
+    <value>Items en el mercado</value>
+  </data>
+  <data name="MarketTransactions" xml:space="preserve">
+    <value>Transacciones</value>
+  </data>
+  <data name="MarketIsClosed" xml:space="preserve">
+    <value>El mercado está cerrado porque su plugin no está activo. Nadie puede publicar, comprar ni retirar items, y nada vence hasta que vuelva a abrir.</value>
+  </data>
+  <data name="MarketSellerOrAccount" xml:space="preserve">
+    <value>Vendedor o cuenta</value>
+  </data>
+  <data name="MarketPlayer" xml:space="preserve">
+    <value>Jugador o cuenta</value>
+  </data>
+  <data name="MarketSeller" xml:space="preserve">
+    <value>Vendedor</value>
+  </data>
+  <data name="MarketBuyer" xml:space="preserve">
+    <value>Comprador</value>
+  </data>
+  <data name="MarketPrice" xml:space="preserve">
+    <value>Precio en {0}</value>
+  </data>
+  <data name="MarketCommission" xml:space="preserve">
+    <value>Comisión</value>
+  </data>
+  <data name="MarketCreatedAt" xml:space="preserve">
+    <value>Publicado (UTC)</value>
+  </data>
+  <data name="MarketExpiresAt" xml:space="preserve">
+    <value>Vence (UTC)</value>
+  </data>
+  <data name="MarketTime" xml:space="preserve">
+    <value>Fecha (UTC)</value>
+  </data>
+  <data name="MarketForSale" xml:space="preserve">
+    <value>En venta</value>
+  </data>
+  <data name="MarketExpired" xml:space="preserve">
+    <value>Vencido</value>
+  </data>
+  <data name="MarketOrder" xml:space="preserve">
+    <value>Orden</value>
+  </data>
+  <data name="MarketNewest" xml:space="preserve">
+    <value>Más recientes</value>
+  </data>
+  <data name="MarketLowestPrice" xml:space="preserve">
+    <value>Menor precio</value>
+  </data>
+  <data name="MarketHighestPrice" xml:space="preserve">
+    <value>Mayor precio</value>
+  </data>
+  <data name="MarketFirstToExpire" xml:space="preserve">
+    <value>Vencen antes</value>
+  </data>
+  <data name="MarketKind" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="MarketSale" xml:space="preserve">
+    <value>Venta</value>
+  </data>
+  <data name="MarketWithdrawal" xml:space="preserve">
+    <value>Retirado</value>
+  </data>
+  <data name="MarketExpiration" xml:space="preserve">
+    <value>Retirado tras vencer</value>
+  </data>
+  <data name="MarketMissingItem" xml:space="preserve">
+    <value>Item faltante</value>
+  </data>
+  <data name="MarketListingTotals" xml:space="preserve">
+    <value>En venta: {0:N0}. Vencidos, a la espera de su vendedor: {1:N0}.</value>
+  </data>
+  <data name="MarketTransactionTotals" xml:space="preserve">
+    <value>Transacciones: {0:N0}. Ventas: {1:N0}, por un total de {2:N0} {3}, con una comisión de {4:N0}.</value>
+  </data>
+  <data name="Market" xml:space="preserve">
+    <value>Mercado</value>
+  </data>
 </root>

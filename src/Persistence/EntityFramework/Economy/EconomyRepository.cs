@@ -16,6 +16,13 @@ using Npgsql;
 /// <param name="users">The repository which owns the migrations of the admin schema.</param>
 public sealed class EconomyRepository(IAdminUserRepository users) : IEconomyRepository, IDisposable
 {
+    /// <summary>The columns with the options and set pieces of an item <c>i</c>, see <see cref="StoredItemRow"/>.</summary>
+    internal const string OptionColumns = """
+        (SELECT string_agg(l."ItemOptionId" || ':' || l."Level" || ':' || l."Index", ',' ORDER BY l."Index", l."Id")
+            FROM data."ItemOptionLink" l WHERE l."ItemId" = i."Id") AS "Options",
+        (SELECT string_agg(s."ItemOfItemSetId"::text, ',') FROM data."ItemItemOfItemSet" s WHERE s."ItemId" = i."Id") AS "Sets"
+        """;
+
     /// <summary>
     /// The storages of the players (owner), and the places of their items (place).
     /// The numbers of the places are the values of <see cref="ItemPlace"/>.
@@ -54,12 +61,6 @@ public sealed class EconomyRepository(IAdminUserRepository users) : IEconomyRepo
     private const string ItemColumns = """
         i."Id", i."DefinitionId", p.login AS "LoginName", p.name AS "CharacterName", p.place AS "Place", i."ItemSlot" AS "Slot",
         i."Level", i."Durability", i."HasSkill", i."SocketCount"
-        """;
-
-    private const string OptionColumns = """
-        (SELECT string_agg(l."ItemOptionId" || ':' || l."Level" || ':' || l."Index", ',' ORDER BY l."Index", l."Id")
-            FROM data."ItemOptionLink" l WHERE l."ItemId" = i."Id") AS "Options",
-        (SELECT string_agg(s."ItemOfItemSetId"::text, ',') FROM data."ItemItemOfItemSet" s WHERE s."ItemId" = i."Id") AS "Sets"
         """;
 
     /// <summary>These reports read many items, so only one of them runs at the same time.</summary>

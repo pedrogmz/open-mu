@@ -775,6 +775,139 @@
     }
   },
   {
+    "Name": "market_listings",
+    "InputSchema": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "description": "Optional part of the item name, in any language.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "seller": {
+          "description": "Optional part of the name of the selling character or its account.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "expired": {
+          "description": "True for expired items only, false for items which are for sale only.",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "default": null
+        },
+        "order": {
+          "description": "The order.",
+          "type": "string",
+          "enum": [
+            "Newest",
+            "LowestPrice",
+            "HighestPrice",
+            "FirstToExpire"
+          ],
+          "default": "Newest"
+        },
+        "offset": {
+          "description": "Number of items to skip.",
+          "type": "integer",
+          "default": 0
+        },
+        "limit": {
+          "description": "Maximum items, 1-100.",
+          "type": "integer",
+          "default": 50
+        }
+      }
+    },
+    "Annotations": {
+      "title": null,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
+    "Name": "market_transactions",
+    "InputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Optional kind: Sale, Withdrawal (taken back before it expired) or Expiration (taken back after it expired).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Sale",
+            "Withdrawal",
+            "Expiration",
+            null
+          ],
+          "default": null
+        },
+        "item": {
+          "description": "Optional part of the item name, in any language, or of the English description of the item.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "player": {
+          "description": "Optional part of the name of the seller, the buyer, or one of their accounts.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "since": {
+          "description": "Optional inclusive lower bound of the time.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "default": null
+        },
+        "until": {
+          "description": "Optional inclusive upper bound of the time.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "default": null
+        },
+        "offset": {
+          "description": "Number of transactions to skip.",
+          "type": "integer",
+          "default": 0
+        },
+        "limit": {
+          "description": "Maximum transactions, 1-100.",
+          "type": "integer",
+          "default": 50
+        }
+      }
+    },
+    "Annotations": {
+      "title": null,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
     "Name": "minigames_leaderboard",
     "InputSchema": {
       "type": "object",

@@ -9,12 +9,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Persistence.Economy;
 using MUnique.OpenMU.Persistence.EntityFramework;
 using MUnique.OpenMU.Persistence.EntityFramework.AdminAuth;
 using MUnique.OpenMU.Persistence.EntityFramework.Economy;
+using MUnique.OpenMU.Persistence.EntityFramework.Market;
 using MUnique.OpenMU.Persistence.EntityFramework.Search;
+using MUnique.OpenMU.Persistence.Market;
 using MUnique.OpenMU.Persistence.Search;
 using MUnique.OpenMU.Tests.PostgreSql;
 
@@ -132,6 +135,87 @@ public sealed class EconomyPostgreSqlTests
         Assert.That(count.Unreadable, Is.EqualTo(before.Unreadable));
         var page = await this._repository!.FindItemsAsync(bless, 0, 0, 10000).ConfigureAwait(false);
         Assert.That(page.Items.Count(i => i is { Place: ItemPlace.Market, CharacterName: "test1Dk", LoginName: "test1" }), Is.EqualTo(1));
+    }
+
+    /// <summary>The listings are found by their item, seller and state. Nothing expires while the market is closed.</summary>
+    [Test]
+    [Order(2)]
+    public async Task FindsListingsAsync()
+    {
+        var market = new MarketReportRepository();
+        var interval = TimeSpan.FromMinutes(5);
+        var bless = await QueryAsync<Guid>("""SELECT "Id" AS "Value" FROM config."ItemDefinition" WHERE "Group" = 14 AND "Number" = 13""").ConfigureAwait(false);
+        var sword = await QueryAsync<Guid>("""SELECT "Id" AS "Value" FROM config."ItemDefinition" WHERE "Group" = 0 AND "Number" = 3""").ConfigureAwait(false);
+        var now = DateTime.UtcNow;
+        var cheap = await InsertListingAsync(bless, 10, 0, now.AddDays(-3), now.AddMinutes(-30)).ConfigureAwait(false);
+        var expensive = await InsertListingAsync(sword, 500, 0, now.AddDays(-2), now.AddDays(1)).ConfigureAwait(false);
+        var newest = await InsertListingAsync(bless, 50, 0, now.AddDays(-1), now.AddDays(2)).ConfigureAwait(false);
+        await InsertListingAsync(null, 70, 1, now, now.AddDays(3)).ConfigureAwait(false);
+        await AddOptionsAsync(await QueryAsync<Guid>($"""SELECT i."Id" AS "Value" FROM data."Item" i JOIN data."MarketListing" l ON l."DepositId" = i."ItemStorageId" WHERE l."Id" = '{expensive}'""").ConfigureAwait(false), $"""SELECT "Id" FROM config."IncreasableItemOption" WHERE "OptionTypeId" = '{ItemOptionTypes.Excellent.Id}' LIMIT 2""").ConfigureAwait(false);
+
+        async Task<StoredMarketListingPage> FindAsync(MarketListingFilter filter, int offset = 0, int limit = 100)
+            => await market.GetListingsAsync(filter with { Seller = filter.Seller ?? "TEST2" }, interval, offset, limit).ConfigureAwait(false);
+
+        var all = await FindAsync(new MarketListingFilter()).ConfigureAwait(false);
+        Assert.That(all.Listings.Select(listing => (listing.Id, listing.IsExpired)), Is.EqualTo(new[] { (newest, false), (expensive, false), (cheap, true) }));
+        Assert.That((all.ForSale, all.Expired), Is.EqualTo((2, 1)));
+        Assert.That(all.Listings[1], Has.Property(nameof(StoredMarketListing.CharacterName)).EqualTo("test2Dk").And.Property(nameof(StoredMarketListing.LoginName)).EqualTo("test2").And.Property(nameof(StoredMarketListing.Price)).EqualTo(500));
+        Assert.That(all.Listings[1].Item, Has.Property(nameof(StoredItem.DefinitionId)).EqualTo(sword).And.Property(nameof(StoredItem.Place)).EqualTo(ItemPlace.Market));
+        Assert.That(all.Listings[1].Item!.Options, Has.Count.EqualTo(2));
+        Assert.That((await FindAsync(new MarketListingFilter(Order: MarketListingOrder.LowestPrice)).ConfigureAwait(false)).Listings.Select(listing => listing.Id), Is.EqualTo(new[] { cheap, newest, expensive }));
+        Assert.That((await FindAsync(new MarketListingFilter(Order: MarketListingOrder.HighestPrice)).ConfigureAwait(false)).Listings.Select(listing => listing.Id), Is.EqualTo(new[] { expensive, newest, cheap }));
+        Assert.That((await FindAsync(new MarketListingFilter(Order: MarketListingOrder.FirstToExpire), 1, 1).ConfigureAwait(false)).Listings.Select(listing => listing.Id), Is.EqualTo(new[] { expensive }));
+        Assert.That((await FindAsync(new MarketListingFilter([bless], IsExpired: false)).ConfigureAwait(false)).Listings.Select(listing => listing.Id), Is.EqualTo(new[] { newest }));
+        Assert.That((await FindAsync(new MarketListingFilter([])).ConfigureAwait(false)).Listings, Is.Empty);
+        Assert.That((await FindAsync(new MarketListingFilter(Seller: "st2d_")).ConfigureAwait(false)).ForSale, Is.Zero);
+
+        // The market was closed before the first listing expired.
+        await ExecuteAsync("""INSERT INTO data."MarketClock" ("Id", "LastOpenAt") VALUES (gen_random_uuid(), now() - interval '1 hour')""").ConfigureAwait(false);
+        Assert.That((await FindAsync(new MarketListingFilter()).ConfigureAwait(false)).Expired, Is.Zero);
+        await ExecuteAsync("""UPDATE data."MarketClock" SET "LastOpenAt" = now() - interval '2 minutes'""").ConfigureAwait(false);
+        Assert.That((await FindAsync(new MarketListingFilter()).ConfigureAwait(false)).Expired, Is.EqualTo(1));
+
+        // A listing without its item is still shown.
+        await ExecuteAsync($"""DELETE FROM data."Item" WHERE "ItemStorageId" = (SELECT "DepositId" FROM data."MarketListing" WHERE "Id" = '{newest}')""").ConfigureAwait(false);
+        Assert.That((await FindAsync(new MarketListingFilter()).ConfigureAwait(false)).Listings[0].Item, Is.Null);
+    }
+
+    /// <summary>The transactions are found by their item, player, kind and time, also after the players were renamed or deleted.</summary>
+    [Test]
+    [Order(2)]
+    public async Task FindsTransactionsAsync()
+    {
+        var market = new MarketReportRepository();
+        var start = new DateTime(2026, 5, 20, 0, 0, 0, DateTimeKind.Utc);
+        await ExecuteAsync("""
+            INSERT INTO data."MarketTransaction" ("Id", "Kind", "Timestamp", "SellerAccountId", "SellerCharacterId", "SellerName", "BuyerAccountId", "BuyerCharacterId", "BuyerName", "ItemId", "ItemDescription", "Price", "Commission")
+                SELECT gen_random_uuid(), 0, '2026-05-20 10:00Z', s."AccountId", s."Id", 'OldName', b."AccountId", b."Id", b."Name", gen_random_uuid(), 'Katache+7: Luck', 2000000000, 100000000
+                FROM data."Character" s, data."Character" b WHERE s."Name" = 'test2Dk' AND b."Name" = 'test1Dk';
+            INSERT INTO data."MarketTransaction" ("Id", "Kind", "Timestamp", "SellerAccountId", "SellerCharacterId", "SellerName", "BuyerAccountId", "BuyerCharacterId", "BuyerName", "ItemId", "ItemDescription", "Price", "Commission")
+                VALUES (gen_random_uuid(), 0, '2026-05-21 10:00Z', gen_random_uuid(), gen_random_uuid(), 'Deleted', gen_random_uuid(), gen_random_uuid(), 'Gone', gen_random_uuid(), 'Jewel of Bless', 2000000000, 0);
+            INSERT INTO data."MarketTransaction" ("Id", "Kind", "Timestamp", "SellerAccountId", "SellerCharacterId", "SellerName", "ItemId", "ItemDescription", "Price", "Commission")
+                SELECT gen_random_uuid(), 2, '2026-05-22 10:00Z', "AccountId", "Id", "Name", gen_random_uuid(), 'Jewel of Soul', 30, 0 FROM data."Character" WHERE "Name" = 'test2Dk';
+            """).ConfigureAwait(false);
+
+        async Task<string> FindAsync(MarketTransactionFilter filter)
+            => string.Join(", ", (await market.GetTransactionsAsync(filter, 0, 100).ConfigureAwait(false)).Transactions.Select(transaction => transaction.ItemDescription));
+
+        var all = await market.GetTransactionsAsync(new MarketTransactionFilter(), 0, 100).ConfigureAwait(false);
+        Assert.That((all.Total, all.Sales, all.SalesPrice, all.Commission), Is.EqualTo((3, 2, 4_000_000_000L, 100_000_000L)));
+        Assert.That(all.Transactions.Select(transaction => transaction.Kind), Is.EqualTo(new[] { MarketTransactionKind.Expiration, MarketTransactionKind.Sale, MarketTransactionKind.Sale }));
+        Assert.That((all.Transactions[0].Seller, all.Transactions[0].Buyer), Is.EqualTo((new MarketTrader("test2Dk", "test2Dk", "test2"), (MarketTrader?)null)));
+        Assert.That((all.Transactions[1].Seller, all.Transactions[1].Buyer), Is.EqualTo((new MarketTrader("Deleted", null, null), new MarketTrader("Gone", null, null))));
+        Assert.That((all.Transactions[2].Seller, all.Transactions[2].Buyer), Is.EqualTo((new MarketTrader("OldName", "test2Dk", "test2"), new MarketTrader("test1Dk", "test1Dk", "test1"))));
+        Assert.That(all.Transactions[1].Timestamp, Is.EqualTo(start.AddDays(1).AddHours(10)));
+
+        Assert.That(await FindAsync(new MarketTransactionFilter(Kind: MarketTransactionKind.Sale)).ConfigureAwait(false), Is.EqualTo("Jewel of Bless, Katache+7: Luck"));
+        Assert.That(await FindAsync(new MarketTransactionFilter(Player: "oldn")).ConfigureAwait(false), Is.EqualTo("Katache+7: Luck"));
+        Assert.That(await FindAsync(new MarketTransactionFilter(Player: " TEST2 ")).ConfigureAwait(false), Is.EqualTo("Jewel of Soul, Katache+7: Luck"));
+        Assert.That(await FindAsync(new MarketTransactionFilter(Player: "gone")).ConfigureAwait(false), Is.EqualTo("Jewel of Bless"));
+        Assert.That(await FindAsync(new MarketTransactionFilter(ItemTexts: ["nothing", "JEWEL OF S"])).ConfigureAwait(false), Is.EqualTo("Jewel of Soul"));
+        Assert.That(await FindAsync(new MarketTransactionFilter(Since: start.AddDays(1), Until: start.AddDays(2))).ConfigureAwait(false), Is.EqualTo("Jewel of Bless"));
+        var second = await market.GetTransactionsAsync(new MarketTransactionFilter(), 1, 1).ConfigureAwait(false);
+        Assert.That((second.Total, second.Transactions.Single().ItemDescription), Is.EqualTo((3, "Jewel of Bless")));
     }
 
     /// <summary>A copied rare item is found, even if it was upgraded. An item without the same options is not.</summary>
@@ -253,6 +337,24 @@ public sealed class EconomyPostgreSqlTests
             INSERT INTO data."Item" ("Id", "ItemStorageId", "DefinitionId", "ItemSlot", "Durability", "Level", "HasSkill", "SocketCount")
             VALUES ('{id}', {string.Format(InventoryOf, character)}, '{definition}', {slot}, 1, {level}, false, 0)
             """).ConfigureAwait(false);
+        return id;
+    }
+
+    /// <summary>Inserts a listing of the character test2Dk, with an item unless it's sold already.</summary>
+    private static async Task<Guid> InsertListingAsync(Guid? definition, int price, int status, DateTime createdAt, DateTime expiresAt)
+    {
+        var id = Guid.NewGuid();
+        var storage = Guid.NewGuid();
+        await ExecuteAsync($"""
+            INSERT INTO data."ItemStorage" ("Id", "Money") VALUES ('{storage}', 0);
+            INSERT INTO data."MarketListing" ("Id", "AccountId", "CharacterId", "SellerName", "Price", "Status", "CreatedAt", "ExpiresAt", "DepositId")
+                SELECT '{id}', "AccountId", "Id", "Name", {price}, {status}, '{createdAt:O}', '{expiresAt:O}', '{storage}' FROM data."Character" WHERE "Name" = 'test2Dk';
+            """).ConfigureAwait(false);
+        if (definition is { } item)
+        {
+            await ExecuteAsync($"""UPDATE data."Item" SET "ItemStorageId" = '{storage}' WHERE "Id" = '{await InsertItemAsync(item, "test2Dk", 0).ConfigureAwait(false)}'""").ConfigureAwait(false);
+        }
+
         return id;
     }
 

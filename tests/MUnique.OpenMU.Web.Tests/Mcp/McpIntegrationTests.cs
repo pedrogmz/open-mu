@@ -31,6 +31,7 @@ using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Persistence.Economy;
 using MUnique.OpenMU.Persistence.InMemory;
+using MUnique.OpenMU.Persistence.Market;
 using MUnique.OpenMU.PlugIns;
 using MUnique.OpenMU.Web.AdminPanel.API;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
@@ -136,6 +137,10 @@ public sealed class McpIntegrationTests : System.IDisposable
         economy.Setup(e => e.FindItemsAsync(It.IsAny<Guid>(), It.IsAny<byte>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<System.Threading.CancellationToken>())).ReturnsAsync(new StoredItemPage([], 0, 0));
         economy.Setup(e => e.FindDuplicatesAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<Guid>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<System.Threading.CancellationToken>())).ReturnsAsync(new DuplicateScan([], 0, [], 0, new UnreadableItems(0, 0, 0)));
         builder.Services.AddSingleton(economy.Object);
+        var market = new Mock<IMarketReportRepository>();
+        market.Setup(m => m.GetListingsAsync(It.IsAny<MarketListingFilter>(), It.IsAny<TimeSpan>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<System.Threading.CancellationToken>())).ReturnsAsync(new StoredMarketListingPage([], 0, 0));
+        market.Setup(m => m.GetTransactionsAsync(It.IsAny<MarketTransactionFilter>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<System.Threading.CancellationToken>())).ReturnsAsync(new StoredMarketTransactionPage([], 0, 0, 0, 0));
+        builder.Services.AddSingleton(market.Object);
         builder.Services.AddSingleton(services => new PlugInManager([], Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance, null, new ByDataSourceReferenceHandler(services.GetRequiredService<IDataSource<GameConfiguration>>())));
         this._app = builder.Build();
         this._app.UseRouting();
@@ -203,7 +208,7 @@ public sealed class McpIntegrationTests : System.IDisposable
     {
         await using var client = await this.ConnectAsync().ConfigureAwait(false);
         var tools = await client.ListToolsAsync().ConfigureAwait(false);
-        Assert.That(tools.Count, Is.EqualTo(40));
+        Assert.That(tools.Count, Is.EqualTo(42));
         var servers = new List<IManageableServer>();
         foreach (var id in new[] { 0, 4 })
         {

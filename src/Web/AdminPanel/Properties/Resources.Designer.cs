@@ -12211,5 +12211,248 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("PricePurchaseRefused", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The items which players offer to each other, and everything that was sold or taken back.
+        /// </summary>
+        public static string MarketDescription {
+            get {
+                return ResourceManager.GetString("MarketDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items on the market.
+        /// </summary>
+        public static string MarketListings {
+            get {
+                return ResourceManager.GetString("MarketListings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transactions.
+        /// </summary>
+        public static string MarketTransactions {
+            get {
+                return ResourceManager.GetString("MarketTransactions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The market is closed, because its plugin is not active. Nobody can offer, buy or take back items, and nothing expires until it opens again.
+        /// </summary>
+        public static string MarketIsClosed {
+            get {
+                return ResourceManager.GetString("MarketIsClosed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Seller or account.
+        /// </summary>
+        public static string MarketSellerOrAccount {
+            get {
+                return ResourceManager.GetString("MarketSellerOrAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Player or account.
+        /// </summary>
+        public static string MarketPlayer {
+            get {
+                return ResourceManager.GetString("MarketPlayer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Seller.
+        /// </summary>
+        public static string MarketSeller {
+            get {
+                return ResourceManager.GetString("MarketSeller", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buyer.
+        /// </summary>
+        public static string MarketBuyer {
+            get {
+                return ResourceManager.GetString("MarketBuyer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Price in {0}.
+        /// </summary>
+        public static string MarketPrice {
+            get {
+                return ResourceManager.GetString("MarketPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Commission.
+        /// </summary>
+        public static string MarketCommission {
+            get {
+                return ResourceManager.GetString("MarketCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offered (UTC).
+        /// </summary>
+        public static string MarketCreatedAt {
+            get {
+                return ResourceManager.GetString("MarketCreatedAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expires (UTC).
+        /// </summary>
+        public static string MarketExpiresAt {
+            get {
+                return ResourceManager.GetString("MarketExpiresAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time (UTC).
+        /// </summary>
+        public static string MarketTime {
+            get {
+                return ResourceManager.GetString("MarketTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For sale.
+        /// </summary>
+        public static string MarketForSale {
+            get {
+                return ResourceManager.GetString("MarketForSale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expired.
+        /// </summary>
+        public static string MarketExpired {
+            get {
+                return ResourceManager.GetString("MarketExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Order.
+        /// </summary>
+        public static string MarketOrder {
+            get {
+                return ResourceManager.GetString("MarketOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Newest.
+        /// </summary>
+        public static string MarketNewest {
+            get {
+                return ResourceManager.GetString("MarketNewest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lowest price.
+        /// </summary>
+        public static string MarketLowestPrice {
+            get {
+                return ResourceManager.GetString("MarketLowestPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Highest price.
+        /// </summary>
+        public static string MarketHighestPrice {
+            get {
+                return ResourceManager.GetString("MarketHighestPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First to expire.
+        /// </summary>
+        public static string MarketFirstToExpire {
+            get {
+                return ResourceManager.GetString("MarketFirstToExpire", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        public static string MarketKind {
+            get {
+                return ResourceManager.GetString("MarketKind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sale.
+        /// </summary>
+        public static string MarketSale {
+            get {
+                return ResourceManager.GetString("MarketSale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Taken back.
+        /// </summary>
+        public static string MarketWithdrawal {
+            get {
+                return ResourceManager.GetString("MarketWithdrawal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Taken back after it expired.
+        /// </summary>
+        public static string MarketExpiration {
+            get {
+                return ResourceManager.GetString("MarketExpiration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing item.
+        /// </summary>
+        public static string MarketMissingItem {
+            get {
+                return ResourceManager.GetString("MarketMissingItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For sale: {0:N0}. Expired, waiting for their seller: {1:N0}.
+        /// </summary>
+        public static string MarketListingTotals {
+            get {
+                return ResourceManager.GetString("MarketListingTotals", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transactions: {0:N0}. Sales: {1:N0}, for {2:N0} {3} in total, with a commission of {4:N0}.
+        /// </summary>
+        public static string MarketTransactionTotals {
+            get {
+                return ResourceManager.GetString("MarketTransactionTotals", resourceCulture);
+            }
+        }
     }
 }
