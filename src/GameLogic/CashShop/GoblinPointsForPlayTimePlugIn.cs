@@ -19,8 +19,7 @@ using MUnique.OpenMU.PlugIns;
 /// <remarks>
 /// The type of the coins is configurable, so that a server can give its main coin for play time, too.
 /// A player gets the coins each time it played for the configured interval since it entered
-/// the game or got the coins the last time. The game server owns the balance, so it's changed
-/// directly instead of by a coin grant.
+/// the game or got the coins the last time.
 /// </remarks>
 [PlugIn]
 [Display(Name = nameof(PlugInResources.GoblinPointsForPlayTimePlugIn_Name), Description = nameof(PlugInResources.GoblinPointsForPlayTimePlugIn_Description), ResourceType = typeof(PlugInResources))]
@@ -98,18 +97,13 @@ public class GoblinPointsForPlayTimePlugIn : IPeriodicTaskPlugIn, ISupportCustom
 
     private async ValueTask GiveCoinsAsync(Player player, CashShopCoinType coinType, int amount)
     {
-        if (amount <= 0 || player.Account is not { } account)
-        {
-            return;
-        }
-
         try
         {
-            await player.RunPersistenceExclusiveAsync(() =>
+            if (!await player.TryAddCashShopCoinsAsync(coinType, amount).ConfigureAwait(false))
             {
-                account.SetCashShopCoins(coinType, (int)Math.Min((long)account.GetCashShopCoins(coinType) + amount, int.MaxValue));
-                return ValueTask.CompletedTask;
-            }).ConfigureAwait(false);
+                return;
+            }
+
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.CashShopCoinsForPlayTime), amount, player.GetCoinName(coinType)).ConfigureAwait(false);
         }
         catch (Exception ex)

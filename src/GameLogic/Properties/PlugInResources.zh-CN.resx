@@ -2278,4 +2278,64 @@
   <data name="GuardPhrase_Text_Name" xml:space="preserve">
     <value>文本</value>
   </data>
+  <data name="KingOfMuPlugIn_Name" xml:space="preserve">
+    <value>MU之王</value>
+  </data>
+  <data name="KingOfMuPlugIn_Description" xml:space="preserve">
+    <value>战盟争夺冰风谷的王座，占领时间最长的战盟赢得货币。时间表为公告时间；战斗在预告延迟之后开始。</value>
+  </data>
+  <data name="KingOfMuChatCommandPlugIn_Name" xml:space="preserve">
+    <value>MU之王聊天命令</value>
+  </data>
+  <data name="KingOfMuChatCommandPlugIn_Description" xml:space="preserve">
+    <value>为战盟占领MU之王活动的王座。</value>
+  </data>
+  <data name="KingOfMuConfiguration_MapNumber_Name" xml:space="preserve">
+    <value>王座地图编号</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneX_Name" xml:space="preserve">
+    <value>王座X坐标</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneY_Name" xml:space="preserve">
+    <value>王座Y坐标</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneRange_Name" xml:space="preserve">
+    <value>王座范围</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneRange_Description" xml:space="preserve">
+    <value>玩家可以占领并保持王座的距离。</value>
+  </data>
+  <data name="KingOfMuConfiguration_BattleRange_Name" xml:space="preserve">
+    <value>战斗范围</value>
+  </data>
+  <data name="KingOfMuConfiguration_BattleRange_Description" xml:space="preserve">
+    <value>不同战盟之间战斗不受PK惩罚且计入参与时间的王座距离。</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumGuildMembers_Name" xml:space="preserve">
+    <value>最少战盟成员数</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumGuildMembers_Description" xml:space="preserve">
+    <value>占领王座所需的本服务器在线战盟成员数。</value>
+  </data>
+  <data name="KingOfMuConfiguration_AssistantCanTakeThrone_Name" xml:space="preserve">
+    <value>副盟主可以占领王座</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumParticipation_Name" xml:space="preserve">
+    <value>最短参与时间</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumParticipation_Description" xml:space="preserve">
+    <value>获胜战盟成员为获得奖励须在战斗范围内停留的时间。</value>
+  </data>
+  <data name="KingOfMuConfiguration_CoinType_Name" xml:space="preserve">
+    <value>货币类型</value>
+  </data>
+  <data name="KingOfMuConfiguration_GuildReward_Name" xml:space="preserve">
+    <value>每名战盟成员的奖励</value>
+  </data>
+  <data name="KingOfMuConfiguration_KingReward_Name" xml:space="preserve">
+    <value>每名最佳国王的奖励</value>
+  </data>
+  <data name="KingOfMuConfiguration_RewardedKings_Name" xml:space="preserve">
+    <value>获奖国王数量</value>
+  </data>
 </root>

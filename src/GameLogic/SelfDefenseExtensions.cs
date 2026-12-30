@@ -50,6 +50,31 @@ public static class SelfDefenseExtensions
     }
 
     /// <summary>
+    /// Determines whether the defender is an enemy which can be hit by the area skills of the player,
+    /// because of a guild war or a <see cref="IPlayerKillPenaltyExemptionPlugIn"/>.
+    /// </summary>
+    /// <param name="attacker">The attacking player.</param>
+    /// <param name="defender">The attacked player.</param>
+    /// <returns><c>true</c>, if the area skills hit the defender; otherwise, <c>false</c>.</returns>
+    public static bool IsAreaSkillEnemy(this Player attacker, Player defender)
+    {
+        if (attacker.IsGuildWarEnemy(defender))
+        {
+            return true;
+        }
+
+        if (attacker == defender
+            || attacker.GameContext.PlugInManager.GetPlugInPoint<IPlayerKillPenaltyExemptionPlugIn>() is not { } plugInPoint)
+        {
+            return false;
+        }
+
+        var eventArgs = new PlayerKillPenaltyExemptionArgs();
+        plugInPoint.CheckExemption(attacker, defender, eventArgs);
+        return eventArgs.IsAreaSkillTarget;
+    }
+
+    /// <summary>
     /// Determines whether the self-defense is active for any attacker.
     /// </summary>
     /// <param name="player">The player.</param>

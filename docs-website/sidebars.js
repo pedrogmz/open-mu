@@ -65,6 +65,7 @@ const sidebars = {
       items: [
         "server-features/castle-siege",
         "server-features/duel",
+        "server-features/king-of-mu",
         "server-features/bots",
         "server-features/anti-cheat",
         "server-features/test-actors",

@@ -3807,5 +3807,158 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("TestRunInvalidDelayFormat", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The King of MU event is not running..
+        /// </summary>
+        public static string KingOfMuNotActive {
+            get {
+                return ResourceManager.GetString("KingOfMuNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You have to stand at the throne to take it ({0}, {1})..
+        /// </summary>
+        public static string KingOfMuNotAtThroneFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuNotAtThroneFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only the leaders of a guild can take the throne..
+        /// </summary>
+        public static string KingOfMuGuildMasterOnly {
+            get {
+                return ResourceManager.GetString("KingOfMuGuildMasterOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1}) holds the throne. Defeat the king first!.
+        /// </summary>
+        public static string KingOfMuThroneOccupiedFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuThroneOccupiedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At least {0} members of your guild have to be online on this server..
+        /// </summary>
+        public static string KingOfMuNotEnoughMembersFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuNotEnoughMembersFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The throne is not free anymore..
+        /// </summary>
+        public static string KingOfMuThroneNotFree {
+            get {
+                return ResourceManager.GetString("KingOfMuThroneNotFree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] {0} took the throne for the guild {1}!.
+        /// </summary>
+        public static string KingOfMuThroneTakenFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuThroneTakenFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} lost the throne. Take it with /rey!.
+        /// </summary>
+        public static string KingOfMuThroneLostFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuThroneLostFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] The battle for the throne in Devias starts in {0} minute(s)!.
+        /// </summary>
+        public static string KingOfMuStartsInMinutesFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuStartsInMinutesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] The battle for the throne starts in 1 minute!.
+        /// </summary>
+        public static string KingOfMuStartsInOneMinute {
+            get {
+                return ResourceManager.GetString("KingOfMuStartsInOneMinute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] The battle has started! Guild masters, take the throne with /rey!.
+        /// </summary>
+        public static string KingOfMuStarted {
+            get {
+                return ResourceManager.GetString("KingOfMuStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] 1 minute left! The guild {0} is leading..
+        /// </summary>
+        public static string KingOfMuEndsInOneMinuteFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuEndsInOneMinuteFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] The battle is over. Nobody held the throne..
+        /// </summary>
+        public static string KingOfMuNoWinner {
+            get {
+                return ResourceManager.GetString("KingOfMuNoWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] The guild {0} wins! It held the throne for {1}..
+        /// </summary>
+        public static string KingOfMuWinnerFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuWinnerFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [King of MU] {0}. {1} ({2}): {3}.
+        /// </summary>
+        public static string KingOfMuTopKingFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuTopKingFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to King of MU reward: {0} {1}..
+        /// </summary>
+        public static string KingOfMuRewardFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuRewardFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your guild won, but you need at least {0} around the throne to get the reward..
+        /// </summary>
+        public static string KingOfMuNotEnoughParticipationFormat {
+            get {
+                return ResourceManager.GetString("KingOfMuNotEnoughParticipationFormat", resourceCulture);
+            }
+        }
     }
 }

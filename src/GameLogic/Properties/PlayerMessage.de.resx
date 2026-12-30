@@ -1237,4 +1237,55 @@ Inventarerweiterungen: {18}</value>
   <data name="CastleSiegeInProgress" xml:space="preserve">
     <value>Die Burgbelagerung läuft.</value>
   </data>
+  <data name="KingOfMuNotActive" xml:space="preserve">
+    <value>Das Event King of MU läuft gerade nicht.</value>
+  </data>
+  <data name="KingOfMuNotAtThroneFormat" xml:space="preserve">
+    <value>Du musst am Thron stehen, um ihn einzunehmen ({0}, {1}).</value>
+  </data>
+  <data name="KingOfMuGuildMasterOnly" xml:space="preserve">
+    <value>Nur die Anführer einer Gilde können den Thron einnehmen.</value>
+  </data>
+  <data name="KingOfMuThroneOccupiedFormat" xml:space="preserve">
+    <value>{0} ({1}) hält den Thron. Besiege zuerst den König!</value>
+  </data>
+  <data name="KingOfMuNotEnoughMembersFormat" xml:space="preserve">
+    <value>Mindestens {0} Mitglieder deiner Gilde müssen auf diesem Server online sein.</value>
+  </data>
+  <data name="KingOfMuThroneNotFree" xml:space="preserve">
+    <value>Der Thron ist nicht mehr frei.</value>
+  </data>
+  <data name="KingOfMuThroneTakenFormat" xml:space="preserve">
+    <value>[King of MU] {0} hat den Thron für die Gilde {1} eingenommen!</value>
+  </data>
+  <data name="KingOfMuThroneLostFormat" xml:space="preserve">
+    <value>{0} hat den Thron verloren. Nimm ihn mit /rey ein!</value>
+  </data>
+  <data name="KingOfMuStartsInMinutesFormat" xml:space="preserve">
+    <value>[King of MU] Die Schlacht um den Thron in Devias beginnt in {0} Minute(n)!</value>
+  </data>
+  <data name="KingOfMuStartsInOneMinute" xml:space="preserve">
+    <value>[King of MU] Die Schlacht um den Thron beginnt in 1 Minute!</value>
+  </data>
+  <data name="KingOfMuStarted" xml:space="preserve">
+    <value>[King of MU] Die Schlacht hat begonnen! Gildenmeister, nehmt den Thron mit /rey ein!</value>
+  </data>
+  <data name="KingOfMuEndsInOneMinuteFormat" xml:space="preserve">
+    <value>[King of MU] Noch 1 Minute! Die Gilde {0} liegt vorne.</value>
+  </data>
+  <data name="KingOfMuNoWinner" xml:space="preserve">
+    <value>[King of MU] Die Schlacht ist vorbei. Niemand hielt den Thron.</value>
+  </data>
+  <data name="KingOfMuWinnerFormat" xml:space="preserve">
+    <value>[King of MU] Die Gilde {0} gewinnt! Sie hielt den Thron für {1}.</value>
+  </data>
+  <data name="KingOfMuTopKingFormat" xml:space="preserve">
+    <value>[King of MU] {0}. {1} ({2}): {3}</value>
+  </data>
+  <data name="KingOfMuRewardFormat" xml:space="preserve">
+    <value>Belohnung für King of MU: {0} {1}.</value>
+  </data>
+  <data name="KingOfMuNotEnoughParticipationFormat" xml:space="preserve">
+    <value>Deine Gilde hat gewonnen, aber für die Belohnung musst du mindestens {0} am Thron gewesen sein.</value>
+  </data>
 </root>

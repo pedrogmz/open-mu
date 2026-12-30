@@ -104,6 +104,9 @@ Restricting an open-world event to selected servers keeps it contested —
 players can't clear it on one server and farm it again on another, and a
 no-PvP server doesn't become a risk-free farm.
 
+The [King of MU](../server-features/king-of-mu.md) event runs only on the server 0
+by default.
+
 A few semantics worth knowing:
 
 * A forced start (game master command or admin action) starts the event on the

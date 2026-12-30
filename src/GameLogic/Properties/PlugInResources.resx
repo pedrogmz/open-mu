@@ -2837,4 +2837,64 @@
   <data name="GuardPhrase_Text_Name" xml:space="preserve">
     <value>Text</value>
   </data>
+  <data name="KingOfMuPlugIn_Name" xml:space="preserve">
+    <value>King of MU</value>
+  </data>
+  <data name="KingOfMuPlugIn_Description" xml:space="preserve">
+    <value>The guilds fight for the throne in Devias. The guild which holds it the longest wins coins. The timetable contains the times of the announcement; the battle starts after the pre-start delay.</value>
+  </data>
+  <data name="KingOfMuChatCommandPlugIn_Name" xml:space="preserve">
+    <value>King of MU chat command</value>
+  </data>
+  <data name="KingOfMuChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Takes the throne of the King of MU event for the guild.</value>
+  </data>
+  <data name="KingOfMuConfiguration_MapNumber_Name" xml:space="preserve">
+    <value>Map number of the throne</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneX_Name" xml:space="preserve">
+    <value>Throne X</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneY_Name" xml:space="preserve">
+    <value>Throne Y</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneRange_Name" xml:space="preserve">
+    <value>Throne range</value>
+  </data>
+  <data name="KingOfMuConfiguration_ThroneRange_Description" xml:space="preserve">
+    <value>The distance to the throne in which a player can take and hold it.</value>
+  </data>
+  <data name="KingOfMuConfiguration_BattleRange_Name" xml:space="preserve">
+    <value>Battle range</value>
+  </data>
+  <data name="KingOfMuConfiguration_BattleRange_Description" xml:space="preserve">
+    <value>The distance to the throne in which different guilds fight without a player killer penalty, and in which the participation counts.</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumGuildMembers_Name" xml:space="preserve">
+    <value>Minimum guild members</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumGuildMembers_Description" xml:space="preserve">
+    <value>The number of guild members which have to be online on the server to take the throne.</value>
+  </data>
+  <data name="KingOfMuConfiguration_AssistantCanTakeThrone_Name" xml:space="preserve">
+    <value>Assistant master can take the throne</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumParticipation_Name" xml:space="preserve">
+    <value>Minimum participation</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumParticipation_Description" xml:space="preserve">
+    <value>The time which a member of the winning guild has to spend within the battle range to get the reward.</value>
+  </data>
+  <data name="KingOfMuConfiguration_CoinType_Name" xml:space="preserve">
+    <value>Coin type</value>
+  </data>
+  <data name="KingOfMuConfiguration_GuildReward_Name" xml:space="preserve">
+    <value>Reward per guild member</value>
+  </data>
+  <data name="KingOfMuConfiguration_KingReward_Name" xml:space="preserve">
+    <value>Reward per top king</value>
+  </data>
+  <data name="KingOfMuConfiguration_RewardedKings_Name" xml:space="preserve">
+    <value>Number of rewarded kings</value>
+  </data>
 </root>

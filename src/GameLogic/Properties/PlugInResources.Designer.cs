@@ -9989,5 +9989,65 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized ImperialGuardianContextFactoryPlugIn_Description text.</summary>
         public static string ImperialGuardianContextFactoryPlugIn_Description => ResourceManager.GetString("ImperialGuardianContextFactoryPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuPlugIn_Name text.</summary>
+        public static string KingOfMuPlugIn_Name => ResourceManager.GetString("KingOfMuPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuPlugIn_Description text.</summary>
+        public static string KingOfMuPlugIn_Description => ResourceManager.GetString("KingOfMuPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuChatCommandPlugIn_Name text.</summary>
+        public static string KingOfMuChatCommandPlugIn_Name => ResourceManager.GetString("KingOfMuChatCommandPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuChatCommandPlugIn_Description text.</summary>
+        public static string KingOfMuChatCommandPlugIn_Description => ResourceManager.GetString("KingOfMuChatCommandPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_MapNumber_Name text.</summary>
+        public static string KingOfMuConfiguration_MapNumber_Name => ResourceManager.GetString("KingOfMuConfiguration_MapNumber_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_ThroneX_Name text.</summary>
+        public static string KingOfMuConfiguration_ThroneX_Name => ResourceManager.GetString("KingOfMuConfiguration_ThroneX_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_ThroneY_Name text.</summary>
+        public static string KingOfMuConfiguration_ThroneY_Name => ResourceManager.GetString("KingOfMuConfiguration_ThroneY_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_ThroneRange_Name text.</summary>
+        public static string KingOfMuConfiguration_ThroneRange_Name => ResourceManager.GetString("KingOfMuConfiguration_ThroneRange_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_ThroneRange_Description text.</summary>
+        public static string KingOfMuConfiguration_ThroneRange_Description => ResourceManager.GetString("KingOfMuConfiguration_ThroneRange_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_BattleRange_Name text.</summary>
+        public static string KingOfMuConfiguration_BattleRange_Name => ResourceManager.GetString("KingOfMuConfiguration_BattleRange_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_BattleRange_Description text.</summary>
+        public static string KingOfMuConfiguration_BattleRange_Description => ResourceManager.GetString("KingOfMuConfiguration_BattleRange_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_MinimumGuildMembers_Name text.</summary>
+        public static string KingOfMuConfiguration_MinimumGuildMembers_Name => ResourceManager.GetString("KingOfMuConfiguration_MinimumGuildMembers_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_MinimumGuildMembers_Description text.</summary>
+        public static string KingOfMuConfiguration_MinimumGuildMembers_Description => ResourceManager.GetString("KingOfMuConfiguration_MinimumGuildMembers_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_AssistantCanTakeThrone_Name text.</summary>
+        public static string KingOfMuConfiguration_AssistantCanTakeThrone_Name => ResourceManager.GetString("KingOfMuConfiguration_AssistantCanTakeThrone_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_MinimumParticipation_Name text.</summary>
+        public static string KingOfMuConfiguration_MinimumParticipation_Name => ResourceManager.GetString("KingOfMuConfiguration_MinimumParticipation_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_MinimumParticipation_Description text.</summary>
+        public static string KingOfMuConfiguration_MinimumParticipation_Description => ResourceManager.GetString("KingOfMuConfiguration_MinimumParticipation_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_CoinType_Name text.</summary>
+        public static string KingOfMuConfiguration_CoinType_Name => ResourceManager.GetString("KingOfMuConfiguration_CoinType_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_GuildReward_Name text.</summary>
+        public static string KingOfMuConfiguration_GuildReward_Name => ResourceManager.GetString("KingOfMuConfiguration_GuildReward_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_KingReward_Name text.</summary>
+        public static string KingOfMuConfiguration_KingReward_Name => ResourceManager.GetString("KingOfMuConfiguration_KingReward_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized KingOfMuConfiguration_RewardedKings_Name text.</summary>
+        public static string KingOfMuConfiguration_RewardedKings_Name => ResourceManager.GetString("KingOfMuConfiguration_RewardedKings_Name", resourceCulture)!;
     }
 }

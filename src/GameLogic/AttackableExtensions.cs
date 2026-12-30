@@ -690,9 +690,9 @@ public static class AttackableExtensions
             return true;
         }
 
-        // Guild-war opponents can be hit, mirroring the handling of skills
+        // Guild-war opponents and enemies in events can be hit, mirroring the handling of skills
         // like Fire Scream / Chain Lightning / Dragon Roar.
-        if (attacker.IsGuildWarEnemy(targetPlayer))
+        if (attacker.IsAreaSkillEnemy(targetPlayer))
         {
             return true;
         }
