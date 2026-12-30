@@ -40,10 +40,11 @@ public class AreaSkillAttackAction
     private const int MaximumShownTargets = 32;
 
     /// <summary>
-    /// The skills whose effect the game client shows at every target: Breche, its strengthener, Oversting and Wild Breath of the Grow Lancer.
+    /// The skills whose effect the game client shows at every target: Breche, its strengthener, Oversting and Wild Breath of the Grow Lancer;
+    /// Lightning Storm, Runic Spear, its strengthener and Rune Phrase of the Rune Wizard.
     /// The area skill animation doesn't include the targets, so they're sent separately.
     /// </summary>
-    private static readonly HashSet<short> SkillsShownAtTargets = [279, 293, 294, 547];
+    private static readonly HashSet<short> SkillsShownAtTargets = [279, 285, 293, 294, 295, 296, 547, 561];
 
     /// <summary>
     /// Performs the skill by the player at the specified area. Additionally, to the target area, a target object can be specified.
@@ -67,6 +68,12 @@ public class AreaSkillAttackAction
             return;
         }
 
+        var performer = player.GameContext.PlugInManager.GetStrategy<short, IAreaSkillPerformer>(skill.Number);
+        if (performer?.CanPerform(player) is false)
+        {
+            return;
+        }
+
         if (!await player.TryConsumeForSkillAsync(skillEntry).ConfigureAwait(false))
         {
             return;
@@ -79,12 +86,51 @@ public class AreaSkillAttackAction
 
         await player.ForEachWorldObserverAsync<IShowAreaSkillAnimationPlugIn>(p => p.ShowAreaSkillAnimationAsync(player, skill, targetAreaCenter, rotation), true).ConfigureAwait(false);
 
+        if (performer is not null)
+        {
+            await performer.PerformAsync(player, skillEntry, targetAreaCenter, rotation).ConfigureAwait(false);
+            return;
+        }
+
         if (skill.SkillType is SkillType.AreaSkillAutomaticHits or SkillType.AreaSkillExplicitTarget or SkillType.Buff
             || (skill.SkillType is SkillType.AreaSkillExplicitHits && hitImplicitlyForExplicitSkill))
         {
             // todo: delayed automatic hits, like evil spirit, flame, triple shot... when hitImplicitlyForExplicitSkill = true.
             await this.PerformAutomaticHitsAsync(player, extraTargetId, targetAreaCenter, skillEntry, skill, rotation).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Shows the targets of the attack to all observers, before the hits are applied. The nearest ones come first, as the effect
+    /// of some skills moves from target to target.
+    /// </summary>
+    /// <param name="player">The player who performed the skill.</param>
+    /// <param name="skill">The skill.</param>
+    /// <param name="targets">The targets.</param>
+    internal static async ValueTask ShowTargetsAsync(Player player, Skill skill, IReadOnlyCollection<IAttackable> targets)
+    {
+        if (targets.Count == 0)
+        {
+            return;
+        }
+
+        var shownTargets = targets.OrderBy(player.GetDistanceTo).Take(MaximumShownTargets).ToList();
+        await player.ForEachWorldObserverAsync<IShowChainLightningPlugIn>(p => p.ShowLightningChainAnimationAsync(player, skill, shownTargets), true).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Limits the targets of a skill which always hits its targets several times to the number which its hits are enough for.
+    /// Otherwise, the first round of hits would use up the hits of the next ones when there are many targets.
+    /// </summary>
+    private static IEnumerable<IAttackable> LimitTargets(IEnumerable<IAttackable> targets, AreaSkillSettings? settings)
+    {
+        if (settings is { ProjectileCount: <= 1, MinimumNumberOfHitsPerTarget: > 1, MaximumNumberOfHitsPerAttack: > 0 }
+            && settings.MinimumNumberOfHitsPerTarget == settings.MaximumNumberOfHitsPerTarget)
+        {
+            return targets.Take(settings.MaximumNumberOfHitsPerAttack / settings.MinimumNumberOfHitsPerTarget);
+        }
+
+        return targets;
     }
 
     private static bool AreaSkillSettingsAreDefault([NotNullWhen(true)] AreaSkillSettings? settings)
@@ -175,24 +221,6 @@ public class AreaSkillAttackAction
         }
     }
 
-    /// <summary>
-    /// Shows the targets of the attack to all observers, before the hits are applied. The nearest ones come first, as the effect
-    /// of some skills moves from target to target.
-    /// </summary>
-    /// <param name="player">The player who performed the skill.</param>
-    /// <param name="skill">The skill.</param>
-    /// <param name="targets">The targets.</param>
-    private static async ValueTask ShowTargetsAsync(Player player, Skill skill, IReadOnlyCollection<IAttackable> targets)
-    {
-        if (targets.Count == 0)
-        {
-            return;
-        }
-
-        var shownTargets = targets.OrderBy(player.GetDistanceTo).Take(MaximumShownTargets).ToList();
-        await player.ForEachWorldObserverAsync<IShowChainLightningPlugIn>(p => p.ShowLightningChainAnimationAsync(player, skill, shownTargets), true).ConfigureAwait(false);
-    }
-
     private async ValueTask PerformAutomaticHitsAsync(Player player, ushort extraTargetId, Point targetAreaCenter, SkillEntry skillEntry, Skill skill, byte rotation)
     {
         bool isCombo = false;
@@ -204,7 +232,7 @@ public class AreaSkillAttackAction
         var effectiveRotation = AreaSkillTargetSelector.CorrectRotationForLockedTarget(player, skill, extraTargetId, rotation);
 
         IAttackable? extraTarget = null;
-        var targets = AreaSkillTargetSelector.GetTargets(player, targetAreaCenter, skill, effectiveRotation, extraTargetId);
+        var targets = LimitTargets(AreaSkillTargetSelector.GetTargets(player, targetAreaCenter, skill, effectiveRotation, extraTargetId), skill.AreaSkillSettings);
         if (SkillsShownAtTargets.Contains(skill.Number))
         {
             var allTargets = targets.ToList();

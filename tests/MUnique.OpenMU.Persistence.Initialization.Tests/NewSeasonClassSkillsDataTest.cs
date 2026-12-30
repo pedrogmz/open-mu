@@ -80,6 +80,51 @@ internal class NewSeasonClassSkillsDataTest
     }
 
     /// <summary>
+    /// Tests that the area skills of the rune wizard hit as in season 22, in a new database and after the update of an older one.
+    /// </summary>
+    /// <param name="skillNumber">The number of the skill.</param>
+    /// <param name="diameter">The diameter around the aimed point, or 0 for a skill which hits around the caster.</param>
+    /// <param name="hitsPerTarget">The hits per target.</param>
+    /// <param name="hitsPerAttack">The hits per attack.</param>
+    /// <returns>The task.</returns>
+    [TestCase(SkillNumber.LightningStorm, 8, 3, 24)]
+    [TestCase(SkillNumber.RunicSpear, 14, 2, 12)]
+    [TestCase(SkillNumber.RunicSpearStrengthener, 14, 2, 12)]
+    [TestCase(SkillNumber.RunePhrase, 0, 2, 12)]
+    public async Task RuneWizardAreaSkillsHitAsInSeason22Async(SkillNumber skillNumber, float diameter, int hitsPerTarget, int hitsPerAttack)
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        var settings = gameConfiguration.Skills.Single(skill => skill.Number == (short)skillNumber).AreaSkillSettings!;
+        AssertSettings();
+
+        // The settings before the update.
+        settings.UseTargetAreaFilter = true;
+        settings.TargetAreaDiameter = 3;
+        settings.DelayBetweenHits = TimeSpan.Zero;
+        settings.MinimumNumberOfHitsPerTarget = 1;
+        settings.MaximumNumberOfHitsPerTarget = 1;
+        settings.MaximumNumberOfHitsPerAttack = 0;
+        await new RuneWizardAreaSkillHitsUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        AssertSettings();
+
+        // Changed by an administrator: the update leaves them.
+        settings.TargetAreaDiameter = 5;
+        await new RuneWizardAreaSkillHitsUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        Assert.That(settings.TargetAreaDiameter, Is.EqualTo(5));
+
+        void AssertSettings()
+        {
+            Assert.That(settings.UseFrustumFilter, Is.False);
+            Assert.That(settings.UseTargetAreaFilter, Is.EqualTo(diameter > 0));
+            Assert.That(settings.TargetAreaDiameter, Is.EqualTo(diameter));
+            Assert.That(settings.MinimumNumberOfHitsPerTarget, Is.EqualTo(hitsPerTarget));
+            Assert.That(settings.MaximumNumberOfHitsPerTarget, Is.EqualTo(hitsPerTarget));
+            Assert.That(settings.MaximumNumberOfHitsPerAttack, Is.EqualTo(hitsPerAttack));
+        }
+    }
+
+    /// <summary>
     /// Tests that the classes of later seasons get their starting skills when they are created.
     /// </summary>
     /// <param name="classNumber">The number of the created class.</param>

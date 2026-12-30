@@ -495,6 +495,30 @@
   <data name="ForceWaveStrengSkillAction_Description" xml:space="preserve">
     <value>Verarbeitet die Fähigkeit Force Wave Strengthener des Dunklen Lords.</value>
   </data>
+  <data name="MagicArrowSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Magic Arrow</value>
+  </data>
+  <data name="MagicArrowSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Magic Arrow der Klasse Runenmagier. Sie schießt mehrere Pfeile nacheinander, und jeder trifft das Ziel und andere an derselben Stelle.</value>
+  </data>
+  <data name="MagicArrowStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Magic Arrow Strengthener</value>
+  </data>
+  <data name="MagicArrowStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Magic Arrow Strengthener der Klasse Runenmagier.</value>
+  </data>
+  <data name="MagicArrowMasterySkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Magic Arrow Mastery</value>
+  </data>
+  <data name="MagicArrowMasterySkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Magic Arrow Mastery der Klasse Runenmagier. Sie schießt einen Pfeil mehr, und jeder Pfeil trifft zweimal.</value>
+  </data>
+  <data name="PlasmaBallSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Plasma Ball</value>
+  </data>
+  <data name="PlasmaBallSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Plasma Ball der Klasse Runenmagier. Die Kugel entfernt sich langsam vom Anwender und trifft die nächsten Ziele um sich herum immer wieder.</value>
+  </data>
   <data name="NovaSkillStartPlugin_Name" xml:space="preserve">
     <value>Start der Fähigkeit Nova</value>
   </data>

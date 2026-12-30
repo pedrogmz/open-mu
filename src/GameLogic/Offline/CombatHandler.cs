@@ -701,6 +701,13 @@ public sealed class CombatHandler
     {
         var skill = skillEntry.Skill!;
 
+        // Bots don't use it, because their area skills must spare the players around them.
+        var performer = this.IsBot ? null : this._player.GameContext.PlugInManager.GetStrategy<short, IAreaSkillPerformer>(skill.Number);
+        if (performer?.CanPerform(this._player) is false)
+        {
+            return;
+        }
+
         if (isCombo)
         {
             await this._player.ForEachWorldObserverAsync<IShowSkillAnimationPlugIn>(
@@ -712,6 +719,12 @@ public sealed class CombatHandler
         await this._player.ForEachWorldObserverAsync<IShowAreaSkillAnimationPlugIn>(
             p => p.ShowAreaSkillAnimationAsync(this._player, skill, target.Position, rotationByte),
             includeThis: true).ConfigureAwait(false);
+
+        if (performer is not null)
+        {
+            await performer.PerformAsync(this._player, skillEntry, target.Position, rotationByte).ConfigureAwait(false);
+            return;
+        }
 
         var monstersInRange = this._player.CurrentMap?
             .GetAttackablesInRange(target.Position, skill.Range)

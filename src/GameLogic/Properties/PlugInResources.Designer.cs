@@ -6271,6 +6271,78 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Skill.
+        /// </summary>
+        public static string MagicArrowSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("MagicArrowSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the magic arrow skill of the rune wizard class. It shoots several arrows one after another, and each one hits the target and others at the same place.
+        /// </summary>
+        public static string MagicArrowSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("MagicArrowSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Strengthener Skill.
+        /// </summary>
+        public static string MagicArrowStrengthenerSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("MagicArrowStrengthenerSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the magic arrow strengthener skill of the rune wizard class.
+        /// </summary>
+        public static string MagicArrowStrengthenerSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("MagicArrowStrengthenerSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Mastery Skill.
+        /// </summary>
+        public static string MagicArrowMasterySkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("MagicArrowMasterySkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the magic arrow mastery skill of the rune wizard class. It shoots one more arrow, and each arrow hits twice.
+        /// </summary>
+        public static string MagicArrowMasterySkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("MagicArrowMasterySkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plasma Ball Skill.
+        /// </summary>
+        public static string PlasmaBallSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("PlasmaBallSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the plasma ball skill of the rune wizard class. The ball slowly moves away from the caster and strikes the nearest targets around it again and again.
+        /// </summary>
+        public static string PlasmaBallSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("PlasmaBallSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to NovaSkillStartPlugin.
         /// </summary>
         public static string NovaSkillStartPlugin_Name {

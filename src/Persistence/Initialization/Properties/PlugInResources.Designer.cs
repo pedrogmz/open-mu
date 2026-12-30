@@ -3141,6 +3141,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hits of the rune wizard skills.
+        /// </summary>
+        public static string RuneWizardAreaSkillHitsUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("RuneWizardAreaSkillHitsUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update changes Lightning Storm, Runic Spear with its strengthener and Rune Phrase to hit in the area and as often as in season 22. Skills whose area settings were changed are left as they are.
+        /// </summary>
+        public static string RuneWizardAreaSkillHitsUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("RuneWizardAreaSkillHitsUpdatePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add skills of grow lancer, rune wizard and illusion knight.
         /// </summary>
         public static string AddNewSeasonClassSkillsUpdatePlugIn_Name {

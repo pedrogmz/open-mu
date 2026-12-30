@@ -238,6 +238,29 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
         return Enumerable.Empty<IAttackable>();
     }
 
+    /// <summary>
+    /// Hits a target of a skill which directly hits its targets. It can be overridden by derived classes which hit in another way.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="target">The target.</param>
+    /// <param name="skillEntry">The skill entry.</param>
+    /// <param name="isCombo">If set to <c>true</c>, the hit completes a combo.</param>
+    /// <returns>The info about the first hit, if it's known, and whether the skill had success.</returns>
+    protected virtual async ValueTask<(HitInfo? HitInfo, bool Success)> HitTargetAsync(Player player, IAttackable target, SkillEntry skillEntry, bool isCombo)
+    {
+        var numberOfHits = skillEntry.Skill?.NumberOfHitsPerAttack ?? 1;
+        var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, 1, numberOfHits > 1 ? false : null).ConfigureAwait(false);
+        player.LastAttackedTarget.SetTarget(target);
+        var success = await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false);
+
+        for (int hit = 2; hit <= numberOfHits; hit++)
+        {
+            await target.AttackByAsync(player, skillEntry, isCombo, 1, hit == numberOfHits).ConfigureAwait(false);
+        }
+
+        return (hitInfo, success);
+    }
+
     private async ValueTask<(bool Success, Skill Skill, IAttackable Target)> ApplySkillAsync(Player player, IAttackable targetedTarget, SkillEntry skillEntry)
     {
         skillEntry.ThrowNotInitializedProperty(skillEntry.Skill is null, nameof(skillEntry.Skill));
@@ -262,14 +285,8 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             {
                 if (!target.IsAtSafezone() && !player.IsAtSafezone() && target != player)
                 {
-                    var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, 1, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
-                    player.LastAttackedTarget.SetTarget(target);
-                    success = await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false) || success;
-
-                    for (int hit = 2; hit <= skill.NumberOfHitsPerAttack; hit++)
-                    {
-                        await target.AttackByAsync(player, skillEntry, isCombo, 1, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
-                    }
+                    var (hitInfo, hitSuccess) = await this.HitTargetAsync(player, target, skillEntry, isCombo).ConfigureAwait(false);
+                    success = hitSuccess || success;
 
                     if (hitInfo is { SkillEntry.Skill: not null } && skillEntry != hitInfo.Value.SkillEntry)
                     {

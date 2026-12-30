@@ -59,11 +59,11 @@ internal partial class SkillsInitializer
         this.CreateSkill(SkillNumber.PlasmaBall, LocalizedString.FromResource(() => SkillNames.PlasmaBall), CharacterClasses.AllRuneWizards, DamageType.Wizardry, 40, 8, 35, 120, levelRequirement: 130, energyRequirement: 300, skillType: SkillType.AreaSkillAutomaticHits);
         this.AddAreaSkillSettings(SkillNumber.PlasmaBall, true, 1.5f, 1.5f, 8f, useDeferredHits: true, delayPerOneDistance: TimeSpan.FromMilliseconds(10));
         this.CreateSkill(SkillNumber.RunicSpear, LocalizedString.FromResource(() => SkillNames.RunicSpear), CharacterClasses.RuneSpellMasterAndGrandRuneMaster, DamageType.Wizardry, 20, 7, manaConsumption: 15, levelRequirement: 140, energyRequirement: 600, skillType: SkillType.AreaSkillAutomaticHits);
-        this.AddAreaSkillSettings(SkillNumber.RunicSpear, true, 1f, 1f, 7f);
+        this.AddRuneWizardAreaSkillSettings(SkillNumber.RunicSpear);
         this.CreateSkill(SkillNumber.LightningStorm, LocalizedString.FromResource(() => SkillNames.LightningStorm), CharacterClasses.GrandRuneMaster, DamageType.Wizardry, 300, 8, 7, 80, levelRequirement: 160, energyRequirement: 1080, skillType: SkillType.AreaSkillAutomaticHits);
-        this.AddAreaSkillSettings(SkillNumber.LightningStorm, false, default, default, default, targetAreaDiameter: 3, useTargetAreaFilter: true);
+        this.AddRuneWizardAreaSkillSettings(SkillNumber.LightningStorm);
         this.CreateSkill(SkillNumber.RunePhrase, LocalizedString.FromResource(() => SkillNames.RunePhrase), CharacterClasses.GrandRuneMaster, DamageType.Wizardry, 160, 7, 5, 70, levelRequirement: 160, energyRequirement: 1180, skillType: SkillType.AreaSkillAutomaticHits);
-        this.AddAreaSkillSettings(SkillNumber.RunePhrase, false, default, default, default, targetAreaDiameter: 3, useTargetAreaFilter: true);
+        this.AddRuneWizardAreaSkillSettings(SkillNumber.RunePhrase);
 
         // Illusion Knight
         this.CreateSkill(SkillNumber.ChargeSlash, LocalizedString.FromResource(() => SkillNames.ChargeSlash), CharacterClasses.AllIllusionKnights, DamageType.Physical, 80, 6, manaConsumption: 3, levelRequirement: 25, movesToTarget: true);
@@ -71,5 +71,11 @@ internal partial class SkillsInitializer
         this.AddAreaSkillSettings(SkillNumber.WindGlaive, true, 1.5f, 2f, 5f);
         this.CreateSkill(SkillNumber.BladeStorm, LocalizedString.FromResource(() => SkillNames.BladeStorm), CharacterClasses.IllusionMaster, DamageType.Physical, 220, 6, 10, 10, levelRequirement: 160, skillType: SkillType.AreaSkillAutomaticHits);
         this.AddAreaSkillSettings(SkillNumber.BladeStorm, false, default, default, default, targetAreaDiameter: 4, useTargetAreaFilter: true);
+    }
+
+    private void AddRuneWizardAreaSkillSettings(SkillNumber skillNumber)
+    {
+        this.AddAreaSkillSettings(skillNumber, false, default, default, default);
+        RuneWizardAreaSkills.Apply(skillNumber, this.GameConfiguration.Skills.First(s => s.Number == (short)skillNumber).AreaSkillSettings!);
     }
 }
