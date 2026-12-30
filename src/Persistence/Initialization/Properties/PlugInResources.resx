@@ -530,6 +530,12 @@
   <data name="AddCrescentMoonSlashForIllusionKnight_Description" xml:space="preserve">
     <value>Adds the crescent moon slash skill (active in castle siege) to a created illusion knight character.</value>
   </data>
+  <data name="IllusionAvatarUpdatePlugIn_Name" xml:space="preserve">
+    <value>Copy of the illusion avatar skill</value>
+  </data>
+  <data name="IllusionAvatarUpdatePlugIn_Description" xml:space="preserve">
+    <value>This update adds the monster of the Illusion Avatar skill and changes the skill to summon it, as in season 22. Skills whose settings were changed are left as they are.</value>
+  </data>
   <data name="IllusionKnightSkillHitsUpdatePlugIn_Name" xml:space="preserve">
     <value>Hits of the illusion knight skills</value>
   </data>

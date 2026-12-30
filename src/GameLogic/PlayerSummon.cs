@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic;
 
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.Pathfinding;
@@ -62,10 +63,45 @@ internal sealed class PlayerSummon
         area.MaximumHealthOverride = (int)monster.Attributes[Stats.MaximumHealth];
         area.MaximumHealthOverride += (int)(monster.Attributes[Stats.MaximumHealth] * this._player.Attributes?[Stats.SummonedMonsterHealthIncrease] ?? 0);
 
-        this.Current = (monster, intelligence);
-        monster.Initialize();
-        await gameMap.AddAsync(monster).ConfigureAwait(false);
-        monster.OnSpawn();
+        await this.SpawnAsync(monster, intelligence, gameMap).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Creates a summoned monster for the player, with its own intelligence, health and additional attributes.
+    /// </summary>
+    /// <param name="definition">The definition.</param>
+    /// <param name="intelligence">The intelligence.</param>
+    /// <param name="position">The position at which it appears.</param>
+    /// <param name="health">The maximum health.</param>
+    /// <param name="attributes">The values which are added to the attributes of the definition.</param>
+    /// <exception cref="InvalidOperationException">Can't add the player summon for a player which isn't spawned yet.</exception>
+    public async ValueTask CreateAsync(MonsterDefinition definition, SummonedMonsterIntelligence intelligence, Point position, int health, IEnumerable<(AttributeDefinition Attribute, float Value)> attributes)
+    {
+        if (this._player.CurrentMap is not { } gameMap)
+        {
+            throw new InvalidOperationException("Can't add a summon for a player which isn't spawned yet.");
+        }
+
+        var area = new MonsterSpawnArea
+        {
+            GameMap = gameMap.Definition,
+            MonsterDefinition = definition,
+            SpawnTrigger = SpawnTrigger.OnceAtEventStart,
+            Quantity = 1,
+            X1 = position.X,
+            X2 = position.X,
+            Y1 = position.Y,
+            Y2 = position.Y,
+            Direction = Direction.South,
+            MaximumHealthOverride = health,
+        };
+        var monster = new Monster(area, definition, gameMap, NullDropGenerator.Instance, intelligence, this._player.GameContext.PlugInManager, this._player.GameContext.PathFinderPool);
+        foreach (var (attribute, value) in attributes)
+        {
+            monster.Attributes.AddElement(new ConstantElement(value), attribute);
+        }
+
+        await this.SpawnAsync(monster, intelligence, gameMap).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -137,5 +173,13 @@ internal sealed class PlayerSummon
     public void RegisterHit(IAttacker attacker)
     {
         this.Current?.Intelligence.RegisterHit(attacker);
+    }
+
+    private async ValueTask SpawnAsync(Monster monster, INpcIntelligence intelligence, GameMap gameMap)
+    {
+        this.Current = (monster, intelligence);
+        monster.Initialize();
+        await gameMap.AddAsync(monster).ConfigureAwait(false);
+        monster.OnSpawn();
     }
 }

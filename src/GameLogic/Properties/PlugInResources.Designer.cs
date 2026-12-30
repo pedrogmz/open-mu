@@ -6271,6 +6271,60 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Illusion Avatar Skill.
+        /// </summary>
+        public static string IllusionAvatarSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionAvatarSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the illusion avatar skill of the illusion knight class. It puts a copy of the player on the aimed tile, which fights with the damage and the life of the player.
+        /// </summary>
+        public static string IllusionAvatarSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionAvatarSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Avatar Strengthener Skill.
+        /// </summary>
+        public static string IllusionAvatarStrengthenerSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionAvatarStrengthenerSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the illusion avatar strengthener master skill of the illusion knight class. The copy of the player attacks from farther away.
+        /// </summary>
+        public static string IllusionAvatarStrengthenerSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionAvatarStrengthenerSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion avatar attacks the target of its owner.
+        /// </summary>
+        public static string IllusionAvatarTargetPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionAvatarTargetPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy of an illusion knight attacks the target which its owner hit, unless it is a player.
+        /// </summary>
+        public static string IllusionAvatarTargetPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionAvatarTargetPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Charge Slash Skill.
         /// </summary>
         public static string ChargeSlashSkillPlugIn_Name {

@@ -49,14 +49,26 @@ public class ChargeSlashSkillPlugIn : TargetedSkillDefaultPlugin
     /// </remarks>
     internal static bool IsWithinFan(Point start, Point target, Point point)
     {
+        var (directionX, directionY) = GetDirection(start, target);
+        return IsWithinFan(new Point((byte)(target.X - directionX), (byte)(target.Y - directionY)), directionX, directionY, point);
+    }
+
+    /// <summary>
+    /// Determines whether the point is within the fan which starts at the specified point.
+    /// </summary>
+    /// <param name="fanStart">The start of the fan.</param>
+    /// <param name="directionX">The x part of the direction, from -1 to 1.</param>
+    /// <param name="directionY">The y part of the direction, from -1 to 1.</param>
+    /// <param name="point">The point to check.</param>
+    /// <returns><c>true</c>, if the point is within the fan; otherwise, <c>false</c>.</returns>
+    internal static bool IsWithinFan(Point fanStart, int directionX, int directionY, Point point)
+    {
         const double smallRadius = 2;
         const double bigRadius = 3;
 
-        var (directionX, directionY) = GetDirection(start, target);
-
         // The position of the point, seen from the start of the fan.
-        var x = point.X - target.X + directionX;
-        var y = point.Y - target.Y + directionY;
+        var x = point.X - fanStart.X;
+        var y = point.Y - fanStart.Y;
         if (IsWithin(0, 0, smallRadius))
         {
             return true;

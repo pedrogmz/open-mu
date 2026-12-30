@@ -15,6 +15,7 @@ using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 using MUnique.OpenMU.Persistence.Initialization.PlugIns.CharacterCreated;
 using MUnique.OpenMU.Persistence.Initialization.Skills;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
@@ -192,6 +193,38 @@ internal class NewSeasonClassSkillsDataTest
         skill.NumberOfHitsPerAttack = 1;
         await new IllusionKnightSkillHitsUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
         Assert.That(skill.NumberOfHitsPerAttack, Is.EqualTo(2));
+    }
+
+    /// <summary>
+    /// Tests that the Illusion Avatar skills summon the copy of the player, in a new database and after the update of an older one.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task IllusionAvatarSummonsItsMonsterAsync()
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        var skill = gameConfiguration.Skills.Single(s => s.Number == (short)SkillNumber.IllusionAvatar);
+        var masterSkill = gameConfiguration.Skills.Single(s => s.Number == (short)SkillNumber.IllusionAvatarStrengthener);
+        AssertConfiguration();
+
+        // The configuration before the update.
+        gameConfiguration.Monsters.Remove(gameConfiguration.Monsters.Single(m => m.Number == IllusionAvatar.MonsterNumber));
+        skill.SkillType = SkillType.DirectHit;
+        masterSkill.SkillType = SkillType.DirectHit;
+        masterSkill.MasterDefinition!.ValueFormula = SkillsInitializer.Formula883;
+        await new IllusionAvatarUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        AssertConfiguration();
+
+        void AssertConfiguration()
+        {
+            Assert.That(skill.SkillType, Is.EqualTo(SkillType.SummonMonster));
+            Assert.That(masterSkill.SkillType, Is.EqualTo(SkillType.SummonMonster));
+            Assert.That(masterSkill.MasterDefinition!.ValueFormula, Is.EqualTo("level / 10"));
+            var monster = gameConfiguration.Monsters.Single(m => m.Number == IllusionAvatar.MonsterNumber);
+            Assert.That(monster.AttackRange, Is.EqualTo(6));
+            Assert.That(monster.AttackSkill?.Number, Is.EqualTo((short)SkillNumber.ChargeSlash));
+        }
     }
 
     /// <summary>

@@ -495,6 +495,24 @@
   <data name="ForceWaveStrengSkillAction_Description" xml:space="preserve">
     <value>Verarbeitet die Fähigkeit Force Wave Strengthener des Dunklen Lords.</value>
   </data>
+  <data name="IllusionAvatarSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Illusion Avatar</value>
+  </data>
+  <data name="IllusionAvatarSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Illusion Avatar der Klasse Illusionsritter. Sie stellt eine Kopie des Spielers auf das anvisierte Feld, die mit dem Schaden und dem Leben des Spielers kämpft.</value>
+  </data>
+  <data name="IllusionAvatarStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Illusion Avatar Strengthener</value>
+  </data>
+  <data name="IllusionAvatarStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Meisterfähigkeit Illusion Avatar Strengthener der Klasse Illusionsritter. Die Kopie des Spielers greift aus größerer Entfernung an.</value>
+  </data>
+  <data name="IllusionAvatarTargetPlugIn_Name" xml:space="preserve">
+    <value>Illusion Avatar greift das Ziel seines Besitzers an</value>
+  </data>
+  <data name="IllusionAvatarTargetPlugIn_Description" xml:space="preserve">
+    <value>Die Kopie eines Illusionsritters greift das Ziel an, das ihr Besitzer getroffen hat, außer es ist ein Spieler.</value>
+  </data>
   <data name="ChargeSlashSkillPlugIn_Name" xml:space="preserve">
     <value>Fähigkeit Charge Slash</value>
   </data>

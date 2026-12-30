@@ -3141,6 +3141,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy of the illusion avatar skill.
+        /// </summary>
+        public static string IllusionAvatarUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionAvatarUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the monster of the Illusion Avatar skill and changes the skill to summon it, as in season 22. Skills whose settings were changed are left as they are.
+        /// </summary>
+        public static string IllusionAvatarUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionAvatarUpdatePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hits of the illusion knight skills.
         /// </summary>
         public static string IllusionKnightSkillHitsUpdatePlugIn_Name {
