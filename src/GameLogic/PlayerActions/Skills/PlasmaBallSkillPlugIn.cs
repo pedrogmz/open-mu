@@ -25,6 +25,12 @@ public class PlasmaBallSkillPlugIn : IAreaSkillPerformer, ISupportCustomConfigur
     /// </summary>
     private const double RotationToAxisDegrees = 90;
 
+    /// <summary>
+    /// How much earlier than the cooldown's end a cast is accepted. The game client counts the same cooldown from its own cast on,
+    /// so the next one can arrive a bit early.
+    /// </summary>
+    private static readonly TimeSpan CooldownTolerance = TimeSpan.FromMilliseconds(300);
+
     private readonly ConditionalWeakTable<Player, StrongBox<DateTime>> _nextCast = new();
 
     /// <inheritdoc />
@@ -39,7 +45,7 @@ public class PlasmaBallSkillPlugIn : IAreaSkillPerformer, ISupportCustomConfigur
     /// <inheritdoc />
     public bool CanPerform(Player player)
     {
-        return !this._nextCast.TryGetValue(player, out var nextCast) || nextCast.Value <= DateTime.UtcNow;
+        return !this._nextCast.TryGetValue(player, out var nextCast) || nextCast.Value - CooldownTolerance <= DateTime.UtcNow;
     }
 
     /// <inheritdoc />
