@@ -27,17 +27,25 @@ internal class AreaSkillShownTargetsTest
     private const short Oversting = 293;
     private const short WildBreath = 294;
     private const short BrecheStrengthener = 547;
+    private const short LightningStorm = 285;
+    private const short RunicSpear = 295;
+    private const short RunePhrase = 296;
+    private const short RunicSpearStrengthener = 561;
     private const int MonsterHealth = 10_000_000;
     private static readonly Point PlayerPosition = new(100, 100);
 
     /// <summary>
-    /// Tests that Breche, its strengthener, Oversting and Wild Breath show all of their targets at once, the nearest ones first.
+    /// Tests that the skills with an effect at each target show all of their targets at once, the nearest ones first.
     /// </summary>
     /// <param name="skillNumber">The number of the skill.</param>
     [TestCase(Breche)]
     [TestCase(Oversting)]
     [TestCase(WildBreath)]
     [TestCase(BrecheStrengthener)]
+    [TestCase(LightningStorm)]
+    [TestCase(RunicSpear)]
+    [TestCase(RunePhrase)]
+    [TestCase(RunicSpearStrengthener)]
     public async Task ShowsAllTargetsOnceAsync(short skillNumber)
     {
         var (player, monsters) = await CreateFightAsync(3).ConfigureAwait(false);
