@@ -41,10 +41,11 @@ public class AreaSkillAttackAction
 
     /// <summary>
     /// The skills whose effect the game client shows at every target: Breche, its strengthener, Oversting and Wild Breath of the Grow Lancer;
-    /// Lightning Storm, Runic Spear, its strengthener and Rune Phrase of the Rune Wizard.
+    /// Lightning Storm, Runic Spear, its strengthener and Rune Phrase of the Rune Wizard;
+    /// Charge Slash, Wind Glaive, their strengtheners and masteries and Blade Storm of the Illusion Knight.
     /// The area skill animation doesn't include the targets, so they're sent separately.
     /// </summary>
-    private static readonly HashSet<short> SkillsShownAtTargets = [279, 285, 293, 294, 295, 296, 547, 561];
+    private static readonly HashSet<short> SkillsShownAtTargets = [279, 285, 288, 289, 290, 293, 294, 295, 296, 547, 561, 574, 575, 576, 577];
 
     /// <summary>
     /// Performs the skill by the player at the specified area. Additionally, to the target area, a target object can be specified.
@@ -99,6 +100,13 @@ public class AreaSkillAttackAction
             await this.PerformAutomaticHitsAsync(player, extraTargetId, targetAreaCenter, skillEntry, skill, rotation).ConfigureAwait(false);
         }
     }
+
+    /// <summary>
+    /// Determines whether the game client shows an effect of the skill at every target, so that they have to be sent to it.
+    /// </summary>
+    /// <param name="skill">The skill.</param>
+    /// <returns><c>true</c>, if the targets of the skill have to be shown; otherwise, <c>false</c>.</returns>
+    internal static bool IsShownAtTargets(Skill skill) => SkillsShownAtTargets.Contains(skill.Number);
 
     /// <summary>
     /// Shows the targets of the attack to all observers, before the hits are applied. The nearest ones come first, as the effect
@@ -233,7 +241,7 @@ public class AreaSkillAttackAction
 
         IAttackable? extraTarget = null;
         var targets = LimitTargets(AreaSkillTargetSelector.GetTargets(player, targetAreaCenter, skill, effectiveRotation, extraTargetId), skill.AreaSkillSettings);
-        if (SkillsShownAtTargets.Contains(skill.Number))
+        if (IsShownAtTargets(skill))
         {
             var allTargets = targets.ToList();
             await ShowTargetsAsync(player, skill, allTargets).ConfigureAwait(false);

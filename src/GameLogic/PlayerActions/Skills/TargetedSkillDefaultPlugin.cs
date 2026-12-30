@@ -279,6 +279,12 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             isCombo = await comboState.RegisterSkillAsync(skill).ConfigureAwait(false);
         }
 
+        if (this.IsDirectHitSkill(skill) && AreaSkillAttackAction.IsShownAtTargets(skill))
+        {
+            var shownTargets = targets.Where(target => target != player && !target.IsAtSafezone()).ToList();
+            await AreaSkillAttackAction.ShowTargetsAsync(player, skill, player.IsAtSafezone() ? [] : shownTargets).ConfigureAwait(false);
+        }
+
         foreach (var target in targets)
         {
             if (this.IsDirectHitSkill(skill))
