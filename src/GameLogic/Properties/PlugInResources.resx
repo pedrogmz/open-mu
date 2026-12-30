@@ -531,6 +531,30 @@
   <data name="ForceWaveStrengSkillAction_Description" xml:space="preserve">
     <value>Handles the force wave strengthener skill of the dark lord.</value>
   </data>
+  <data name="MagicArrowSkillPlugIn_Name" xml:space="preserve">
+    <value>Magic Arrow Skill</value>
+  </data>
+  <data name="MagicArrowSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the magic arrow skill of the rune wizard class. It shoots several arrows one after another, and each one hits the target and others at the same place.</value>
+  </data>
+  <data name="MagicArrowStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Magic Arrow Strengthener Skill</value>
+  </data>
+  <data name="MagicArrowStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the magic arrow strengthener skill of the rune wizard class.</value>
+  </data>
+  <data name="MagicArrowMasterySkillPlugIn_Name" xml:space="preserve">
+    <value>Magic Arrow Mastery Skill</value>
+  </data>
+  <data name="MagicArrowMasterySkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the magic arrow mastery skill of the rune wizard class. It shoots one more arrow, and each arrow hits twice.</value>
+  </data>
+  <data name="PlasmaBallSkillPlugIn_Name" xml:space="preserve">
+    <value>Plasma Ball Skill</value>
+  </data>
+  <data name="PlasmaBallSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the plasma ball skill of the rune wizard class. The ball slowly moves away from the caster and strikes the nearest targets around it again and again.</value>
+  </data>
   <data name="NovaSkillStartPlugin_Name" xml:space="preserve">
     <value>NovaSkillStartPlugin</value>
   </data>
