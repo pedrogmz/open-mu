@@ -218,8 +218,8 @@ internal partial class SkillsInitializer
         this.CreateSkill(SkillNumber.HasteMastery, LocalizedString.FromResource(() => SkillNames.HasteMastery), CharacterClasses.GrandRuneMaster, abilityConsumption: 50, levelRequirement: 400, cooldownMinutes: 2);
 
         // Illusion Master
-        this.CreateSkill(SkillNumber.ChargeSlashStrengthener, LocalizedString.FromResource(() => SkillNames.ChargeSlashStrengthener), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25);
-        this.CreateSkill(SkillNumber.ChargeSlashMastery, LocalizedString.FromResource(() => SkillNames.ChargeSlashMastery), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25);
+        this.CreateSkill(SkillNumber.ChargeSlashStrengthener, LocalizedString.FromResource(() => SkillNames.ChargeSlashStrengthener), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25, hitsPerAttack: IllusionKnightSkillHits.ChargeSlashHits);
+        this.CreateSkill(SkillNumber.ChargeSlashMastery, LocalizedString.FromResource(() => SkillNames.ChargeSlashMastery), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25, hitsPerAttack: IllusionKnightSkillHits.ChargeSlashHits);
         this.CreateSkill(SkillNumber.WindGlaiveStrengthener, LocalizedString.FromResource(() => SkillNames.WindGlaiveStrengthener), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 5, manaConsumption: 6, levelRequirement: 45);
         this.CreateSkill(SkillNumber.WindGlaiveMastery, LocalizedString.FromResource(() => SkillNames.WindGlaiveMastery), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 5, manaConsumption: 6, levelRequirement: 45);
         this.CreateSkill(SkillNumber.IllusionBladeStrengthener, LocalizedString.FromResource(() => SkillNames.IllusionBladeStrengthener), CharacterClasses.IllusionMaster, manaConsumption: 40, levelRequirement: 25);

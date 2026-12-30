@@ -6271,6 +6271,60 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Skill.
+        /// </summary>
+        public static string ChargeSlashSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ChargeSlashSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the charge slash skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.
+        /// </summary>
+        public static string ChargeSlashSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ChargeSlashSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Strengthener Skill.
+        /// </summary>
+        public static string ChargeSlashStrengthenerSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ChargeSlashStrengthenerSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the charge slash strengthener skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.
+        /// </summary>
+        public static string ChargeSlashStrengthenerSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ChargeSlashStrengthenerSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Mastery Skill.
+        /// </summary>
+        public static string ChargeSlashMasterySkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ChargeSlashMasterySkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the charge slash mastery skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.
+        /// </summary>
+        public static string ChargeSlashMasterySkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ChargeSlashMasterySkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Magic Arrow Skill.
         /// </summary>
         public static string MagicArrowSkillPlugIn_Name {

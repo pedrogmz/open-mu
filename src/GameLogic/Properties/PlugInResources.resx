@@ -531,6 +531,24 @@
   <data name="ForceWaveStrengSkillAction_Description" xml:space="preserve">
     <value>Handles the force wave strengthener skill of the dark lord.</value>
   </data>
+  <data name="ChargeSlashSkillPlugIn_Name" xml:space="preserve">
+    <value>Charge Slash Skill</value>
+  </data>
+  <data name="ChargeSlashSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the charge slash skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Charge Slash Strengthener Skill</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the charge slash strengthener skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Name" xml:space="preserve">
+    <value>Charge Slash Mastery Skill</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the charge slash mastery skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.</value>
+  </data>
   <data name="MagicArrowSkillPlugIn_Name" xml:space="preserve">
     <value>Magic Arrow Skill</value>
   </data>

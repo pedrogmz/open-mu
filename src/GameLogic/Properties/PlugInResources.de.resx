@@ -495,6 +495,24 @@
   <data name="ForceWaveStrengSkillAction_Description" xml:space="preserve">
     <value>Verarbeitet die Fähigkeit Force Wave Strengthener des Dunklen Lords.</value>
   </data>
+  <data name="ChargeSlashSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Charge Slash</value>
+  </data>
+  <data name="ChargeSlashSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Charge Slash der Klasse Illusionsritter. Sie stürmt zum Ziel und trifft bis zu acht Ziele in einem Fächer.</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Charge Slash Strengthener</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Charge Slash Strengthener der Klasse Illusionsritter. Sie stürmt zum Ziel und trifft bis zu acht Ziele in einem Fächer.</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Charge Slash Mastery</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Charge Slash Mastery der Klasse Illusionsritter. Sie stürmt zum Ziel und trifft bis zu acht Ziele in einem Fächer.</value>
+  </data>
   <data name="MagicArrowSkillPlugIn_Name" xml:space="preserve">
     <value>Fähigkeit Magic Arrow</value>
   </data>

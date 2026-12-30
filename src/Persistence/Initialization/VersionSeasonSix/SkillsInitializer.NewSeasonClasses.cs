@@ -66,16 +66,22 @@ internal partial class SkillsInitializer
         this.AddRuneWizardAreaSkillSettings(SkillNumber.RunePhrase);
 
         // Illusion Knight
-        this.CreateSkill(SkillNumber.ChargeSlash, LocalizedString.FromResource(() => SkillNames.ChargeSlash), CharacterClasses.AllIllusionKnights, DamageType.Physical, 80, 6, manaConsumption: 3, levelRequirement: 25, movesToTarget: true);
+        this.CreateSkill(SkillNumber.ChargeSlash, LocalizedString.FromResource(() => SkillNames.ChargeSlash), CharacterClasses.AllIllusionKnights, DamageType.Physical, 80, 6, manaConsumption: 3, levelRequirement: 25, movesToTarget: true, hitsPerAttack: IllusionKnightSkillHits.ChargeSlashHits);
         this.CreateSkill(SkillNumber.WindGlaive, LocalizedString.FromResource(() => SkillNames.WindGlaive), CharacterClasses.AllIllusionKnights, DamageType.Physical, 150, 5, manaConsumption: 6, levelRequirement: 45, skillType: SkillType.AreaSkillAutomaticHits);
-        this.AddAreaSkillSettings(SkillNumber.WindGlaive, true, 1.5f, 2f, 5f);
+        this.AddIllusionKnightAreaSkillSettings(SkillNumber.WindGlaive);
         this.CreateSkill(SkillNumber.BladeStorm, LocalizedString.FromResource(() => SkillNames.BladeStorm), CharacterClasses.IllusionMaster, DamageType.Physical, 220, 6, 10, 10, levelRequirement: 160, skillType: SkillType.AreaSkillAutomaticHits);
-        this.AddAreaSkillSettings(SkillNumber.BladeStorm, false, default, default, default, targetAreaDiameter: 4, useTargetAreaFilter: true);
+        this.AddIllusionKnightAreaSkillSettings(SkillNumber.BladeStorm);
     }
 
     private void AddRuneWizardAreaSkillSettings(SkillNumber skillNumber)
     {
         this.AddAreaSkillSettings(skillNumber, false, default, default, default);
         RuneWizardAreaSkills.Apply(skillNumber, this.GameConfiguration.Skills.First(s => s.Number == (short)skillNumber).AreaSkillSettings!);
+    }
+
+    private void AddIllusionKnightAreaSkillSettings(SkillNumber skillNumber)
+    {
+        this.AddAreaSkillSettings(skillNumber, false, default, default, default);
+        IllusionKnightSkillHits.Apply(skillNumber, this.GameConfiguration.Skills.First(s => s.Number == (short)skillNumber).AreaSkillSettings!);
     }
 }

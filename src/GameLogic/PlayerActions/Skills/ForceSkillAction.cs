@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Skills;
 
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -53,7 +54,7 @@ public class ForceSkillAction : TargetedSkillDefaultPlugin
     }
 
     /// <inheritdoc/>
-    protected override IEnumerable<IAttackable> DetermineTargets(Player player, IAttackable targetedTarget, Skill skill)
+    protected override IEnumerable<IAttackable> DetermineTargets(Player player, IAttackable targetedTarget, Skill skill, Point startPosition)
     {
         if (skill.Number != ForceWaveSkillId && skill.Number != ForceWaveStrengSkillId)
         {
