@@ -13,4 +13,10 @@ public class PlayerKillPenaltyExemptionArgs
     /// Gets or sets a value indicating whether the attacks and kills are exempted from the player killer penalty.
     /// </summary>
     public bool IsExempted { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the defender can be hit by the area skills of the attacker,
+    /// like the enemy in a guild war.
+    /// </summary>
+    public bool IsAreaSkillTarget { get; set; }
 }

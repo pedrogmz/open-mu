@@ -179,7 +179,7 @@ public class NovaSkillStartPlugin : TargetedSkillPluginBase
                 return true;
             }
 
-            if (player.IsGuildWarEnemy(attackable))
+            if (player.IsAreaSkillEnemy(attackable))
             {
                 return true;
             }

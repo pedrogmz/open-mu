@@ -1399,4 +1399,55 @@ Extensões de inventário: {18}</value>
   <data name="CastleSiegeInProgress" xml:space="preserve">
     <value>Castle Siege está em andamento.</value>
   </data>
+  <data name="KingOfMuNotActive" xml:space="preserve">
+    <value>O evento Rei do MU não está ativo.</value>
+  </data>
+  <data name="KingOfMuNotAtThroneFormat" xml:space="preserve">
+    <value>Você precisa estar no trono para tomá-lo ({0}, {1}).</value>
+  </data>
+  <data name="KingOfMuGuildMasterOnly" xml:space="preserve">
+    <value>Somente os líderes de uma guild podem tomar o trono.</value>
+  </data>
+  <data name="KingOfMuThroneOccupiedFormat" xml:space="preserve">
+    <value>{0} ({1}) ocupa o trono. Derrote o rei primeiro!</value>
+  </data>
+  <data name="KingOfMuNotEnoughMembersFormat" xml:space="preserve">
+    <value>Pelo menos {0} membros da sua guild precisam estar online neste servidor.</value>
+  </data>
+  <data name="KingOfMuThroneNotFree" xml:space="preserve">
+    <value>O trono não está mais livre.</value>
+  </data>
+  <data name="KingOfMuThroneTakenFormat" xml:space="preserve">
+    <value>[Rei do MU] {0} tomou o trono para a guild {1}!</value>
+  </data>
+  <data name="KingOfMuThroneLostFormat" xml:space="preserve">
+    <value>{0} perdeu o trono. Tome-o com /rey!</value>
+  </data>
+  <data name="KingOfMuStartsInMinutesFormat" xml:space="preserve">
+    <value>[Rei do MU] A batalha pelo trono de Devias começa em {0} minuto(s)!</value>
+  </data>
+  <data name="KingOfMuStartsInOneMinute" xml:space="preserve">
+    <value>[Rei do MU] A batalha pelo trono começa em 1 minuto!</value>
+  </data>
+  <data name="KingOfMuStarted" xml:space="preserve">
+    <value>[Rei do MU] A batalha começou! Guild masters, tomem o trono com /rey!</value>
+  </data>
+  <data name="KingOfMuEndsInOneMinuteFormat" xml:space="preserve">
+    <value>[Rei do MU] Falta 1 minuto! A guild {0} está na frente.</value>
+  </data>
+  <data name="KingOfMuNoWinner" xml:space="preserve">
+    <value>[Rei do MU] A batalha terminou. Ninguém ocupou o trono.</value>
+  </data>
+  <data name="KingOfMuWinnerFormat" xml:space="preserve">
+    <value>[Rei do MU] A guild {0} venceu! Ocupou o trono por {1}.</value>
+  </data>
+  <data name="KingOfMuTopKingFormat" xml:space="preserve">
+    <value>[Rei do MU] {0}. {1} ({2}): {3}</value>
+  </data>
+  <data name="KingOfMuRewardFormat" xml:space="preserve">
+    <value>Prêmio do Rei do MU: {0} {1}.</value>
+  </data>
+  <data name="KingOfMuNotEnoughParticipationFormat" xml:space="preserve">
+    <value>Sua guild venceu, mas você precisa de pelo menos {0} perto do trono para receber o prêmio.</value>
+  </data>
 </root>

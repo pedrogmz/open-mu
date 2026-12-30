@@ -53,6 +53,31 @@ public static class CashShopCoinExtensions
     }
 
     /// <summary>
+    /// Adds coins to the balance of the account of a player on this game server.
+    /// </summary>
+    /// <remarks>
+    /// The game server owns the balance of its players, so it's changed directly instead of by a coin grant.
+    /// </remarks>
+    /// <param name="player">The player.</param>
+    /// <param name="coinType">The coin type.</param>
+    /// <param name="amount">The amount.</param>
+    /// <returns><c>true</c>, if the coins were added; <c>false</c>, if the player has no account or the amount isn't positive.</returns>
+    public static async ValueTask<bool> TryAddCashShopCoinsAsync(this Player player, CashShopCoinType coinType, int amount)
+    {
+        if (amount <= 0 || player.Account is not { } account)
+        {
+            return false;
+        }
+
+        await player.RunPersistenceExclusiveAsync(() =>
+        {
+            account.SetCashShopCoins(coinType, (int)Math.Min((long)account.GetCashShopCoins(coinType) + amount, int.MaxValue));
+            return ValueTask.CompletedTask;
+        }).ConfigureAwait(false);
+        return true;
+    }
+
+    /// <summary>
     /// Applies the pending coin grants to the balances of the account of the player,
     /// and marks them as applied in the same save.
     /// </summary>
