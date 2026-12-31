@@ -2443,4 +2443,91 @@
   <data name="ItemRarityConfiguration_BountyVictimCooldown_Name" xml:space="preserve">
     <value>赏金猎人：每个目标的冷却时间</value>
   </data>
+  <data name="OxQuizStartPlugIn_Name" xml:space="preserve">
+    <value>OX活动</value>
+  </data>
+  <data name="OxQuizStartPlugIn_Description" xml:space="preserve">
+    <value>在设定的时间开始OX活动：玩家通过站在O或X上回答问题。题目和奖励可以配置。</value>
+  </data>
+  <data name="OxQuizContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>OX活动规则</value>
+  </data>
+  <data name="OxQuizContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>创建OX活动的比赛。没有它，活动无法进行。</value>
+  </data>
+  <data name="OxQuizRegistrationPlugIn_Name" xml:space="preserve">
+    <value>OX活动：报名</value>
+  </data>
+  <data name="OxQuizRegistrationPlugIn_Description" xml:space="preserve">
+    <value>由守卫为玩家报名OX活动。报名未开放时，守卫会告知下一场的时间。</value>
+  </data>
+  <data name="StartOxQuizEventChatCommandPlugIn_Name" xml:space="preserve">
+    <value>聊天命令 /startox</value>
+  </data>
+  <data name="StartOxQuizEventChatCommandPlugIn_Description" xml:space="preserve">
+    <value>处理聊天命令“/startox”。尽快开始OX活动。</value>
+  </data>
+  <data name="OxQuizStartConfiguration_AnswerTime_Name" xml:space="preserve">
+    <value>答题时间</value>
+  </data>
+  <data name="OxQuizStartConfiguration_AnswerTime_Description" xml:space="preserve">
+    <value>显示题目后，玩家走到答案区域的时间。</value>
+  </data>
+  <data name="OxQuizStartConfiguration_ResultTime_Name" xml:space="preserve">
+    <value>题目间隔时间</value>
+  </data>
+  <data name="OxQuizStartConfiguration_ResultTime_Description" xml:space="preserve">
+    <value>显示答案到下一题之间的时间。</value>
+  </data>
+  <data name="OxQuizStartConfiguration_MaximumQuestions_Name" xml:space="preserve">
+    <value>最多题目数</value>
+  </data>
+  <data name="OxQuizStartConfiguration_MaximumQuestions_Description" xml:space="preserve">
+    <value>达到该题目数后活动结束，所有剩余玩家获胜。</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Rewards_Name" xml:space="preserve">
+    <value>奖励</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Rewards_Description" xml:space="preserve">
+    <value>无论有多少获胜者，每位获胜者都会获得列表中的全部奖励。</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Questions_Name" xml:space="preserve">
+    <value>题目</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Questions_Description" xml:space="preserve">
+    <value>题目以随机顺序出现。所有题目都问过之前不会重复。</value>
+  </data>
+  <data name="OxQuizReward_Item_Name" xml:space="preserve">
+    <value>物品</value>
+  </data>
+  <data name="OxQuizReward_Item_Description" xml:space="preserve">
+    <value>获胜者获得的物品。留空则改为给予货币。</value>
+  </data>
+  <data name="OxQuizReward_ItemLevel_Name" xml:space="preserve">
+    <value>物品等级</value>
+  </data>
+  <data name="OxQuizReward_CoinType_Name" xml:space="preserve">
+    <value>货币</value>
+  </data>
+  <data name="OxQuizReward_CoinType_Description" xml:space="preserve">
+    <value>未选择物品时，获胜者获得的商城货币。</value>
+  </data>
+  <data name="OxQuizReward_Amount_Name" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="OxQuizReward_Amount_Description" xml:space="preserve">
+    <value>货币或物品的数量。</value>
+  </data>
+  <data name="OxQuizQuestion_Text_Name" xml:space="preserve">
+    <value>说法</value>
+  </data>
+  <data name="OxQuizQuestion_Text_Description" xml:space="preserve">
+    <value>玩家需要判断的说法。最多120个字符，以便在屏幕上完整显示。</value>
+  </data>
+  <data name="OxQuizQuestion_IsTrue_Name" xml:space="preserve">
+    <value>正确（O）</value>
+  </data>
+  <data name="OxQuizQuestion_IsTrue_Description" xml:space="preserve">
+    <value>勾选表示说法正确，O为正确答案；否则为X。</value>
+  </data>
 </root>

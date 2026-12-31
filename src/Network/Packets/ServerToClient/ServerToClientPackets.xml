@@ -13824,6 +13824,148 @@
       </Fields>
     </Packet>
     <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>1F</SubCode>
+      <Name>OxQuizRegistrationExtended</Name>
+      <Length>16</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player talked to the guard who registers the players for the OX event, while the registration is open.</SentWhen>
+      <CausedReaction>The client shows the window with the rules of the event and a button to participate. The button sends the OxQuizEnterRequest.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>RemainingSeconds</Name>
+          <Description>The seconds until the registration closes.</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>PlayerCount</Name>
+          <Description>The number of players which are already registered.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>MinimumPlayerCount</Name>
+          <Description>The number of players which are required to start the event.</Description>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>MaximumPlayerCount</Name>
+          <Description>The maximum number of players.</Description>
+        </Field>
+        <Field>
+          <Index>12</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>MinimumLevel</Name>
+          <Description>The minimum level of the character.</Description>
+        </Field>
+        <Field>
+          <Index>14</Index>
+          <Type>Byte</Type>
+          <Name>QuestionCount</Name>
+          <Description>The maximum number of questions.</Description>
+        </Field>
+        <Field>
+          <Index>15</Index>
+          <Type>Byte</Type>
+          <Name>AnswerSeconds</Name>
+          <Description>The seconds which the players have to answer a question.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>21</SubCode>
+      <Name>OxQuizStateExtended</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The state of the OX event changed, e.g. because of a new question, or the player entered the map of the running event.</SentWhen>
+      <CausedReaction>The client shows the question, its answer, the remaining time and the number of remaining players. The remaining time is counted down by the client.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Enum</Type>
+          <TypeName>OxQuizPhase</TypeName>
+          <Name>Phase</Name>
+          <Description>The current phase of the event.</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Byte</Type>
+          <Name>Round</Name>
+          <Description>The number of the current question, starting at 1. It is 0 before the first question.</Description>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>Byte</Type>
+          <Name>RoundCount</Name>
+          <Description>The maximum number of questions.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>Boolean</Type>
+          <Name>IsContestant</Name>
+          <Description>If it is set, the player is still in the game. Otherwise, the player only watches.</Description>
+        </Field>
+        <Field>
+          <Index>9</Index>
+          <Type>Boolean</Type>
+          <Name>IsAnswerTrue</Name>
+          <Description>If it is set, the statement is true and O is the right field. It is only valid in the answer phase.</Description>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>RemainingPlayers</Name>
+          <Description>The number of players which are still in the game. In the ended phase, it is the number of winners.</Description>
+        </Field>
+        <Field>
+          <Index>12</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>RemainingSeconds</Name>
+          <Description>The remaining seconds of the phase.</Description>
+        </Field>
+        <Field>
+          <Index>14</Index>
+          <Type>String</Type>
+          <Name>Question</Name>
+          <Description>The statement which the players have to judge, in the language of the player. It is empty when no question is active.</Description>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>OxQuizPhase</Name>
+          <Description>The phase of the OX event.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Starting</Name>
+              <Description>The gate of the board is closed and the first question is about to come.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Question</Name>
+              <Description>A question is shown and the players choose their field.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Answer</Name>
+              <Description>The answer of the question is shown.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Ended</Name>
+              <Description>The event ended.</Description>
+              <Value>3</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+      </Enums>
+    </Packet>
+    <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
       <Code>F5</Code>
       <SubCode>07</SubCode>

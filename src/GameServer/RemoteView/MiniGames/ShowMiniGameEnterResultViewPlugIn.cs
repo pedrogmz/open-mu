@@ -59,6 +59,9 @@ public class ShowMiniGameEnterResultViewPlugIn : IShowMiniGameEnterResultPlugIn
             case MiniGameType.Kanturu:
                 await this._player.Connection.SendKanturuEnterResultAsync(enterResult.ToKanturuEnterResult()).ConfigureAwait(false);
                 break;
+            case MiniGameType.OxQuiz:
+                // The reason of a refusal was already shown by the guard who registers the players.
+                break;
             case MiniGameType.Undefined:
                 throw new ArgumentException("undefined game type", nameof(miniGameType));
             default:

@@ -3313,5 +3313,11 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized AddEquipmentJewelsUpdatePlugIn_Description text.</summary>
         public static string AddEquipmentJewelsUpdatePlugIn_Description => ResourceManager.GetString("AddEquipmentJewelsUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddOxQuizUpdatePlugIn_Name text.</summary>
+        public static string AddOxQuizUpdatePlugIn_Name => ResourceManager.GetString("AddOxQuizUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddOxQuizUpdatePlugIn_Description text.</summary>
+        public static string AddOxQuizUpdatePlugIn_Description => ResourceManager.GetString("AddOxQuizUpdatePlugIn_Description", resourceCulture)!;
     }
 }

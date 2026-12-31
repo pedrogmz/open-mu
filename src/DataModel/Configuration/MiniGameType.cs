@@ -48,4 +48,9 @@ public enum MiniGameType
     /// The imperial guardian event (fortress of the imperial guardian).
     /// </summary>
     ImperialGuardian,
+
+    /// <summary>
+    /// The OX event, a quiz in which the players answer by standing on one of two fields.
+    /// </summary>
+    OxQuiz,
 }

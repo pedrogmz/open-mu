@@ -612,4 +612,10 @@
   <data name="AddEquipmentJewelsUpdatePlugIn_Description" xml:space="preserve">
     <value>此更新添加幸运、卓越、镶嵌、等级、神秘、重生和净化宝石，以及稀有属性。宝石不会加入任何掉落。</value>
   </data>
+  <data name="AddOxQuizUpdatePlugIn_Name" xml:space="preserve">
+    <value>添加OX活动</value>
+  </data>
+  <data name="AddOxQuizUpdatePlugIn_Description" xml:space="preserve">
+    <value>此更新添加OX活动的定义、罗兰和竞技场的守卫，以及竞技场地形中的角斗场。</value>
+  </data>
 </root>

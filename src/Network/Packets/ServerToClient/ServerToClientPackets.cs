@@ -37422,6 +37422,328 @@ public readonly struct DevilSquareStateExtended
 
 
 /// <summary>
+/// Is sent by the server when: The player talked to the guard who registers the players for the OX event, while the registration is open.
+/// Causes reaction on client side: The client shows the window with the rules of the event and a button to participate. The button sends the OxQuizEnterRequest.
+/// </summary>
+public readonly struct OxQuizRegistrationExtended
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OxQuizRegistrationExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public OxQuizRegistrationExtended(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OxQuizRegistrationExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private OxQuizRegistrationExtended(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF5;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x1F;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 16;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the seconds until the registration closes.
+    /// </summary>
+    public ushort RemainingSeconds
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[4..]);
+        set => WriteUInt16LittleEndian(this._data.Span[4..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the number of players which are already registered.
+    /// </summary>
+    public ushort PlayerCount
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[6..]);
+        set => WriteUInt16LittleEndian(this._data.Span[6..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the number of players which are required to start the event.
+    /// </summary>
+    public ushort MinimumPlayerCount
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[8..]);
+        set => WriteUInt16LittleEndian(this._data.Span[8..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum number of players.
+    /// </summary>
+    public ushort MaximumPlayerCount
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[10..]);
+        set => WriteUInt16LittleEndian(this._data.Span[10..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the minimum level of the character.
+    /// </summary>
+    public ushort MinimumLevel
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[12..]);
+        set => WriteUInt16LittleEndian(this._data.Span[12..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum number of questions.
+    /// </summary>
+    public byte QuestionCount
+    {
+        get => this._data.Span[14];
+        set => this._data.Span[14] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the seconds which the players have to answer a question.
+    /// </summary>
+    public byte AnswerSeconds
+    {
+        get => this._data.Span[15];
+        set => this._data.Span[15] = value;
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="OxQuizRegistrationExtended"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator OxQuizRegistrationExtended(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="OxQuizRegistrationExtended"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(OxQuizRegistrationExtended packet) => packet._data; 
+}
+
+
+/// <summary>
+/// Is sent by the server when: The state of the OX event changed, e.g. because of a new question, or the player entered the map of the running event.
+/// Causes reaction on client side: The client shows the question, its answer, the remaining time and the number of remaining players. The remaining time is counted down by the client.
+/// </summary>
+public readonly struct OxQuizStateExtended
+{
+    /// <summary>
+    /// The phase of the OX event.
+    /// </summary>
+    public enum OxQuizPhase
+    {
+        /// <summary>
+        /// The gate of the board is closed and the first question is about to come.
+        /// </summary>
+            Starting = 0,
+
+        /// <summary>
+        /// A question is shown and the players choose their field.
+        /// </summary>
+            Question = 1,
+
+        /// <summary>
+        /// The answer of the question is shown.
+        /// </summary>
+            Answer = 2,
+
+        /// <summary>
+        /// The event ended.
+        /// </summary>
+            Ended = 3,
+    }
+
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OxQuizStateExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public OxQuizStateExtended(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OxQuizStateExtended"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private OxQuizStateExtended(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF5;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x21;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the current phase of the event.
+    /// </summary>
+    public OxQuizStateExtended.OxQuizPhase Phase
+    {
+        get => (OxQuizPhase)this._data.Span[5];
+        set => this._data.Span[5] = (byte)value;
+    }
+
+    /// <summary>
+    /// Gets or sets the number of the current question, starting at 1. It is 0 before the first question.
+    /// </summary>
+    public byte Round
+    {
+        get => this._data.Span[6];
+        set => this._data.Span[6] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum number of questions.
+    /// </summary>
+    public byte RoundCount
+    {
+        get => this._data.Span[7];
+        set => this._data.Span[7] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets if it is set, the player is still in the game. Otherwise, the player only watches.
+    /// </summary>
+    public bool IsContestant
+    {
+        get => this._data.Span[8..].GetBoolean();
+        set => this._data.Span[8..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets if it is set, the statement is true and O is the right field. It is only valid in the answer phase.
+    /// </summary>
+    public bool IsAnswerTrue
+    {
+        get => this._data.Span[9..].GetBoolean();
+        set => this._data.Span[9..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the number of players which are still in the game. In the ended phase, it is the number of winners.
+    /// </summary>
+    public ushort RemainingPlayers
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[10..]);
+        set => WriteUInt16LittleEndian(this._data.Span[10..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the remaining seconds of the phase.
+    /// </summary>
+    public ushort RemainingSeconds
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[12..]);
+        set => WriteUInt16LittleEndian(this._data.Span[12..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the statement which the players have to judge, in the language of the player. It is empty when no question is active.
+    /// </summary>
+    public string Question
+    {
+        get => this._data.Span.ExtractString(14, this._data.Length - 14, System.Text.Encoding.UTF8);
+        set => this._data.Slice(14).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="OxQuizStateExtended"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator OxQuizStateExtended(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="OxQuizStateExtended"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(OxQuizStateExtended packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified field content.
+    /// </summary>
+    /// <param name="content">The content of the variable 'Question' field from which the size will be calculated.</param>
+    public static int GetRequiredSize(string content) => System.Text.Encoding.UTF8.GetByteCount(content) + 1 + 14;
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified field content.
+    /// </summary>
+    /// <param name="contentLength">The content length in bytes of the variable 'Question' field from which the size will be calculated.</param>
+    public static int GetRequiredSize(int contentLength) => contentLength + 1 + 14;
+}
+
+
+/// <summary>
 /// Is sent by the server when: A message was written outside of the game, e.g. in a Discord channel which is bound to the chat of a guild, an alliance or the world chat. It's only sent to clients which requested the DiscordIntegrationInfo before; other clients get it as normal chat message, with a prefix in front of the sender.
 /// Causes reaction on client side: The client shows the message in the chat of its scope, marked with its source, so that it can't be mistaken for a message of a character.
 /// </summary>

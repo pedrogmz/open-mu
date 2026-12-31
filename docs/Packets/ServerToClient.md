@@ -387,6 +387,8 @@
   * [C1 F5 19 - MarketActionResultExtended (by server)](C1-F5-19-MarketActionResultExtended_by-server.md)
   * [C2 F5 1B - MarketStallsExtended (by server)](C2-F5-1B-MarketStallsExtended_by-server.md)
   * [C1 F5 1D - DevilSquareStateExtended (by server)](C1-F5-1D-DevilSquareStateExtended_by-server.md)
+  * [C1 F5 1F - OxQuizRegistrationExtended (by server)](C1-F5-1F-OxQuizRegistrationExtended_by-server.md)
+  * [C2 F5 21 - OxQuizStateExtended (by server)](C2-F5-21-OxQuizStateExtended_by-server.md)
   * [C1 F6 00 - QuestEventLimitResult (by server)](C1-F6-00-QuestEventLimitResult_by-server.md)
   * [C1 F6 03 - QuestEventResponse (by server)](C1-F6-03-QuestEventResponse_by-server.md)
   * [C1 F6 04 - QuestStartedByItem (by server)](C1-F6-04-QuestStartedByItem_by-server.md)

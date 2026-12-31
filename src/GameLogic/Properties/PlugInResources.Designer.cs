@@ -10334,5 +10334,92 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized ItemRarityConfiguration_BountyVictimCooldown_Name text.</summary>
         public static string ItemRarityConfiguration_BountyVictimCooldown_Name => ResourceManager.GetString("ItemRarityConfiguration_BountyVictimCooldown_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartPlugIn_Name text.</summary>
+        public static string OxQuizStartPlugIn_Name => ResourceManager.GetString("OxQuizStartPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartPlugIn_Description text.</summary>
+        public static string OxQuizStartPlugIn_Description => ResourceManager.GetString("OxQuizStartPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizContextFactoryPlugIn_Name text.</summary>
+        public static string OxQuizContextFactoryPlugIn_Name => ResourceManager.GetString("OxQuizContextFactoryPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizContextFactoryPlugIn_Description text.</summary>
+        public static string OxQuizContextFactoryPlugIn_Description => ResourceManager.GetString("OxQuizContextFactoryPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizRegistrationPlugIn_Name text.</summary>
+        public static string OxQuizRegistrationPlugIn_Name => ResourceManager.GetString("OxQuizRegistrationPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizRegistrationPlugIn_Description text.</summary>
+        public static string OxQuizRegistrationPlugIn_Description => ResourceManager.GetString("OxQuizRegistrationPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized StartOxQuizEventChatCommandPlugIn_Name text.</summary>
+        public static string StartOxQuizEventChatCommandPlugIn_Name => ResourceManager.GetString("StartOxQuizEventChatCommandPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized StartOxQuizEventChatCommandPlugIn_Description text.</summary>
+        public static string StartOxQuizEventChatCommandPlugIn_Description => ResourceManager.GetString("StartOxQuizEventChatCommandPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_AnswerTime_Name text.</summary>
+        public static string OxQuizStartConfiguration_AnswerTime_Name => ResourceManager.GetString("OxQuizStartConfiguration_AnswerTime_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_AnswerTime_Description text.</summary>
+        public static string OxQuizStartConfiguration_AnswerTime_Description => ResourceManager.GetString("OxQuizStartConfiguration_AnswerTime_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_ResultTime_Name text.</summary>
+        public static string OxQuizStartConfiguration_ResultTime_Name => ResourceManager.GetString("OxQuizStartConfiguration_ResultTime_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_ResultTime_Description text.</summary>
+        public static string OxQuizStartConfiguration_ResultTime_Description => ResourceManager.GetString("OxQuizStartConfiguration_ResultTime_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_MaximumQuestions_Name text.</summary>
+        public static string OxQuizStartConfiguration_MaximumQuestions_Name => ResourceManager.GetString("OxQuizStartConfiguration_MaximumQuestions_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_MaximumQuestions_Description text.</summary>
+        public static string OxQuizStartConfiguration_MaximumQuestions_Description => ResourceManager.GetString("OxQuizStartConfiguration_MaximumQuestions_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_Rewards_Name text.</summary>
+        public static string OxQuizStartConfiguration_Rewards_Name => ResourceManager.GetString("OxQuizStartConfiguration_Rewards_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_Rewards_Description text.</summary>
+        public static string OxQuizStartConfiguration_Rewards_Description => ResourceManager.GetString("OxQuizStartConfiguration_Rewards_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_Questions_Name text.</summary>
+        public static string OxQuizStartConfiguration_Questions_Name => ResourceManager.GetString("OxQuizStartConfiguration_Questions_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizStartConfiguration_Questions_Description text.</summary>
+        public static string OxQuizStartConfiguration_Questions_Description => ResourceManager.GetString("OxQuizStartConfiguration_Questions_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizReward_Item_Name text.</summary>
+        public static string OxQuizReward_Item_Name => ResourceManager.GetString("OxQuizReward_Item_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizReward_Item_Description text.</summary>
+        public static string OxQuizReward_Item_Description => ResourceManager.GetString("OxQuizReward_Item_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizReward_ItemLevel_Name text.</summary>
+        public static string OxQuizReward_ItemLevel_Name => ResourceManager.GetString("OxQuizReward_ItemLevel_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizReward_CoinType_Name text.</summary>
+        public static string OxQuizReward_CoinType_Name => ResourceManager.GetString("OxQuizReward_CoinType_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizReward_CoinType_Description text.</summary>
+        public static string OxQuizReward_CoinType_Description => ResourceManager.GetString("OxQuizReward_CoinType_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizReward_Amount_Name text.</summary>
+        public static string OxQuizReward_Amount_Name => ResourceManager.GetString("OxQuizReward_Amount_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizReward_Amount_Description text.</summary>
+        public static string OxQuizReward_Amount_Description => ResourceManager.GetString("OxQuizReward_Amount_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizQuestion_Text_Name text.</summary>
+        public static string OxQuizQuestion_Text_Name => ResourceManager.GetString("OxQuizQuestion_Text_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizQuestion_Text_Description text.</summary>
+        public static string OxQuizQuestion_Text_Description => ResourceManager.GetString("OxQuizQuestion_Text_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizQuestion_IsTrue_Name text.</summary>
+        public static string OxQuizQuestion_IsTrue_Name => ResourceManager.GetString("OxQuizQuestion_IsTrue_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizQuestion_IsTrue_Description text.</summary>
+        public static string OxQuizQuestion_IsTrue_Description => ResourceManager.GetString("OxQuizQuestion_IsTrue_Description", resourceCulture)!;
     }
 }

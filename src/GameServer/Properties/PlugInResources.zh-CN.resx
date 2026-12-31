@@ -2766,4 +2766,16 @@
   <data name="MarketTakeBackRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>处理从市场取回自己物品的请求。</value>
   </data>
+  <data name="OxQuizViewPlugIn_Name" xml:space="preserve">
+    <value>OX活动</value>
+  </data>
+  <data name="OxQuizViewPlugIn_Description" xml:space="preserve">
+    <value>向开源客户端显示OX活动的报名窗口和题目。</value>
+  </data>
+  <data name="OxQuizEnterRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>OX活动：参加请求</value>
+  </data>
+  <data name="OxQuizEnterRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理玩家参加OX活动的请求。</value>
+  </data>
 </root>

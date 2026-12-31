@@ -3062,4 +3062,91 @@
   <data name="ItemRarityConfiguration_BountyVictimCooldown_Name" xml:space="preserve">
     <value>Bounty Hunter: cooldown per victim</value>
   </data>
+  <data name="OxQuizStartPlugIn_Name" xml:space="preserve">
+    <value>OX event</value>
+  </data>
+  <data name="OxQuizStartPlugIn_Description" xml:space="preserve">
+    <value>Starts the OX event at the configured times: a quiz in which the players answer by standing on the O or the X. The questions and rewards can be configured.</value>
+  </data>
+  <data name="OxQuizContextFactoryPlugIn_Name" xml:space="preserve">
+    <value>OX event rules</value>
+  </data>
+  <data name="OxQuizContextFactoryPlugIn_Description" xml:space="preserve">
+    <value>Creates the games of the OX event. Without it, the event can't be played.</value>
+  </data>
+  <data name="OxQuizRegistrationPlugIn_Name" xml:space="preserve">
+    <value>OX event: registration</value>
+  </data>
+  <data name="OxQuizRegistrationPlugIn_Description" xml:space="preserve">
+    <value>Lets a guard register the players for the OX event. Outside of the registration, the guard tells when the next one opens.</value>
+  </data>
+  <data name="StartOxQuizEventChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command /startox</value>
+  </data>
+  <data name="StartOxQuizEventChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Handles the chat command '/startox'. Starts the OX event at the next possible time.</value>
+  </data>
+  <data name="OxQuizStartConfiguration_AnswerTime_Name" xml:space="preserve">
+    <value>Time to answer</value>
+  </data>
+  <data name="OxQuizStartConfiguration_AnswerTime_Description" xml:space="preserve">
+    <value>The time which the players have to go to a field after a question is shown.</value>
+  </data>
+  <data name="OxQuizStartConfiguration_ResultTime_Name" xml:space="preserve">
+    <value>Time between questions</value>
+  </data>
+  <data name="OxQuizStartConfiguration_ResultTime_Description" xml:space="preserve">
+    <value>The time in which the answer is shown, before the next question comes.</value>
+  </data>
+  <data name="OxQuizStartConfiguration_MaximumQuestions_Name" xml:space="preserve">
+    <value>Maximum number of questions</value>
+  </data>
+  <data name="OxQuizStartConfiguration_MaximumQuestions_Description" xml:space="preserve">
+    <value>The event ends after this number of questions. All players who are left win.</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Rewards_Name" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Rewards_Description" xml:space="preserve">
+    <value>Every winner gets all rewards of this list, no matter how many winners there are.</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Questions_Name" xml:space="preserve">
+    <value>Questions</value>
+  </data>
+  <data name="OxQuizStartConfiguration_Questions_Description" xml:space="preserve">
+    <value>The questions, which are asked in a random order. A question isn't repeated before all others were asked.</value>
+  </data>
+  <data name="OxQuizReward_Item_Name" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="OxQuizReward_Item_Description" xml:space="preserve">
+    <value>The item which the winner gets. Leave it empty to give coins instead.</value>
+  </data>
+  <data name="OxQuizReward_ItemLevel_Name" xml:space="preserve">
+    <value>Item level</value>
+  </data>
+  <data name="OxQuizReward_CoinType_Name" xml:space="preserve">
+    <value>Coin</value>
+  </data>
+  <data name="OxQuizReward_CoinType_Description" xml:space="preserve">
+    <value>The coin of the cash shop which the winner gets, if no item is selected.</value>
+  </data>
+  <data name="OxQuizReward_Amount_Name" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="OxQuizReward_Amount_Description" xml:space="preserve">
+    <value>The number of coins or items.</value>
+  </data>
+  <data name="OxQuizQuestion_Text_Name" xml:space="preserve">
+    <value>Statement</value>
+  </data>
+  <data name="OxQuizQuestion_Text_Description" xml:space="preserve">
+    <value>The statement which the players judge. It should have at most 120 characters, so that it fits on the screen.</value>
+  </data>
+  <data name="OxQuizQuestion_IsTrue_Name" xml:space="preserve">
+    <value>True (O)</value>
+  </data>
+  <data name="OxQuizQuestion_IsTrue_Description" xml:space="preserve">
+    <value>If set, the statement is true and O is the right field. Otherwise, it's X.</value>
+  </data>
 </root>

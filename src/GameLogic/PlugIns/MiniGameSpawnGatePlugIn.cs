@@ -25,10 +25,10 @@ public class MiniGameSpawnGatePlugIn : IPlayerSpawnGateSelectionPlugIn
             return ValueTask.CompletedTask;
         }
 
-        if (player.CurrentMiniGame is { State: MiniGameState.Playing } miniGame
-            && miniGame.GetSpawnGate(player) is { } miniGameGate)
+        if (player.CurrentMiniGame is { } miniGame)
         {
-            args.Gate = miniGameGate;
+            args.Gate = (miniGame.State == MiniGameState.Playing ? miniGame.GetSpawnGate(player) : null)
+                        ?? miniGame.GetExitGate(player);
         }
 
         return ValueTask.CompletedTask;

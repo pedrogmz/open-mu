@@ -223,6 +223,11 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     protected virtual int MinimumPlayerCount => this.Definition.MinimumPlayerCount > 0 ? this.Definition.MinimumPlayerCount : 1;
 
     /// <summary>
+    /// Gets the number of players which counts for the <see cref="MinimumPlayerCount"/> when the game is about to start.
+    /// </summary>
+    protected virtual int StartingPlayerCount => this.PlayerCount;
+
+    /// <summary>
     /// Tries to enter the mini game. It fails if it's full or if it's not in an open state.
     /// </summary>
     /// <param name="player">The player that tries to enter.</param>
@@ -309,6 +314,13 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     }
 
     /// <summary>
+    /// Gets the gate to which the specified player is sent when he's moved out of this game, e.g. at its end.
+    /// </summary>
+    /// <param name="player">The player who leaves the game.</param>
+    /// <returns>The gate, or <c>null</c> for the usual safezone of the map.</returns>
+    internal virtual ExitGate? GetExitGate(Player player) => null;
+
+    /// <summary>
     /// Remembers that the player lost its connection during the game, so that it can
     /// rejoin through <see cref="TryRejoinAsync"/> when it logs in again while the game is still running.
     /// </summary>
@@ -342,6 +354,7 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
         // the game may warp it to the safezone, which must not be overwritten afterwards.
         var (previousMap, previousX, previousY) = (character.CurrentMap, character.PositionX, character.PositionY);
         character.CurrentMap = this.Map.Definition;
+        position = this.GetRejoinPosition(position);
         character.PositionX = position.X;
         character.PositionY = position.Y;
         player.CurrentMiniGame = this;
@@ -405,6 +418,13 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
             }
         }
     }
+
+    /// <summary>
+    /// Gets where a player appears who rejoins the game after he lost the connection.
+    /// </summary>
+    /// <param name="previousPosition">The position at which the connection got lost.</param>
+    /// <returns>The position, which is sent to the client together with the character.</returns>
+    protected virtual Point GetRejoinPosition(Point previousPosition) => previousPosition;
 
     /// <summary>
     /// Waits for the specified duration, unless the wait is skipped through
@@ -782,7 +802,7 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
             }
 
             await this.CloseEntranceAsync().ConfigureAwait(false);
-            if (this.PlayerCount < this.MinimumPlayerCount)
+            if (this.StartingPlayerCount < this.MinimumPlayerCount)
             {
                 await this.ShowGoldenMessageAsync(nameof(PlayerMessage.MiniGameCantStartWithLessThanPlayers), this.MinimumPlayerCount).ConfigureAwait(false);
                 if (this.Definition.EntranceFee > 0)

@@ -125,6 +125,19 @@ public class EnterMiniGameAction
         var enterResult = await this.EnterAndWarpAsync(player, miniGameDefinition, miniGame, ticketItem, entranceFee).ConfigureAwait(false);
         if (enterResult != EnterResult.Success)
         {
+            if (miniGameType == MiniGameType.OxQuiz)
+            {
+                // The client has no own message for the results of this event.
+                await ShowRefusalAsync(
+                    player,
+                    enterResult switch
+                    {
+                        EnterResult.Full => nameof(PlayerMessage.OxQuizFull),
+                        EnterResult.NotOpen => nameof(PlayerMessage.OxQuizAlreadyRunning),
+                        _ => nameof(PlayerMessage.MiniGameEnterFailed),
+                    }).ConfigureAwait(false);
+            }
+
             await player.InvokeViewPlugInAsync<IShowMiniGameEnterResultPlugIn>(p => p.ShowResultAsync(miniGameType, enterResult)).ConfigureAwait(false);
         }
     }
