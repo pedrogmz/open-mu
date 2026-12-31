@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic;
 using System.Timers;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 
 /// <summary>
 /// The magic effect for poison, which will damage the character in an interval until the effect ends.
@@ -62,6 +63,11 @@ public sealed class PoisonMagicEffect : MagicEffect
             }
 
             var damage = this.Owner.Attributes[Stats.CurrentHealth] * this.Attacker.Attributes[Stats.PoisonDamageMultiplier];
+            if (this.Owner is Player { ItemRarities: { HasAny: true } rarities })
+            {
+                damage *= 1 - (Math.Min(rarities[ItemRarityKind.Antidote], 90) / 100);
+            }
+
             if (damage <= 0)
             {
                 return;

@@ -6680,5 +6680,26 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("MossStick", resourceCulture);
             }
         }
+
+        /// <summary>Gets the localized JewelOfLuck text.</summary>
+        public static string JewelOfLuck => ResourceManager.GetString("JewelOfLuck", resourceCulture)!;
+
+        /// <summary>Gets the localized JewelOfExcellent text.</summary>
+        public static string JewelOfExcellent => ResourceManager.GetString("JewelOfExcellent", resourceCulture)!;
+
+        /// <summary>Gets the localized JewelOfSocket text.</summary>
+        public static string JewelOfSocket => ResourceManager.GetString("JewelOfSocket", resourceCulture)!;
+
+        /// <summary>Gets the localized JewelOfLevel text.</summary>
+        public static string JewelOfLevel => ResourceManager.GetString("JewelOfLevel", resourceCulture)!;
+
+        /// <summary>Gets the localized JewelOfMystery text.</summary>
+        public static string JewelOfMystery => ResourceManager.GetString("JewelOfMystery", resourceCulture)!;
+
+        /// <summary>Gets the localized JewelOfRebirth text.</summary>
+        public static string JewelOfRebirth => ResourceManager.GetString("JewelOfRebirth", resourceCulture)!;
+
+        /// <summary>Gets the localized JewelOfCleansing text.</summary>
+        public static string JewelOfCleansing => ResourceManager.GetString("JewelOfCleansing", resourceCulture)!;
     }
 }

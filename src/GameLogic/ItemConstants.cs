@@ -285,6 +285,41 @@ public class ItemConstants
     public static ItemIdentifier LuckyCoin => new(100, 14);
 
     /// <summary>
+    /// Gets the identifier for the jewel of luck.
+    /// </summary>
+    public static ItemIdentifier JewelOfLuck => new(170, 14);
+
+    /// <summary>
+    /// Gets the identifier for the jewel of excellent.
+    /// </summary>
+    public static ItemIdentifier JewelOfExcellent => new(171, 14);
+
+    /// <summary>
+    /// Gets the identifier for the jewel of socket.
+    /// </summary>
+    public static ItemIdentifier JewelOfSocket => new(172, 14);
+
+    /// <summary>
+    /// Gets the identifier for the jewel of level.
+    /// </summary>
+    public static ItemIdentifier JewelOfLevel => new(173, 14);
+
+    /// <summary>
+    /// Gets the identifier for the jewel of mystery.
+    /// </summary>
+    public static ItemIdentifier JewelOfMystery => new(174, 14);
+
+    /// <summary>
+    /// Gets the identifier for the jewel of rebirth.
+    /// </summary>
+    public static ItemIdentifier JewelOfRebirth => new(175, 14);
+
+    /// <summary>
+    /// Gets the identifier for the jewel of cleansing.
+    /// </summary>
+    public static ItemIdentifier JewelOfCleansing => new(176, 14);
+
+    /// <summary>
     /// Gets all scrolls.
     /// </summary>
     public static ItemIdentifier AllScrolls => new(null, 15);

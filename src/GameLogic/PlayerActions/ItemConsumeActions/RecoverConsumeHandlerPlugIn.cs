@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -77,6 +78,15 @@ public abstract class RecoverConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn, IS
         }
 
         player.PotionCooldownUntil = DateTime.UtcNow.Add(this.Configuration.CooldownTime);
+    }
+
+    /// <inheritdoc />
+    protected override ValueTask ConsumeSourceItemAsync(Player player, Item item)
+    {
+        // With this rarity, the potion is sometimes not used up.
+        return player.ItemRarities.Roll(ItemRarityKind.PotionSaver)
+            ? ValueTask.CompletedTask
+            : base.ConsumeSourceItemAsync(player, item);
     }
 
     /// <inheritdoc />

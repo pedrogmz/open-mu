@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 
@@ -80,6 +81,14 @@ internal sealed class PlayerItemDurability
             // E.g. the Talisman of Item Protection keeps the durability of all equipped items, except pets.
             return;
         }
+
+        if (item.GetRarityValue(ItemRarityKind.Brittle) > 0)
+        {
+            decrement *= 3;
+        }
+
+        // The rarity only exists on pets.
+        decrement /= 1 + (item.GetRarityValue(ItemRarityKind.LongLived) / 100);
 
         var previousFactor = item.GetCurrentDurabilityFactor();
         if (item.DecreaseDurability(decrement))

@@ -11,6 +11,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
@@ -19,7 +20,7 @@ using static ItemSerializerHelper;
 
 /// <summary>
 /// This item serializer is used to serialize the item data to the data packets.
-/// At the moment, each item is serialized into a dynamical length 5 to 15-byte
+/// At the moment, each item is serialized into a dynamical length 5 to 20-byte
 /// long part of an array.
 /// </summary>
 [Guid("9EBB4761-93D4-49DE-AC53-BD8744315439")]
@@ -62,7 +63,7 @@ public class ItemSerializerExtended : IItemSerializer
     }
 
     /// <inheritdoc/>
-    public int NeededSpace => 15;
+    public int NeededSpace => 20;
 
     /// <inheritdoc/>
     public int SerializeItem(Span<byte> target, Item item)
@@ -125,14 +126,27 @@ public class ItemSerializerExtended : IItemSerializer
             SetSocketBytes(targetStruct.Sockets, item);
         }
 
+        var length = targetStruct.Length;
+        var rarities = item.GetRarities();
+        if (rarities.Count > 0)
+        {
+            targetStruct.HasRarities = true;
+            target[length++] = (byte)Math.Min(rarities.Count, ItemRarityExtensions.MaximumRarities);
+            foreach (var rarity in rarities.Take(ItemRarityExtensions.MaximumRarities))
+            {
+                target[length++] = (byte)rarity.ItemOption!.Number;
+                target[length++] = (byte)rarity.Level;
+            }
+        }
+
         if (this._player?.GameContext.PlugInManager?.GetPlugInPoint<IExtendedItemSerializedPlugIn>() is { } plugInPoint)
         {
-            var args = new ExtendedItemSerializedArgs(targetStruct.Length);
+            var args = new ExtendedItemSerializedArgs(length);
             plugInPoint.ItemSerialized(target, item, args);
             return args.Length;
         }
 
-        return targetStruct.Length;
+        return length;
     }
 
     /// <inheritdoc />
@@ -190,10 +204,31 @@ public class ItemSerializerExtended : IItemSerializer
         if (itemStruct.Options.HasFlag(OptionFlags.HasSockets))
         {
             ReadSocketBonus(itemStruct.SocketBonus, persistenceContext, item);
-            ReadSockets(itemStruct.Sockets, persistenceContext, item);
+            ReadSockets(itemStruct.Sockets, persistenceContext, item, gameConfiguration);
+        }
+
+        if (itemStruct.HasRarities)
+        {
+            ReadRarities(source[itemStruct.Length..], persistenceContext, item, gameConfiguration);
         }
 
         return item;
+    }
+
+    private static void ReadRarities(ReadOnlySpan<byte> source, IContext persistenceContext, Item item, GameConfiguration gameConfiguration)
+    {
+        for (var i = 0; i < source[0]; i++)
+        {
+            var number = source[1 + (i * 2)];
+            var link = persistenceContext.CreateNew<ItemOptionLink>();
+            link.ItemOption = gameConfiguration.ItemOptions
+                .SelectMany(definition => definition.PossibleOptions)
+                .FirstOrDefault(option => option.OptionType == ItemOptionTypes.Rarity && option.Number == number)
+                ?? throw new ArgumentException($"The rarity {number} is not defined in the configuration.");
+            link.Level = source[2 + (i * 2)];
+            link.Index = i;
+            item.ItemOptions.Add(link);
+        }
     }
 
     private OptionFlags GetOptionFlags(Item item)
@@ -278,7 +313,8 @@ public class ItemSerializerExtended : IItemSerializer
     /// </summary>
     private readonly ref struct ItemStruct(Span<byte> data)
     {
-        private const byte LevelMask = 0x3F;
+        private const byte LevelMask = 0x1F;
+        private const byte RaritiesFlag = 0x20;
         private const byte TimeLimitedFlag = 0x40;
         private const byte ExpiredFlag = 0x80;
 
@@ -321,6 +357,15 @@ public class ItemSerializerExtended : IItemSerializer
         {
             get => (byte)(this._data[2] & LevelMask);
             set => this._data[2] = (byte)(value & LevelMask);
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the rarities follow after all other data of the item.
+        /// </summary>
+        public bool HasRarities
+        {
+            get => (this._data[2] & RaritiesFlag) != 0;
+            set => this._data[2] = value ? (byte)(this._data[2] | RaritiesFlag) : (byte)(this._data[2] & ~RaritiesFlag);
         }
 
         /// <summary>

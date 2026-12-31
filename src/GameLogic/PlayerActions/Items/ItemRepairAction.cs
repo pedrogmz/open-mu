@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Interfaces;
@@ -124,6 +125,11 @@ public class ItemRepairAction
 
     private static bool IsMoneySufficient(Player player, Item item)
     {
+        if (Rand.NextRandomBool(item.GetRarityValue(ItemRarityKind.FriendlySmith) / 100.0))
+        {
+            return true;
+        }
+
         var priceCalculator = new ItemPriceCalculator(player.GameContext.Configuration);
         var price = priceCalculator.CalculateRepairPrice(item, player.OpenedNpc != null);
         return player.TryRemoveMoney((int)price);

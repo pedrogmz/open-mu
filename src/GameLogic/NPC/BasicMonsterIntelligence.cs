@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.NPC;
 using System.Diagnostics;
 using System.Threading;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
@@ -257,7 +258,11 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
             && !this.Monster.IsAtSafezone()
             && this.Monster.HasLineOfSightTo(this.CurrentTarget))
         {
-            await this.AttackTargetAsync(this.CurrentTarget).ConfigureAwait(false);
+            if (!ItemRarityCombat.MissesAttackTurn(this.Monster))
+            {
+                await this.AttackTargetAsync(this.CurrentTarget).ConfigureAwait(false);
+            }
+
             return;
         }
 

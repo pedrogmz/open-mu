@@ -8,6 +8,7 @@ using System.ComponentModel;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.Views.Character;
 
 /// <summary>
@@ -53,6 +54,13 @@ public sealed class SkillList : ISkillList, IDisposable
             .Where(item => item.HasSkill && item.HasEffect(DateTime.UtcNow))
             .Where(item => (item.Definition ?? throw Error.NotInitializedProperty(item, nameof(item.Definition))).Skill != null)
             .ForEach(item => this.TryAddItemSkill(item.Definition!.Skill!));
+        foreach (var raritySkill in this._player.Inventory.EquippedItems
+                     .Where(item => item.HasEffect(DateTime.UtcNow))
+                     .SelectMany(item => item.GetRaritySkills(this._player.GameContext.Configuration)))
+        {
+            this.TryAddItemSkill(raritySkill, true);
+        }
+
         this._inventory = this._player.Inventory;
         this._inventory.EquippedItemsChanged += this.Inventory_WearingItemsChangedAsync;
         foreach (var skill in this._learnedSkills.Where(entry => entry.Skill!.IsAvailable()))
@@ -232,9 +240,9 @@ public sealed class SkillList : ISkillList, IDisposable
         return availableSkills;
     }
 
-    private async ValueTask AddItemSkillAsync(Skill skill)
+    private async ValueTask AddItemSkillAsync(Skill skill, bool forAllClasses = false)
     {
-        if (this.TryAddItemSkill(skill))
+        if (this.TryAddItemSkill(skill, forAllClasses))
         {
             await this._player.InvokeViewPlugInAsync<ISkillListViewPlugIn>(p => p.AddSkillAsync(skill)).ConfigureAwait(false);
         }
@@ -245,7 +253,7 @@ public sealed class SkillList : ISkillList, IDisposable
     /// </summary>
     /// <param name="skill">The skill of the item.</param>
     /// <returns><c>true</c>, if the skill became available by this call; otherwise, <c>false</c>.</returns>
-    private bool TryAddItemSkill(Skill skill)
+    private bool TryAddItemSkill(Skill skill, bool forAllClasses = false)
     {
         // If character is not selected (e.g., during disconnect cleanup), skill list doesn't need to be updated
         if (this._player.SelectedCharacter is null)
@@ -253,7 +261,7 @@ public sealed class SkillList : ISkillList, IDisposable
             return false;
         }
 
-        if (!skill.IsAvailable() || !skill.QualifiedCharacters.Contains(this._player.SelectedCharacter.CharacterClass!))
+        if (!skill.IsAvailable() || (!forAllClasses && !skill.QualifiedCharacters.Contains(this._player.SelectedCharacter.CharacterClass!)))
         {
             return false;
         }
@@ -316,6 +324,22 @@ public sealed class SkillList : ISkillList, IDisposable
     private async ValueTask Inventory_WearingItemsChangedAsync(ItemEventArgs eventArgs)
     {
         var item = eventArgs.Item;
+        foreach (var raritySkill in item.GetRaritySkills(this._player.GameContext.Configuration))
+        {
+            if (!eventArgs.IsEquipped || !item.HasEffect(DateTime.UtcNow))
+            {
+                await this.RemoveItemSkillAsync(raritySkill.Number.ToUnsigned()).ConfigureAwait(false);
+            }
+            else if (!eventArgs.HasDurabilityFactorChanged)
+            {
+                await this.AddItemSkillAsync(raritySkill, true).ConfigureAwait(false);
+            }
+            else
+            {
+                // The skill is already there.
+            }
+        }
+
         if (!item.HasSkill || item.Definition?.Skill is null)
         {
             return;

@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.GameLogic.WaitingItems;
 using MUnique.OpenMU.PlugIns;
@@ -339,6 +340,8 @@ public class InventoryStorage : Storage, IInventoryStorage
                     attributes[Stats.AmmunitionAmount] = (float)ammoItem.Durability;
                 }
             }
+
+            this._player.ItemRarities.Update(this.EquippedItems);
         }
     }
 
@@ -367,6 +370,8 @@ public class InventoryStorage : Storage, IInventoryStorage
             }
 
             this.UpdateSetPowerUps();
+            this._player.ItemRarities.Reset();
+            this._player.ItemRarities.Update(this.EquippedItems);
         }
         else
         {

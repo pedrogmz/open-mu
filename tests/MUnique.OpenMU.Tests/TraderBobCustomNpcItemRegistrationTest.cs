@@ -123,7 +123,11 @@ public class TraderBobCustomNpcItemRegistrationTest
 
         // Add Apple to inventory
         var appleDef = new ItemDefinition { Group = 14, Number = 30, Width = 1, Height = 1 };
-        var apple = new Item { Definition = appleDef };
+        var appleMock = new Mock<Item>();
+        appleMock.SetupAllProperties();
+        appleMock.Setup(i => i.ItemOptions).Returns(new List<ItemOptionLink>());
+        var apple = appleMock.Object;
+        apple.Definition = appleDef;
         await player.Inventory!.AddItemAsync(10, apple).ConfigureAwait(false);
 
         // ACT

@@ -73,6 +73,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new Weapons(this.Context, this.GameConfiguration).Initialize();
         new Potions(this.Context, this.GameConfiguration).Initialize();
         new Jewels(this.Context, this.GameConfiguration).Initialize();
+        new EquipmentJewels(this.Context, this.GameConfiguration).Initialize();
         new Misc(this.Context, this.GameConfiguration).Initialize();
         new PackedJewels(this.Context, this.GameConfiguration).Initialize();
         new Jewelery(this.Context, this.GameConfiguration).Initialize();

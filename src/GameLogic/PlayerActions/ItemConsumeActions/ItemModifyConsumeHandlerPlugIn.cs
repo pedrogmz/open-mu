@@ -6,6 +6,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
 
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Persistence;
 
@@ -41,16 +42,60 @@ public abstract class ItemModifyConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
             return false;
         }
 
-        if (!this.ModifyItem(targetItem, player.PersistenceContext))
+        if (!this.ModifyItem(player, targetItem))
         {
             return false;
         }
 
-        await this.ConsumeSourceItemAsync(player, item).ConfigureAwait(false);
+        var isBlessOrSoul = this.Key == ItemConstants.JewelOfBless || this.Key == ItemConstants.JewelOfSoul;
+        if (!isBlessOrSoul || !Rand.NextRandomBool(targetItem.GetRarityValue(ItemRarityKind.JewelEcho) / 100.0))
+        {
+            await this.ConsumeSourceItemAsync(player, item).ConfigureAwait(false);
+        }
 
         await player.InvokeViewPlugInAsync<IItemUpgradedPlugIn>(p => p.ItemUpgradedAsync(targetItem)).ConfigureAwait(false);
         return true;
     }
+
+    /// <summary>
+    /// Gets the additional success chance which the rarities of an item give for this jewel, in percent.
+    /// </summary>
+    /// <param name="item">The item which is modified.</param>
+    /// <returns>The additional chance.</returns>
+    protected int GetRarityChanceBonus(Item item)
+    {
+        var bonus = item.GetRarityValue(ItemRarityKind.Alchemist);
+        if (this.Key == ItemConstants.JewelOfBless)
+        {
+            bonus += item.GetRarityValue(ItemRarityKind.BlessChance);
+        }
+        else if (this.Key == ItemConstants.JewelOfSoul)
+        {
+            bonus += item.GetRarityValue(ItemRarityKind.SoulChance);
+        }
+        else if (this.Key == ItemConstants.JewelOfLife)
+        {
+            bonus += item.GetRarityValue(ItemRarityKind.LifeChance);
+        }
+        else if (this.Key == ItemConstants.JewelOfHarmony)
+        {
+            bonus += item.GetRarityValue(ItemRarityKind.HarmonyChance);
+        }
+        else
+        {
+            // The other jewels only get the general bonus.
+        }
+
+        return (int)Math.Round(bonus);
+    }
+
+    /// <summary>
+    /// Modifies the item.
+    /// </summary>
+    /// <param name="player">The player who uses the jewel.</param>
+    /// <param name="item">The item which should be modified.</param>
+    /// <returns>Flag, indicating whether the modification of the item occurred.</returns>
+    protected virtual bool ModifyItem(Player player, Item item) => this.ModifyItem(item, player.PersistenceContext);
 
     /// <summary>
     /// Modifies the item.

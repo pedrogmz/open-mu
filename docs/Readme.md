@@ -52,6 +52,9 @@ can be searched and navigated.
 * [Cash shop](CashShop.md): the design and implementation of the in-game cash
   shop, the facts about the game client it's based on, and what's left to do
 
+* [Equipment jewels](EquipmentJewels.md): the seven jewels which are applied on an
+  item, and the rarities of the Jewel of Mystery
+
 * [Item price rules concept](ItemPriceRulesConcept.md): the concept for
   data-driven item price rules
   ([#75](https://github.com/MUnique/OpenMU/issues/75))

@@ -363,4 +363,7 @@
   <data name="ChamerAncientSet" xml:space="preserve">
     <value>Chamer (Ancient-Set)</value>
   </data>
+  <data name="Rarities" xml:space="preserve">
+    <value>Seltenheiten</value>
+  </data>
 </root>

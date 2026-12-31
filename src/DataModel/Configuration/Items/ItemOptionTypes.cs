@@ -82,4 +82,13 @@ public static class ItemOptionTypes
     /// </summary>
     /// <remarks>Applies only to the dark horse pet.</remarks>
     public static ItemOptionType DarkHorse { get; } = new() { Name = "Dark Horse Option", Id = new Guid("{D2295C44-E458-40F8-8555-87CFD9626616}"), IsVisible = true };
+
+    /// <summary>
+    /// Gets the option type of the rarities, which are added by a jewel of mystery.
+    /// </summary>
+    /// <remarks>
+    /// They aren't in the possible options of the item definitions. The number of the option says which rarity it is,
+    /// and the level of the <see cref="ItemOptionLink"/> is the roll of its value from 1 to 100.
+    /// </remarks>
+    public static ItemOptionType Rarity { get; } = new() { Name = "Rarity Option", Id = new Guid("{84E5F086-F493-4086-95A3-E583A4C21499}") };
 }

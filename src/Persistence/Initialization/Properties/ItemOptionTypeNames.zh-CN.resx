@@ -54,4 +54,7 @@
   <data name="WingOption" xml:space="preserve">
     <value>翅膀属性</value>
   </data>
+  <data name="RarityOption" xml:space="preserve">
+    <value>稀有属性</value>
+  </data>
 </root>

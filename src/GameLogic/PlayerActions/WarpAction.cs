@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.Interfaces;
@@ -35,10 +36,12 @@ public class WarpAction
             return;
         }
 
+        var costs = (int)(warpInfo.Costs * (1 - (Math.Min(player.ItemRarities[ItemRarityKind.Globetrotter], 100) / 100)));
+
         // Reserve the warp cost before entry plug-ins can charge additional fees.
-        if (!player.TryRemoveMoney(warpInfo.Costs))
+        if (!player.TryRemoveMoney(costs))
         {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NotEnoughMoneyToWarp), warpInfo.Costs).ConfigureAwait(false);
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NotEnoughMoneyToWarp), costs).ConfigureAwait(false);
             return;
         }
 
@@ -63,7 +66,7 @@ public class WarpAction
             {
                 // Restored unconditionally, because TryAddMoney refuses it at the money limit.
                 // It never exceeds the limit, as it was part of the money before.
-                player.Money = checked(player.Money + warpInfo.Costs);
+                player.Money = checked(player.Money + costs);
             }
         }
 

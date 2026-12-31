@@ -2853,4 +2853,25 @@
   <data name="MossStick" xml:space="preserve">
     <value>短杖</value>
   </data>
+  <data name="JewelOfLuck" xml:space="preserve">
+    <value>幸运宝石</value>
+  </data>
+  <data name="JewelOfExcellent" xml:space="preserve">
+    <value>卓越宝石</value>
+  </data>
+  <data name="JewelOfSocket" xml:space="preserve">
+    <value>镶嵌宝石</value>
+  </data>
+  <data name="JewelOfLevel" xml:space="preserve">
+    <value>等级宝石</value>
+  </data>
+  <data name="JewelOfMystery" xml:space="preserve">
+    <value>神秘宝石</value>
+  </data>
+  <data name="JewelOfRebirth" xml:space="preserve">
+    <value>重生宝石</value>
+  </data>
+  <data name="JewelOfCleansing" xml:space="preserve">
+    <value>净化宝石</value>
+  </data>
 </root>
