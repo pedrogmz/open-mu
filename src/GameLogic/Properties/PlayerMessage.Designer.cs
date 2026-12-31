@@ -3960,5 +3960,113 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("KingOfMuNotEnoughParticipationFormat", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You are out. You can watch the rest of the event from here, or leave the map..
+        /// </summary>
+        public static string OxQuizEliminated {
+            get {
+                return ResourceManager.GetString("OxQuizEliminated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The OX event ended without a winner..
+        /// </summary>
+        public static string OxQuizNoWinner {
+            get {
+                return ResourceManager.GetString("OxQuizNoWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} won the OX event!.
+        /// </summary>
+        public static string OxQuizWinnerFormat {
+            get {
+                return ResourceManager.GetString("OxQuizWinnerFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The winners of the OX event: {0}!.
+        /// </summary>
+        public static string OxQuizWinnersFormat {
+            get {
+                return ResourceManager.GetString("OxQuizWinnersFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} players won the OX event!.
+        /// </summary>
+        public static string OxQuizManyWinnersFormat {
+            get {
+                return ResourceManager.GetString("OxQuizManyWinnersFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OX event reward: {0}..
+        /// </summary>
+        public static string OxQuizRewardFormat {
+            get {
+                return ResourceManager.GetString("OxQuizRewardFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OX event reward: {0}. What didn't fit waits in your inbox: /claim.
+        /// </summary>
+        public static string OxQuizRewardInInboxFormat {
+            get {
+                return ResourceManager.GetString("OxQuizRewardInInboxFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OX event.
+        /// </summary>
+        public static string OxQuizInboxSubject {
+            get {
+                return ResourceManager.GetString("OxQuizInboxSubject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The OX event has already started. Come back for the next one..
+        /// </summary>
+        public static string OxQuizAlreadyRunning {
+            get {
+                return ResourceManager.GetString("OxQuizAlreadyRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no place left in the OX event..
+        /// </summary>
+        public static string OxQuizFull {
+            get {
+                return ResourceManager.GetString("OxQuizFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The next OX event opens in {0} h {1} min..
+        /// </summary>
+        public static string OxQuizNextStartFormat {
+            get {
+                return ResourceManager.GetString("OxQuizNextStartFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no OX event planned..
+        /// </summary>
+        public static string OxQuizNotPlanned {
+            get {
+                return ResourceManager.GetString("OxQuizNotPlanned", resourceCulture);
+            }
+        }
     }
 }

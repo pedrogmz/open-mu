@@ -8579,5 +8579,17 @@ namespace MUnique.OpenMU.GameServer.Properties {
 
         /// <summary>Gets the localized AppearanceSerializer097_Description text.</summary>
         public static string AppearanceSerializer097_Description => ResourceManager.GetString("AppearanceSerializer097_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizViewPlugIn_Name text.</summary>
+        public static string OxQuizViewPlugIn_Name => ResourceManager.GetString("OxQuizViewPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizViewPlugIn_Description text.</summary>
+        public static string OxQuizViewPlugIn_Description => ResourceManager.GetString("OxQuizViewPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizEnterRequestHandlerPlugIn_Name text.</summary>
+        public static string OxQuizEnterRequestHandlerPlugIn_Name => ResourceManager.GetString("OxQuizEnterRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized OxQuizEnterRequestHandlerPlugIn_Description text.</summary>
+        public static string OxQuizEnterRequestHandlerPlugIn_Description => ResourceManager.GetString("OxQuizEnterRequestHandlerPlugIn_Description", resourceCulture)!;
     }
 }

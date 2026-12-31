@@ -328,5 +328,12 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("IllusionTemple6", resourceCulture);
             }
         }
+
+        /// <summary>Gets OxQuiz from the configuration name resources.</summary>
+        public static string OxQuiz {
+            get {
+                return ResourceManager.GetString("OxQuiz", resourceCulture);
+            }
+        }
     }
 }

@@ -13,6 +13,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.Administration;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.Interfaces;
@@ -91,7 +92,8 @@ public sealed class CharacterOperationsTests
     [Test]
     public async Task RescueNeverChoosesAnEventMapAsync()
     {
-        var eventMaps = this._configuration.MiniGameDefinitions.Select(game => game.Entrance?.Map).OfType<GameMapDefinition>().ToHashSet();
+        var eventMaps = this._configuration.Maps.Where(this._configuration.IsMiniGameOnlyMap).ToHashSet();
+        Assert.That(eventMaps, Is.Not.Empty);
         var character = await this.GetCharacterAsync("test1Elf").ConfigureAwait(false);
         var possible = this._configuration.Maps.Where(map => !eventMaps.Contains(map) && map.ExitGates.Any(gate => gate.IsSpawnGate)).ToList();
         var last = possible.MaxBy(map => map.Number)!;

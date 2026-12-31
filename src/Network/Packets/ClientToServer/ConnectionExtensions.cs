@@ -6243,6 +6243,31 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="OxQuizEnterRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player clicked on the button to participate in the window which was opened by the OxQuizRegistrationExtended.
+    /// Causes reaction on server side: The server moves the player to the map of the event. If that is not possible, the guard tells the reason.
+    /// </remarks>
+    public static async ValueTask SendOxQuizEnterRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = OxQuizEnterRequestRef.Length;
+            var packet = new OxQuizEnterRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="CharacterRenameRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

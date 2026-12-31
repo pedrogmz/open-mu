@@ -1151,4 +1151,10 @@
   <data name="AddEquipmentJewelsUpdatePlugIn_Description" xml:space="preserve">
     <value>Dieses Update fügt die Juwelen des Glücks, der Exzellenz, der Fassung, der Stufe, des Mysteriums, der Wiedergeburt und der Läuterung sowie die Seltenheiten hinzu. Die Juwelen fallen von keinem Monster.</value>
   </data>
+  <data name="AddOxQuizUpdatePlugIn_Name" xml:space="preserve">
+    <value>OX-Event hinzufügen</value>
+  </data>
+  <data name="AddOxQuizUpdatePlugIn_Description" xml:space="preserve">
+    <value>Dieses Update fügt die Definition des OX-Events, seine Wachen in Lorencia und in der Arena sowie das Kolosseum im Gelände der Arena hinzu.</value>
+  </data>
 </root>

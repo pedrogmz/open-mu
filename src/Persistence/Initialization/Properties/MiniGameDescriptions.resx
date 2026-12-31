@@ -132,4 +132,7 @@
   <data name="EventDefinitionForIllusionTempleEventLevel6" xml:space="preserve">
     <value>Event definition for illusion temple, level 6.</value>
   </data>
+  <data name="EventDefinitionForTheOxEvent" xml:space="preserve">
+    <value>Event definition for the OX event.</value>
+  </data>
 </root>

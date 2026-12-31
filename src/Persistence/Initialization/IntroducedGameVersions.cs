@@ -191,6 +191,7 @@ public static class IntroducedGameVersions
         [(MiniGameType.ImperialGuardian, 5)] = GameVersion.Season5Episode1,
         [(MiniGameType.ImperialGuardian, 6)] = GameVersion.Season5Episode1,
         [(MiniGameType.ImperialGuardian, 7)] = GameVersion.Season5Episode1,
+        [(MiniGameType.OxQuiz, 1)] = GameVersion.Season6Episode3,
     };
 
     /// <summary>

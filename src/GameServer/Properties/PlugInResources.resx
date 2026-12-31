@@ -3029,4 +3029,16 @@
   <data name="MarketTakeBackRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>Handles the request to take back an own item of the market.</value>
   </data>
+  <data name="OxQuizViewPlugIn_Name" xml:space="preserve">
+    <value>OX event</value>
+  </data>
+  <data name="OxQuizViewPlugIn_Description" xml:space="preserve">
+    <value>Shows the registration window and the questions of the OX event to the open source client.</value>
+  </data>
+  <data name="OxQuizEnterRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>OX event: participation requests</value>
+  </data>
+  <data name="OxQuizEnterRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the requests of the players to participate in the OX event.</value>
+  </data>
 </root>

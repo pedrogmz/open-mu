@@ -7630,6 +7630,88 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="OxQuizRegistrationExtended" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="remainingSeconds">The seconds until the registration closes.</param>
+    /// <param name="playerCount">The number of players which are already registered.</param>
+    /// <param name="minimumPlayerCount">The number of players which are required to start the event.</param>
+    /// <param name="maximumPlayerCount">The maximum number of players.</param>
+    /// <param name="minimumLevel">The minimum level of the character.</param>
+    /// <param name="questionCount">The maximum number of questions.</param>
+    /// <param name="answerSeconds">The seconds which the players have to answer a question.</param>
+    /// <remarks>
+    /// Is sent by the server when: The player talked to the guard who registers the players for the OX event, while the registration is open.
+    /// Causes reaction on client side: The client shows the window with the rules of the event and a button to participate. The button sends the OxQuizEnterRequest.
+    /// </remarks>
+    public static async ValueTask SendOxQuizRegistrationExtendedAsync(this IConnection? connection, ushort @remainingSeconds, ushort @playerCount, ushort @minimumPlayerCount, ushort @maximumPlayerCount, ushort @minimumLevel, byte @questionCount, byte @answerSeconds)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = OxQuizRegistrationExtendedRef.Length;
+            var packet = new OxQuizRegistrationExtendedRef(connection.Output.GetSpan(length)[..length]);
+            packet.RemainingSeconds = @remainingSeconds;
+            packet.PlayerCount = @playerCount;
+            packet.MinimumPlayerCount = @minimumPlayerCount;
+            packet.MaximumPlayerCount = @maximumPlayerCount;
+            packet.MinimumLevel = @minimumLevel;
+            packet.QuestionCount = @questionCount;
+            packet.AnswerSeconds = @answerSeconds;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="OxQuizStateExtended" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="phase">The current phase of the event.</param>
+    /// <param name="round">The number of the current question, starting at 1. It is 0 before the first question.</param>
+    /// <param name="roundCount">The maximum number of questions.</param>
+    /// <param name="isContestant">If it is set, the player is still in the game. Otherwise, the player only watches.</param>
+    /// <param name="isAnswerTrue">If it is set, the statement is true and O is the right field. It is only valid in the answer phase.</param>
+    /// <param name="remainingPlayers">The number of players which are still in the game. In the ended phase, it is the number of winners.</param>
+    /// <param name="remainingSeconds">The remaining seconds of the phase.</param>
+    /// <param name="question">The statement which the players have to judge, in the language of the player. It is empty when no question is active.</param>
+    /// <remarks>
+    /// Is sent by the server when: The state of the OX event changed, e.g. because of a new question, or the player entered the map of the running event.
+    /// Causes reaction on client side: The client shows the question, its answer, the remaining time and the number of remaining players. The remaining time is counted down by the client.
+    /// </remarks>
+    public static async ValueTask SendOxQuizStateExtendedAsync(this IConnection? connection, OxQuizStateExtended.OxQuizPhase @phase, byte @round, byte @roundCount, bool @isContestant, bool @isAnswerTrue, ushort @remainingPlayers, ushort @remainingSeconds, string @question)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = OxQuizStateExtendedRef.GetRequiredSize(question);
+            var packet = new OxQuizStateExtendedRef(connection.Output.GetSpan(length)[..length]);
+            packet.Phase = @phase;
+            packet.Round = @round;
+            packet.RoundCount = @roundCount;
+            packet.IsContestant = @isContestant;
+            packet.IsAnswerTrue = @isAnswerTrue;
+            packet.RemainingPlayers = @remainingPlayers;
+            packet.RemainingSeconds = @remainingSeconds;
+            packet.Question = @question;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="ExternalChatMessage" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

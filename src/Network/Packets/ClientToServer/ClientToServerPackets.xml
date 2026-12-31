@@ -4833,6 +4833,18 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>28</SubCode>
+      <Name>OxQuizEnterRequest</Name>
+      <Caption>OX event enter request</Caption>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player clicked on the button to participate in the window which was opened by the OxQuizRegistrationExtended.</SentWhen>
+      <CausedReaction>The server moves the player to the map of the event. If that is not possible, the guard tells the reason.</CausedReaction>
+      <Fields />
+    </Packet>
   <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>F3</Code>

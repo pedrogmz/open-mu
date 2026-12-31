@@ -1450,4 +1450,40 @@ Extensões de inventário: {18}</value>
   <data name="KingOfMuNotEnoughParticipationFormat" xml:space="preserve">
     <value>Sua guild venceu, mas você precisa de pelo menos {0} perto do trono para receber o prêmio.</value>
   </data>
+  <data name="OxQuizEliminated" xml:space="preserve">
+    <value>Você foi eliminado. Pode assistir ao resto do evento daqui ou sair do mapa.</value>
+  </data>
+  <data name="OxQuizNoWinner" xml:space="preserve">
+    <value>O evento OX terminou sem vencedor.</value>
+  </data>
+  <data name="OxQuizWinnerFormat" xml:space="preserve">
+    <value>{0} venceu o evento OX!</value>
+  </data>
+  <data name="OxQuizWinnersFormat" xml:space="preserve">
+    <value>Vencedores do evento OX: {0}!</value>
+  </data>
+  <data name="OxQuizManyWinnersFormat" xml:space="preserve">
+    <value>{0} jogadores venceram o evento OX!</value>
+  </data>
+  <data name="OxQuizRewardFormat" xml:space="preserve">
+    <value>Prêmio do evento OX: {0}.</value>
+  </data>
+  <data name="OxQuizRewardInInboxFormat" xml:space="preserve">
+    <value>Prêmio do evento OX: {0}. O que não coube espera na caixa de entrada: /claim</value>
+  </data>
+  <data name="OxQuizInboxSubject" xml:space="preserve">
+    <value>Evento OX</value>
+  </data>
+  <data name="OxQuizAlreadyRunning" xml:space="preserve">
+    <value>O evento OX já começou. Volte para o próximo.</value>
+  </data>
+  <data name="OxQuizFull" xml:space="preserve">
+    <value>Não há mais vagas no evento OX.</value>
+  </data>
+  <data name="OxQuizNextStartFormat" xml:space="preserve">
+    <value>O próximo evento OX abre em {0} h {1} min.</value>
+  </data>
+  <data name="OxQuizNotPlanned" xml:space="preserve">
+    <value>Não há nenhum evento OX programado.</value>
+  </data>
 </root>

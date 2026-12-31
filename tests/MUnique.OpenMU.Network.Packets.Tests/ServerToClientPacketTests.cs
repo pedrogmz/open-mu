@@ -7707,6 +7707,64 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for OxQuizRegistrationExtended.
+    /// </summary>
+    [Test]
+    public void OxQuizRegistrationExtended_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 16;
+        var actualLength = OxQuizRegistrationExtendedRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'RemainingSeconds' boundary
+        Assert.That(4 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'RemainingSeconds' exceeds packet boundary");
+        
+        // Validate field 'PlayerCount' boundary
+        Assert.That(6 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'PlayerCount' exceeds packet boundary");
+        
+        // Validate field 'MinimumPlayerCount' boundary
+        Assert.That(8 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MinimumPlayerCount' exceeds packet boundary");
+        
+        // Validate field 'MaximumPlayerCount' boundary
+        Assert.That(10 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumPlayerCount' exceeds packet boundary");
+        
+        // Validate field 'MinimumLevel' boundary
+        Assert.That(12 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MinimumLevel' exceeds packet boundary");
+        
+        // Validate field 'QuestionCount' boundary
+        Assert.That(14 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'QuestionCount' exceeds packet boundary");
+        
+        // Validate field 'AnswerSeconds' boundary
+        Assert.That(15 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'AnswerSeconds' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for OxQuizStateExtended.
+    /// </summary>
+    [Test]
+    public void OxQuizStateExtended_PacketSizeValidation()
+    {
+        // Variable-length packet validation
+        // Test GetRequiredSize method with sample data
+        const string testString = "TestData";
+        var calculatedSize = OxQuizStateExtendedRef.GetRequiredSize(testString);
+        var expectedMinSize = Encoding.UTF8.GetByteCount(testString) + 1 + 14;
+        
+        Assert.That(calculatedSize, Is.GreaterThanOrEqualTo(expectedMinSize), 
+            "GetRequiredSize calculation incorrect for string field");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for ExternalChatMessage.
     /// </summary>
     [Test]
