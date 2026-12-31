@@ -31,6 +31,13 @@ internal class AreaSkillShownTargetsTest
     private const short RunicSpear = 295;
     private const short RunePhrase = 296;
     private const short RunicSpearStrengthener = 561;
+    private const short ChargeSlash = 288;
+    private const short WindGlaive = 289;
+    private const short BladeStorm = 290;
+    private const short ChargeSlashStrengthener = 574;
+    private const short ChargeSlashMastery = 575;
+    private const short WindGlaiveStrengthener = 576;
+    private const short WindGlaiveMastery = 577;
     private const int MonsterHealth = 10_000_000;
     private static readonly Point PlayerPosition = new(100, 100);
 
@@ -46,6 +53,10 @@ internal class AreaSkillShownTargetsTest
     [TestCase(RunicSpear)]
     [TestCase(RunePhrase)]
     [TestCase(RunicSpearStrengthener)]
+    [TestCase(WindGlaive)]
+    [TestCase(BladeStorm)]
+    [TestCase(WindGlaiveStrengthener)]
+    [TestCase(WindGlaiveMastery)]
     public async Task ShowsAllTargetsOnceAsync(short skillNumber)
     {
         var (player, monsters) = await CreateFightAsync(3).ConfigureAwait(false);
@@ -57,6 +68,25 @@ internal class AreaSkillShownTargetsTest
         Assert.That(shown[0].SkillNumber, Is.EqualTo(skillNumber));
         Assert.That(shown[0].Targets, Is.EquivalentTo(monsters));
         Assert.That(shown[0].Targets[^1], Is.SameAs(farthest), "The farthest target comes last, although it's the aimed one.");
+    }
+
+    /// <summary>
+    /// Tests that a skill which hits its target directly shows it, when it has an effect there.
+    /// </summary>
+    /// <param name="skillNumber">The number of the skill.</param>
+    [TestCase(ChargeSlash)]
+    [TestCase(ChargeSlashStrengthener)]
+    [TestCase(ChargeSlashMastery)]
+    public async Task ShowsTargetOfDirectHitAsync(short skillNumber)
+    {
+        var (player, monsters) = await CreateFightAsync(2).ConfigureAwait(false);
+        var shown = await PrepareCastAsync(player, skillNumber, SkillType.DirectHit).ConfigureAwait(false);
+
+        await new TargetedSkillDefaultPlugin().PerformSkillAsync(player, monsters[0], (ushort)skillNumber).ConfigureAwait(false);
+
+        Assert.That(shown, Has.Count.EqualTo(1));
+        Assert.That(shown[0].SkillNumber, Is.EqualTo(skillNumber));
+        Assert.That(shown[0].Targets, Is.EqualTo(new[] { monsters[0] }));
     }
 
     /// <summary>
@@ -157,17 +187,25 @@ internal class AreaSkillShownTargetsTest
     /// </summary>
     private static async ValueTask<List<(short SkillNumber, List<IAttackable> Targets)>> CastAsync(Player player, short skillNumber, SkillType skillType, IAttackable? target)
     {
+        var shown = await PrepareCastAsync(player, skillNumber, skillType).ConfigureAwait(false);
+        await new AreaSkillAttackAction().AttackAsync(player, target?.Id ?? ushort.MaxValue, (ushort)skillNumber, player.Position, 0).ConfigureAwait(false);
+        return shown;
+    }
+
+    /// <summary>
+    /// Gives the skill to the player and returns the list to which the shown targets will be added, per call.
+    /// </summary>
+    private static async ValueTask<List<(short SkillNumber, List<IAttackable> Targets)>> PrepareCastAsync(Player player, short skillNumber, SkillType skillType)
+    {
         var shown = new List<(short SkillNumber, List<IAttackable> Targets)>();
         Mock.Get(player.ViewPlugIns.GetPlugIn<IShowChainLightningPlugIn>()!)
             .Setup(p => p.ShowLightningChainAnimationAsync(player, It.IsAny<Skill>(), It.IsAny<IReadOnlyCollection<IAttackable>>()))
             .Callback((IAttacker _, Skill skill, IReadOnlyCollection<IAttackable> targets) => shown.Add((skill.Number, targets.ToList())))
             .Returns(ValueTask.CompletedTask);
 
-        var skill = new BasicModel.Skill { Id = Guid.NewGuid(), Number = skillNumber, SkillType = skillType, DamageType = DamageType.Physical, Range = 5 };
+        var skill = new BasicModel.Skill { Id = Guid.NewGuid(), Number = skillNumber, SkillType = skillType, DamageType = DamageType.Physical, Range = 5, Target = SkillTarget.Explicit };
         await player.SkillList!.AddLearnedSkillAsync(skill).ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
-
-        await new AreaSkillAttackAction().AttackAsync(player, target?.Id ?? ushort.MaxValue, (ushort)skillNumber, player.Position, 0).ConfigureAwait(false);
         return shown;
     }
 }

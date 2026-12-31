@@ -1079,6 +1079,8 @@ internal partial class SkillsInitializer : SkillsInitializerBase
 
     private void CreateSpecialSummonMonsters()
     {
+        IllusionAvatar.CreateMonster(this.Context, this.GameConfiguration);
+
         {
             var monster = this.Context.CreateNew<MonsterDefinition>();
             this.GameConfiguration.Monsters.Add(monster);

@@ -2051,6 +2051,13 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
             }
         }
 
+        /// <summary>Gets IllusionAvatar from the configuration name resources.</summary>
+        public static string IllusionAvatar {
+            get {
+                return ResourceManager.GetString("IllusionAvatar", resourceCulture);
+            }
+        }
+
         /// <summary>Gets GoldenArcher from the configuration name resources.</summary>
         public static string GoldenArcher {
             get {

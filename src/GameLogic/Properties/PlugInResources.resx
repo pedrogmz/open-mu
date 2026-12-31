@@ -531,6 +531,42 @@
   <data name="ForceWaveStrengSkillAction_Description" xml:space="preserve">
     <value>Handles the force wave strengthener skill of the dark lord.</value>
   </data>
+  <data name="IllusionAvatarSkillPlugIn_Name" xml:space="preserve">
+    <value>Illusion Avatar Skill</value>
+  </data>
+  <data name="IllusionAvatarSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the illusion avatar skill of the illusion knight class. It puts a copy of the player on the aimed tile, which fights with the damage and the life of the player.</value>
+  </data>
+  <data name="IllusionAvatarStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Illusion Avatar Strengthener Skill</value>
+  </data>
+  <data name="IllusionAvatarStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the illusion avatar strengthener master skill of the illusion knight class. The copy of the player attacks from farther away.</value>
+  </data>
+  <data name="IllusionAvatarTargetPlugIn_Name" xml:space="preserve">
+    <value>Illusion avatar attacks the target of its owner</value>
+  </data>
+  <data name="IllusionAvatarTargetPlugIn_Description" xml:space="preserve">
+    <value>The copy of an illusion knight attacks the target which its owner hit, unless it is a player.</value>
+  </data>
+  <data name="ChargeSlashSkillPlugIn_Name" xml:space="preserve">
+    <value>Charge Slash Skill</value>
+  </data>
+  <data name="ChargeSlashSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the charge slash skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Charge Slash Strengthener Skill</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the charge slash strengthener skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Name" xml:space="preserve">
+    <value>Charge Slash Mastery Skill</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Description" xml:space="preserve">
+    <value>Handles the charge slash mastery skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.</value>
+  </data>
   <data name="MagicArrowSkillPlugIn_Name" xml:space="preserve">
     <value>Magic Arrow Skill</value>
   </data>

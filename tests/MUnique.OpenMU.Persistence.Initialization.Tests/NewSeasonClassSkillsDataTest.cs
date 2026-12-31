@@ -15,6 +15,7 @@ using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 using MUnique.OpenMU.Persistence.Initialization.PlugIns.CharacterCreated;
 using MUnique.OpenMU.Persistence.Initialization.Skills;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
@@ -121,6 +122,108 @@ internal class NewSeasonClassSkillsDataTest
             Assert.That(settings.MinimumNumberOfHitsPerTarget, Is.EqualTo(hitsPerTarget));
             Assert.That(settings.MaximumNumberOfHitsPerTarget, Is.EqualTo(hitsPerTarget));
             Assert.That(settings.MaximumNumberOfHitsPerAttack, Is.EqualTo(hitsPerAttack));
+        }
+    }
+
+    /// <summary>
+    /// Tests that the area skills of the illusion knight hit as in season 22, in a new database and after the update of an older one.
+    /// </summary>
+    /// <param name="skillNumber">The number of the skill.</param>
+    /// <param name="distance">The length of the triangle in front of the caster, or 0 for a skill which hits around the caster.</param>
+    /// <param name="hitsPerAttack">The hits per attack, or 0 without a limit.</param>
+    /// <returns>The task.</returns>
+    [TestCase(SkillNumber.WindGlaive, 7, 0)]
+    [TestCase(SkillNumber.WindGlaiveStrengthener, 7, 0)]
+    [TestCase(SkillNumber.WindGlaiveMastery, 7, 0)]
+    [TestCase(SkillNumber.BladeStorm, 0, 24)]
+    public async Task IllusionKnightAreaSkillsHitAsInSeason22Async(SkillNumber skillNumber, float distance, int hitsPerAttack)
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        var settings = gameConfiguration.Skills.Single(skill => skill.Number == (short)skillNumber).AreaSkillSettings!;
+        AssertSettings();
+
+        // The settings before the update.
+        var isTriangle = distance > 0;
+        settings.FrustumStartWidth = isTriangle ? 1.5f : 0;
+        settings.FrustumDistance = isTriangle ? 5 : 0;
+        settings.UseTargetAreaFilter = !isTriangle;
+        settings.TargetAreaDiameter = isTriangle ? 0 : 4;
+        settings.DelayBetweenHits = TimeSpan.Zero;
+        settings.MinimumNumberOfHitsPerTarget = 1;
+        settings.MaximumNumberOfHitsPerTarget = 1;
+        settings.MaximumNumberOfHitsPerAttack = 0;
+        await new IllusionKnightSkillHitsUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        AssertSettings();
+
+        // Changed by an administrator: the update leaves them.
+        settings.MinimumNumberOfHitsPerTarget = 1;
+        await new IllusionKnightSkillHitsUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        Assert.That(settings.MinimumNumberOfHitsPerTarget, Is.EqualTo(1));
+
+        void AssertSettings()
+        {
+            Assert.That(settings.UseFrustumFilter, Is.EqualTo(distance > 0));
+            Assert.That(settings.FrustumStartWidth, Is.Zero);
+            Assert.That(settings.FrustumEndWidth, Is.EqualTo(distance > 0 ? 2 : 0));
+            Assert.That(settings.FrustumDistance, Is.EqualTo(distance));
+            Assert.That(settings.UseTargetAreaFilter, Is.False);
+            Assert.That(settings.MinimumNumberOfHitsPerTarget, Is.EqualTo(3));
+            Assert.That(settings.MaximumNumberOfHitsPerTarget, Is.EqualTo(3));
+            Assert.That(settings.MaximumNumberOfHitsPerAttack, Is.EqualTo(hitsPerAttack));
+        }
+    }
+
+    /// <summary>
+    /// Tests that Charge Slash and its master skills hit twice, in a new database and after the update of an older one.
+    /// </summary>
+    /// <param name="skillNumber">The number of the skill.</param>
+    /// <returns>The task.</returns>
+    [TestCase(SkillNumber.ChargeSlash)]
+    [TestCase(SkillNumber.ChargeSlashStrengthener)]
+    [TestCase(SkillNumber.ChargeSlashMastery)]
+    public async Task ChargeSlashHitsTwiceAsync(SkillNumber skillNumber)
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        var skill = gameConfiguration.Skills.Single(s => s.Number == (short)skillNumber);
+        Assert.That(skill.NumberOfHitsPerAttack, Is.EqualTo(2));
+        Assert.That(skill.MovesToTarget, Is.True);
+
+        skill.NumberOfHitsPerAttack = 1;
+        await new IllusionKnightSkillHitsUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        Assert.That(skill.NumberOfHitsPerAttack, Is.EqualTo(2));
+    }
+
+    /// <summary>
+    /// Tests that the Illusion Avatar skills summon the copy of the player, in a new database and after the update of an older one.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task IllusionAvatarSummonsItsMonsterAsync()
+    {
+        var (context, gameConfiguration) = await CreateSeason6ConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        var skill = gameConfiguration.Skills.Single(s => s.Number == (short)SkillNumber.IllusionAvatar);
+        var masterSkill = gameConfiguration.Skills.Single(s => s.Number == (short)SkillNumber.IllusionAvatarStrengthener);
+        AssertConfiguration();
+
+        // The configuration before the update.
+        gameConfiguration.Monsters.Remove(gameConfiguration.Monsters.Single(m => m.Number == IllusionAvatar.MonsterNumber));
+        skill.SkillType = SkillType.DirectHit;
+        masterSkill.SkillType = SkillType.DirectHit;
+        masterSkill.MasterDefinition!.ValueFormula = SkillsInitializer.Formula883;
+        await new IllusionAvatarUpdatePlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        AssertConfiguration();
+
+        void AssertConfiguration()
+        {
+            Assert.That(skill.SkillType, Is.EqualTo(SkillType.SummonMonster));
+            Assert.That(masterSkill.SkillType, Is.EqualTo(SkillType.SummonMonster));
+            Assert.That(masterSkill.MasterDefinition!.ValueFormula, Is.EqualTo("level / 10"));
+            var monster = gameConfiguration.Monsters.Single(m => m.Number == IllusionAvatar.MonsterNumber);
+            Assert.That(monster.AttackRange, Is.EqualTo(6));
+            Assert.That(monster.AttackSkill?.Number, Is.EqualTo((short)SkillNumber.ChargeSlash));
         }
     }
 

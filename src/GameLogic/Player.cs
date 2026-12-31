@@ -1206,6 +1206,18 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     public ValueTask CreateSummonedMonsterAsync(MonsterDefinition definition) => this._summon.CreateAsync(definition);
 
     /// <summary>
+    /// Creates a summoned monster for the player, with its own intelligence, health and additional attributes.
+    /// </summary>
+    /// <param name="definition">The definition.</param>
+    /// <param name="intelligence">The intelligence.</param>
+    /// <param name="position">The position at which it appears.</param>
+    /// <param name="health">The maximum health.</param>
+    /// <param name="attributes">The values which are added to the attributes of the definition.</param>
+    /// <exception cref="InvalidOperationException">Can't add the player summon for a player which isn't spawned yet.</exception>
+    public ValueTask CreateSummonedMonsterAsync(MonsterDefinition definition, SummonedMonsterIntelligence intelligence, Point position, int health, IEnumerable<(AttributeDefinition Attribute, float Value)> attributes)
+        => this._summon.CreateAsync(definition, intelligence, position, health, attributes);
+
+    /// <summary>
     /// Notifies the player object that the summoned monster died.
     /// </summary>
     public void SummonDied() => this._summon.OnDied();

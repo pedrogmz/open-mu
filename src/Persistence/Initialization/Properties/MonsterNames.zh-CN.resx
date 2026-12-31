@@ -308,6 +308,9 @@
   <data name="Bali" xml:space="preserve">
     <value>巴里</value>
   </data>
+  <data name="IllusionAvatar" xml:space="preserve">
+    <value>幻影分身</value>
+  </data>
   <data name="GoldenArcher" xml:space="preserve">
     <value>黄金弓箭手</value>
   </data>
