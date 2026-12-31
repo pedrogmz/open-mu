@@ -65,7 +65,7 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
     }
 
     /// <inheritdoc/>
-    public void Pause()
+    public virtual void Pause()
     {
         this._aiTimer?.Dispose();
         this._aiTimer = null;

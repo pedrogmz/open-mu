@@ -146,6 +146,25 @@ internal class IllusionAvatarTest
         Assert.That(avatar.Position, Is.EqualTo(new Point(121, 100)));
     }
 
+    /// <summary>
+    /// Tests that the avatar also returns when its owner teleports out of its sight, which pauses its intelligence.
+    /// </summary>
+    [Test]
+    public async Task AvatarReturnsWhenItsOwnerTeleportsOutOfSightAsync()
+    {
+        var player = await CreatePlayerAsync().ConfigureAwait(false);
+        await player.CurrentMap!.MoveAsync(player, PlayerPosition, new Nito.AsyncEx.AsyncLock(), MoveType.Instant).ConfigureAwait(false);
+        var avatar = await CastAsync(player, AimedPosition).ConfigureAwait(false);
+        Assert.That(avatar.Observers, Has.Member(player));
+
+        await player.MoveAsync(new Point(160, 160)).ConfigureAwait(false);
+        await WaitForAsync(() => avatar.Position != AimedPosition).ConfigureAwait(false);
+
+        Assert.That(avatar.Position, Is.EqualTo(new Point(161, 160)));
+        await WaitForAsync(() => avatar.Observers.Contains(player)).ConfigureAwait(false);
+        Assert.That(avatar.Observers, Has.Member(player));
+    }
+
     private static async ValueTask<Player> CreatePlayerAsync()
     {
         var gameContext = GameContextTestHelper.CreateGameContext();

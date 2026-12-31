@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.NPC;
 
+using System.Diagnostics;
 using MUnique.OpenMU.GameLogic.PlayerActions.Skills;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
@@ -64,6 +65,21 @@ public sealed class IllusionAvatarIntelligence : SummonedMonsterIntelligence
         }
     }
 
+    /// <inheritdoc />
+    /// <remarks>
+    /// The intelligence pauses when nobody sees the avatar anymore, e.g. because its owner teleported away.
+    /// It has to return right then, because there won't be another tick.
+    /// </remarks>
+    public override void Pause()
+    {
+        base.Pause();
+        if (this.IsLeftBehind())
+        {
+            // Detached, because it's called while the observers of the avatar are locked.
+            _ = Task.Run(this.ReturnWhenPausedAsync);
+        }
+    }
+
     /// <summary>
     /// Makes the avatar attack what its owner attacks, unless that's a player.
     /// </summary>
@@ -88,13 +104,12 @@ public sealed class IllusionAvatarIntelligence : SummonedMonsterIntelligence
     /// <inheritdoc />
     protected override async ValueTask<bool> CanAttackAsync()
     {
-        if (!this.Owner.IsAlive || this.Owner.GetDistanceTo(this.Monster) <= MaximumDistanceToOwner)
+        if (!this.IsLeftBehind())
         {
             return true;
         }
 
-        this.CurrentTarget = null;
-        await this.Monster.MoveAsync(this.GetWalkablePoint(this.Owner.Position, 1, 0)).ConfigureAwait(false);
+        await this.ReturnToOwnerAsync().ConfigureAwait(false);
         return false;
     }
 
@@ -155,6 +170,36 @@ public sealed class IllusionAvatarIntelligence : SummonedMonsterIntelligence
             .Prepend(aimedTarget)
             .Take(MaximumTargets)
             .ToList();
+    }
+
+    /// <summary>
+    /// Determines whether the owner is too far away on the same map. An avatar which is being removed has no bucket anymore.
+    /// </summary>
+    private bool IsLeftBehind()
+        => this.Owner.IsAlive
+            && this.Monster is { IsAlive: true, NewBucket: not null }
+            && this.Owner.CurrentMap == this.Monster.CurrentMap
+            && this.Owner.GetDistanceTo(this.Monster) > MaximumDistanceToOwner;
+
+    private async Task ReturnWhenPausedAsync()
+    {
+        try
+        {
+            if (this.IsLeftBehind())
+            {
+                await this.ReturnToOwnerAsync().ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.Fail(ex.Message, ex.StackTrace);
+        }
+    }
+
+    private ValueTask ReturnToOwnerAsync()
+    {
+        this.CurrentTarget = null;
+        return this.Monster.MoveAsync(this.GetWalkablePoint(this.Owner.Position, 1, 0));
     }
 
     private Point GetWalkablePoint(Point point, int offsetX, int offsetY)
