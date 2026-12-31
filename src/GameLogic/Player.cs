@@ -14,6 +14,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.MiniGames;
+using MUnique.OpenMU.GameLogic.MiniGames.OxQuiz;
 using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Pet;
@@ -2034,13 +2035,20 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <param name="character">The character.</param>
     private void MoveOutOfMiniGameMap(Character character)
     {
-        if (character.CurrentMap is not { } map
-            || this.GameContext.Configuration.MiniGameDefinitions?.Any(definition => Equals(definition.Entrance?.Map, map)) is not true)
+        if (character.CurrentMap is not { } map)
         {
             return;
         }
 
-        var targetMap = this.GameContext.Configuration.GetActiveSpawnMap(map.SafezoneMap, character.CharacterClass?.HomeMap);
+        var isLeftInQuiz = OxQuizArena.IsLeftInColiseum(this.GameContext.Configuration, character);
+        if (!isLeftInQuiz && !this.GameContext.Configuration.IsMiniGameOnlyMap(map))
+        {
+            return;
+        }
+
+        var targetMap = this.GameContext.Configuration.GetActiveSpawnMap(
+            isLeftInQuiz ? OxQuizArena.GetRegistrationMap(this.GameContext.Configuration) : map.SafezoneMap,
+            character.CharacterClass?.HomeMap);
         if (targetMap?.GetSafezoneGate() is not { } spawnGate)
         {
             this.Logger.LogWarning("Character {character} is on the mini game map {map}, but there is no safezone to move it to.", character, map);

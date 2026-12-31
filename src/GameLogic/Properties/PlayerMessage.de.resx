@@ -1288,4 +1288,40 @@ Inventarerweiterungen: {18}</value>
   <data name="KingOfMuNotEnoughParticipationFormat" xml:space="preserve">
     <value>Deine Gilde hat gewonnen, aber für die Belohnung musst du mindestens {0} am Thron gewesen sein.</value>
   </data>
+  <data name="OxQuizEliminated" xml:space="preserve">
+    <value>Du bist ausgeschieden. Du kannst von hier aus zuschauen oder die Karte verlassen.</value>
+  </data>
+  <data name="OxQuizNoWinner" xml:space="preserve">
+    <value>Das OX-Event endete ohne Gewinner.</value>
+  </data>
+  <data name="OxQuizWinnerFormat" xml:space="preserve">
+    <value>{0} hat das OX-Event gewonnen!</value>
+  </data>
+  <data name="OxQuizWinnersFormat" xml:space="preserve">
+    <value>Die Gewinner des OX-Events: {0}!</value>
+  </data>
+  <data name="OxQuizManyWinnersFormat" xml:space="preserve">
+    <value>{0} Spieler haben das OX-Event gewonnen!</value>
+  </data>
+  <data name="OxQuizRewardFormat" xml:space="preserve">
+    <value>Belohnung für das OX-Event: {0}.</value>
+  </data>
+  <data name="OxQuizRewardInInboxFormat" xml:space="preserve">
+    <value>Belohnung für das OX-Event: {0}. Was nicht passte, wartet im Posteingang: /claim</value>
+  </data>
+  <data name="OxQuizInboxSubject" xml:space="preserve">
+    <value>OX-Event</value>
+  </data>
+  <data name="OxQuizAlreadyRunning" xml:space="preserve">
+    <value>Das OX-Event läuft schon. Komm zum nächsten wieder.</value>
+  </data>
+  <data name="OxQuizFull" xml:space="preserve">
+    <value>Im OX-Event ist kein Platz mehr frei.</value>
+  </data>
+  <data name="OxQuizNextStartFormat" xml:space="preserve">
+    <value>Das nächste OX-Event öffnet in {0} Std. {1} Min.</value>
+  </data>
+  <data name="OxQuizNotPlanned" xml:space="preserve">
+    <value>Es ist kein OX-Event geplant.</value>
+  </data>
 </root>

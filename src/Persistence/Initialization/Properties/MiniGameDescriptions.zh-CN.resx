@@ -132,4 +132,7 @@
   <data name="EventDefinitionForIllusionTempleEventLevel6" xml:space="preserve">
     <value>幻影寺院6的活动配置。</value>
   </data>
+  <data name="EventDefinitionForTheOxEvent" xml:space="preserve">
+    <value>OX活动配置。</value>
+  </data>
 </root>

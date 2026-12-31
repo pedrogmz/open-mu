@@ -132,4 +132,7 @@
   <data name="IllusionTemple6" xml:space="preserve">
     <value>Illusion Temple 6</value>
   </data>
+  <data name="OxQuiz" xml:space="preserve">
+    <value>OX</value>
+  </data>
 </root>

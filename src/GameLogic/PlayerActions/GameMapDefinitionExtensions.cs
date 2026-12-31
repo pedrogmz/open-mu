@@ -55,6 +55,17 @@ public static class GameMapDefinitionExtensions
     }
 
     /// <summary>
+    /// Determines whether the map is only used by mini games. A map which is also in the warp list, e.g.
+    /// the arena, is a regular map, of which the mini game just uses its own copy.
+    /// </summary>
+    /// <param name="configuration">The game configuration.</param>
+    /// <param name="map">The map.</param>
+    /// <returns><c>true</c>, if characters are only on this map while they take part in a mini game.</returns>
+    public static bool IsMiniGameOnlyMap(this GameConfiguration configuration, GameMapDefinition map)
+        => configuration.MiniGameDefinitions?.Any(definition => Equals(definition.Entrance?.Map, map)) is true
+           && configuration.WarpList?.Any(warp => Equals(warp.Gate?.Map, map)) is not true;
+
+    /// <summary>
     /// Gets the safezone gate of a map.
     /// </summary>
     /// <param name="gameMapDefinition">The game map definition.</param>

@@ -45,6 +45,7 @@ public class TestEventChatCommandPlugIn : ChatCommandPlugInBase<TestEventChatCom
         { "doppelganger", MiniGameType.Doppelganger },
         { "ig", MiniGameType.ImperialGuardian },
         { "imperialguardian", MiniGameType.ImperialGuardian },
+        { "ox", MiniGameType.OxQuiz },
     };
 
     private readonly StartMiniGameTestRunAction _action = new();
@@ -92,7 +93,7 @@ public class TestEventChatCommandPlugIn : ChatCommandPlugInBase<TestEventChatCom
     {
         if (arguments.EventName is not { } eventName || !EventNames.TryGetValue(eventName, out var miniGameType))
         {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.TestRunUnknownEventFormat), arguments.EventName, "ds, bc, cc, it, dg, ig").ConfigureAwait(false);
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.TestRunUnknownEventFormat), arguments.EventName, "ds, bc, cc, it, dg, ig, ox").ConfigureAwait(false);
             return;
         }
 
@@ -114,7 +115,7 @@ public class TestEventChatCommandPlugIn : ChatCommandPlugInBase<TestEventChatCom
         /// Gets or sets the event: ds, bc, cc, it, dg or ig (or its full name, e.g. devilsquare).
         /// </summary>
         [Argument("event")]
-        [ValidValues("ds", "bc", "cc", "it", "dg", "ig")]
+        [ValidValues("ds", "bc", "cc", "it", "dg", "ig", "ox")]
         public string? EventName { get; set; }
 
         /// <summary>

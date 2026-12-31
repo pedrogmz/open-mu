@@ -328,5 +328,12 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("EventDefinitionForIllusionTempleEventLevel6", resourceCulture);
             }
         }
+
+        /// <summary>Gets EventDefinitionForTheOxEvent from the configuration name resources.</summary>
+        public static string EventDefinitionForTheOxEvent {
+            get {
+                return ResourceManager.GetString("EventDefinitionForTheOxEvent", resourceCulture);
+            }
+        }
     }
 }

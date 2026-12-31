@@ -222,4 +222,40 @@
   <data name="KingOfMuNotEnoughParticipationFormat" xml:space="preserve">
     <value>您的战盟获胜了，但您需要在王座附近至少停留{0}才能获得奖励。</value>
   </data>
+  <data name="OxQuizEliminated" xml:space="preserve">
+    <value>你已被淘汰。你可以在这里观看，或离开地图。</value>
+  </data>
+  <data name="OxQuizNoWinner" xml:space="preserve">
+    <value>OX活动结束，没有获胜者。</value>
+  </data>
+  <data name="OxQuizWinnerFormat" xml:space="preserve">
+    <value>{0} 赢得了OX活动！</value>
+  </data>
+  <data name="OxQuizWinnersFormat" xml:space="preserve">
+    <value>OX活动获胜者：{0}！</value>
+  </data>
+  <data name="OxQuizManyWinnersFormat" xml:space="preserve">
+    <value>{0} 名玩家赢得了OX活动！</value>
+  </data>
+  <data name="OxQuizRewardFormat" xml:space="preserve">
+    <value>OX活动奖励：{0}。</value>
+  </data>
+  <data name="OxQuizRewardInInboxFormat" xml:space="preserve">
+    <value>OX活动奖励：{0}。放不下的物品在收件箱：/claim</value>
+  </data>
+  <data name="OxQuizInboxSubject" xml:space="preserve">
+    <value>OX活动</value>
+  </data>
+  <data name="OxQuizAlreadyRunning" xml:space="preserve">
+    <value>OX活动已经开始，请参加下一场。</value>
+  </data>
+  <data name="OxQuizFull" xml:space="preserve">
+    <value>OX 活动已满员。</value>
+  </data>
+  <data name="OxQuizNextStartFormat" xml:space="preserve">
+    <value>下一场OX活动将在{0}小时{1}分钟后开放。</value>
+  </data>
+  <data name="OxQuizNotPlanned" xml:space="preserve">
+    <value>目前没有计划OX活动。</value>
+  </data>
 </root>

@@ -18,7 +18,7 @@ internal static class CharacterPlacement
     /// <param name="map">The map.</param>
     /// <returns><c>false</c> for inactive maps and maps of mini games, from which characters are moved away.</returns>
     internal static bool IsPossibleMap(GameConfiguration configuration, GameMapDefinition map)
-        => map.IsActive && configuration.MiniGameDefinitions?.Any(definition => Equals(definition.Entrance?.Map, map)) is not true;
+        => map.IsActive && !configuration.IsMiniGameOnlyMap(map);
 
     /// <summary>Refuses a place at which the character couldn't enter the game.</summary>
     /// <param name="configuration">The configuration.</param>
