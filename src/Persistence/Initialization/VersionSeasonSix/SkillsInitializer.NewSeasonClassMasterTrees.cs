@@ -151,7 +151,7 @@ internal partial class SkillsInitializer
         this.CreateSkill(SkillNumber.Haste, LocalizedString.FromResource(() => SkillNames.Haste), CharacterClasses.RuneSpellMasterAndGrandRuneMaster, abilityConsumption: 50, levelRequirement: 400, skillType: SkillType.Buff, skillTarget: SkillTarget.ImplicitParty, cooldownMinutes: 2);
 
         // Illusion Knight
-        this.CreateSkill(SkillNumber.IllusionAvatar, LocalizedString.FromResource(() => SkillNames.IllusionAvatar), CharacterClasses.MirageKnightAndIllusionMaster, DamageType.Physical, 200, 6, manaConsumption: 40, levelRequirement: 100);
+        this.CreateSkill(SkillNumber.IllusionAvatar, LocalizedString.FromResource(() => SkillNames.IllusionAvatar), CharacterClasses.MirageKnightAndIllusionMaster, DamageType.Physical, 200, 6, manaConsumption: 40, levelRequirement: 100, skillType: SkillType.SummonMonster);
         this.CreateSkill(SkillNumber.IllusionBlade, LocalizedString.FromResource(() => SkillNames.IllusionBlade), CharacterClasses.AllIllusionKnights, manaConsumption: 40, levelRequirement: 25, skillType: SkillType.Buff, targetRestriction: SkillTargetRestriction.Self);
     }
 
@@ -218,8 +218,8 @@ internal partial class SkillsInitializer
         this.CreateSkill(SkillNumber.HasteMastery, LocalizedString.FromResource(() => SkillNames.HasteMastery), CharacterClasses.GrandRuneMaster, abilityConsumption: 50, levelRequirement: 400, cooldownMinutes: 2);
 
         // Illusion Master
-        this.CreateSkill(SkillNumber.ChargeSlashStrengthener, LocalizedString.FromResource(() => SkillNames.ChargeSlashStrengthener), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25);
-        this.CreateSkill(SkillNumber.ChargeSlashMastery, LocalizedString.FromResource(() => SkillNames.ChargeSlashMastery), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25);
+        this.CreateSkill(SkillNumber.ChargeSlashStrengthener, LocalizedString.FromResource(() => SkillNames.ChargeSlashStrengthener), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25, hitsPerAttack: IllusionKnightSkillHits.ChargeSlashHits);
+        this.CreateSkill(SkillNumber.ChargeSlashMastery, LocalizedString.FromResource(() => SkillNames.ChargeSlashMastery), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 6, manaConsumption: 3, levelRequirement: 25, hitsPerAttack: IllusionKnightSkillHits.ChargeSlashHits);
         this.CreateSkill(SkillNumber.WindGlaiveStrengthener, LocalizedString.FromResource(() => SkillNames.WindGlaiveStrengthener), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 5, manaConsumption: 6, levelRequirement: 45);
         this.CreateSkill(SkillNumber.WindGlaiveMastery, LocalizedString.FromResource(() => SkillNames.WindGlaiveMastery), CharacterClasses.IllusionMaster, DamageType.Physical, distance: 5, manaConsumption: 6, levelRequirement: 45);
         this.CreateSkill(SkillNumber.IllusionBladeStrengthener, LocalizedString.FromResource(() => SkillNames.IllusionBladeStrengthener), CharacterClasses.IllusionMaster, manaConsumption: 40, levelRequirement: 25);
@@ -263,7 +263,7 @@ internal partial class SkillsInitializer
         this.AddMasterSkillDefinition(SkillNumber.WindGlaiveMastery, SkillNumber.WindGlaiveStrengthener, SkillNumber.Undefined, 2, 4, SkillNumber.WindGlaiveStrengthener, 10, FormulaIllusionKnightStrengthener);
         this.AddMasterSkillDefinition(SkillNumber.IllusionBladeStrengthener, SkillNumber.IllusionBlade, SkillNumber.Undefined, 2, 4, SkillNumber.IllusionBlade, 20, FormulaFivePerLevel, FormulaFivePerLevel, Stats.AttackSpeedAny, AggregateType.AddRaw);
         this.AddMasterSkillDefinition(SkillNumber.IllusionBladeMastery, SkillNumber.IllusionBladeStrengthener, SkillNumber.Undefined, 2, 5, SkillNumber.IllusionBladeStrengthener, 10, Formula1, Formula1, Stats.AttackSpeedAny, AggregateType.AddRaw);
-        this.AddMasterSkillDefinition(SkillNumber.IllusionAvatarStrengthener, SkillNumber.IllusionAvatar, SkillNumber.Undefined, 2, 5, SkillNumber.IllusionAvatar, 10, Formula883);
+        this.AddMasterSkillDefinition(SkillNumber.IllusionAvatarStrengthener, SkillNumber.IllusionAvatar, SkillNumber.Undefined, 2, 5, SkillNumber.IllusionAvatar, 10, IllusionAvatar.AttackRangeFormula);
         this.AddPassiveMasterSkillDefinition(SkillNumber.BladeStrengthener, Stats.OneHandedSwordBonusDamage, AggregateType.AddRaw, FormulaBladeStrengthener, 2, 3);
         this.AddPassiveMasterSkillDefinition(SkillNumber.BladeMastery, Stats.WeaponMasteryAttackSpeed, AggregateType.AddRaw, FormulaBladeMastery, 3, 3, SkillNumber.BladeStrengthener, SkillNumber.Undefined, 10);
     }

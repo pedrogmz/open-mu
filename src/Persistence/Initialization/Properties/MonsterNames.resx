@@ -308,6 +308,9 @@
   <data name="Bali" xml:space="preserve">
     <value>Bali</value>
   </data>
+  <data name="IllusionAvatar" xml:space="preserve">
+    <value>Illusion Avatar</value>
+  </data>
   <data name="GoldenArcher" xml:space="preserve">
     <value>Golden Archer</value>
   </data>

@@ -9,6 +9,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.World;
+using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -112,6 +113,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             return;
         }
 
+        var startPosition = player.Position;
         if (skill.MovesToTarget)
         {
             await player.MoveAsync(target.Position).ConfigureAwait(false);
@@ -133,7 +135,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
         }
         else
         {
-            appliedSkill = await this.ApplySkillAsync(player, target, skillEntry).ConfigureAwait(false);
+            appliedSkill = await this.ApplySkillAsync(player, target, skillEntry, startPosition).ConfigureAwait(false);
         }
 
         await player.ForEachWorldObserverAsync<IShowSkillAnimationPlugIn>(p => p.ShowSkillAnimationAsync(player, appliedSkill.Target, appliedSkill.Skill, appliedSkill.Success), true).ConfigureAwait(false);
@@ -156,8 +158,9 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
     /// <param name="player">The player.</param>
     /// <param name="targetedTarget">The skill target.</param>
     /// <param name="skill">The skill.</param>
+    /// <param name="startPosition">The position of the player before the skill moved it to the target.</param>
     /// <returns>The list of targets.</returns>
-    protected virtual IEnumerable<IAttackable> DetermineTargets(Player player, IAttackable targetedTarget, Skill skill)
+    protected virtual IEnumerable<IAttackable> DetermineTargets(Player player, IAttackable targetedTarget, Skill skill, Point startPosition)
     {
         if (skill.Target == SkillTarget.ImplicitPlayer)
         {
@@ -238,13 +241,36 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
         return Enumerable.Empty<IAttackable>();
     }
 
-    private async ValueTask<(bool Success, Skill Skill, IAttackable Target)> ApplySkillAsync(Player player, IAttackable targetedTarget, SkillEntry skillEntry)
+    /// <summary>
+    /// Hits a target of a skill which directly hits its targets. It can be overridden by derived classes which hit in another way.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="target">The target.</param>
+    /// <param name="skillEntry">The skill entry.</param>
+    /// <param name="isCombo">If set to <c>true</c>, the hit completes a combo.</param>
+    /// <returns>The info about the first hit, if it's known, and whether the skill had success.</returns>
+    protected virtual async ValueTask<(HitInfo? HitInfo, bool Success)> HitTargetAsync(Player player, IAttackable target, SkillEntry skillEntry, bool isCombo)
+    {
+        var numberOfHits = skillEntry.Skill?.NumberOfHitsPerAttack ?? 1;
+        var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, 1, numberOfHits > 1 ? false : null).ConfigureAwait(false);
+        player.LastAttackedTarget.SetTarget(target);
+        var success = await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false);
+
+        for (int hit = 2; hit <= numberOfHits; hit++)
+        {
+            await target.AttackByAsync(player, skillEntry, isCombo, 1, hit == numberOfHits).ConfigureAwait(false);
+        }
+
+        return (hitInfo, success);
+    }
+
+    private async ValueTask<(bool Success, Skill Skill, IAttackable Target)> ApplySkillAsync(Player player, IAttackable targetedTarget, SkillEntry skillEntry, Point startPosition)
     {
         skillEntry.ThrowNotInitializedProperty(skillEntry.Skill is null, nameof(skillEntry.Skill));
         var skill = skillEntry.Skill;
         var success = false;
         Skill? animatedSkill = null;
-        var targets = this.DetermineTargets(player, targetedTarget, skill);
+        var targets = this.DetermineTargets(player, targetedTarget, skill, startPosition);
         bool isCombo = false;
         if (skill.SkillType is SkillType.DirectHit or SkillType.CastleSiegeSkill
             && player.ComboState is { } comboState
@@ -256,20 +282,20 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             isCombo = await comboState.RegisterSkillAsync(skill).ConfigureAwait(false);
         }
 
+        if (this.IsDirectHitSkill(skill) && AreaSkillAttackAction.IsShownAtTargets(skill))
+        {
+            var shownTargets = targets.Where(target => target != player && !target.IsAtSafezone()).ToList();
+            await AreaSkillAttackAction.ShowTargetsAsync(player, skill, player.IsAtSafezone() ? [] : shownTargets).ConfigureAwait(false);
+        }
+
         foreach (var target in targets)
         {
             if (this.IsDirectHitSkill(skill))
             {
                 if (!target.IsAtSafezone() && !player.IsAtSafezone() && target != player)
                 {
-                    var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, 1, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
-                    player.LastAttackedTarget.SetTarget(target);
-                    success = await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false) || success;
-
-                    for (int hit = 2; hit <= skill.NumberOfHitsPerAttack; hit++)
-                    {
-                        await target.AttackByAsync(player, skillEntry, isCombo, 1, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
-                    }
+                    var (hitInfo, hitSuccess) = await this.HitTargetAsync(player, target, skillEntry, isCombo).ConfigureAwait(false);
+                    success = hitSuccess || success;
 
                     if (hitInfo is { SkillEntry.Skill: not null } && skillEntry != hitInfo.Value.SkillEntry)
                     {

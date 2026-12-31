@@ -50,7 +50,12 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
     /// <summary>
     /// Gets the current target.
     /// </summary>
-    protected IAttackable? CurrentTarget { get; private set; }
+    protected IAttackable? CurrentTarget { get; private protected set; }
+
+    /// <summary>
+    /// Gets the distance from which the monster attacks its target.
+    /// </summary>
+    protected virtual int AttackRange => this.Monster.Definition.AttackRange;
 
     /// <inheritdoc/>
     public void Start()
@@ -61,7 +66,7 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
     }
 
     /// <inheritdoc/>
-    public void Pause()
+    public virtual void Pause()
     {
         this._aiTimer?.Dispose();
         this._aiTimer = null;
@@ -158,6 +163,12 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
     protected virtual ValueTask<bool> CanAttackAsync() => ValueTask.FromResult(true);
 
     /// <summary>
+    /// Attacks the target, which is in the attack range and in sight.
+    /// </summary>
+    /// <param name="target">The target.</param>
+    protected virtual ValueTask AttackTargetAsync(IAttackable target) => this.Monster.AttackAsync(target);
+
+    /// <summary>
     /// Handles the tick when no target is available, moves the monster randomly.
     /// </summary>
     protected virtual async ValueTask TickWithoutTargetAsync()
@@ -243,13 +254,13 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
         // line only when the target is already in range. Without sight the monster
         // falls through to WalkToAsync below and paths around the wall instead of
         // shooting through it.
-        if (this.CurrentTarget.IsInRange(this.Monster.Position, this.Monster.Definition.AttackRange)
+        if (this.CurrentTarget.IsInRange(this.Monster.Position, this.AttackRange)
             && !this.Monster.IsAtSafezone()
             && this.Monster.HasLineOfSightTo(this.CurrentTarget))
         {
             if (!ItemRarityCombat.MissesAttackTurn(this.Monster))
             {
-                await this.Monster.AttackAsync(this.CurrentTarget).ConfigureAwait(false);
+                await this.AttackTargetAsync(this.CurrentTarget).ConfigureAwait(false);
             }
 
             return;
@@ -264,7 +275,7 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
         // walk toward it to get into a hittable position.
         if (this.CurrentTarget.IsInRange(this.Monster.Position, this.Monster.Definition.ViewRange + 1))
         {
-            var walkTarget = this.Monster.CurrentMap!.Terrain.GetRandomCoordinate(this.CurrentTarget.Position, this.Monster.Definition.AttackRange);
+            var walkTarget = this.Monster.CurrentMap!.Terrain.GetRandomCoordinate(this.CurrentTarget.Position, (byte)this.AttackRange);
             if (await this.Monster.WalkToAsync(walkTarget).ConfigureAwait(false))
             {
                 return;

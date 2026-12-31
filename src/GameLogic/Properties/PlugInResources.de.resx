@@ -495,6 +495,66 @@
   <data name="ForceWaveStrengSkillAction_Description" xml:space="preserve">
     <value>Verarbeitet die Fähigkeit Force Wave Strengthener des Dunklen Lords.</value>
   </data>
+  <data name="IllusionAvatarSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Illusion Avatar</value>
+  </data>
+  <data name="IllusionAvatarSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Illusion Avatar der Klasse Illusionsritter. Sie stellt eine Kopie des Spielers auf das anvisierte Feld, die mit dem Schaden und dem Leben des Spielers kämpft.</value>
+  </data>
+  <data name="IllusionAvatarStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Illusion Avatar Strengthener</value>
+  </data>
+  <data name="IllusionAvatarStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Meisterfähigkeit Illusion Avatar Strengthener der Klasse Illusionsritter. Die Kopie des Spielers greift aus größerer Entfernung an.</value>
+  </data>
+  <data name="IllusionAvatarTargetPlugIn_Name" xml:space="preserve">
+    <value>Illusion Avatar greift das Ziel seines Besitzers an</value>
+  </data>
+  <data name="IllusionAvatarTargetPlugIn_Description" xml:space="preserve">
+    <value>Die Kopie eines Illusionsritters greift das Ziel an, das ihr Besitzer getroffen hat, außer es ist ein Spieler.</value>
+  </data>
+  <data name="ChargeSlashSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Charge Slash</value>
+  </data>
+  <data name="ChargeSlashSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Charge Slash der Klasse Illusionsritter. Sie stürmt zum Ziel und trifft bis zu acht Ziele in einem Fächer.</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Charge Slash Strengthener</value>
+  </data>
+  <data name="ChargeSlashStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Charge Slash Strengthener der Klasse Illusionsritter. Sie stürmt zum Ziel und trifft bis zu acht Ziele in einem Fächer.</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Charge Slash Mastery</value>
+  </data>
+  <data name="ChargeSlashMasterySkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Charge Slash Mastery der Klasse Illusionsritter. Sie stürmt zum Ziel und trifft bis zu acht Ziele in einem Fächer.</value>
+  </data>
+  <data name="MagicArrowSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Magic Arrow</value>
+  </data>
+  <data name="MagicArrowSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Magic Arrow der Klasse Runenmagier. Sie schießt mehrere Pfeile nacheinander, und jeder trifft das Ziel und andere an derselben Stelle.</value>
+  </data>
+  <data name="MagicArrowStrengthenerSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Magic Arrow Strengthener</value>
+  </data>
+  <data name="MagicArrowStrengthenerSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Magic Arrow Strengthener der Klasse Runenmagier.</value>
+  </data>
+  <data name="MagicArrowMasterySkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Magic Arrow Mastery</value>
+  </data>
+  <data name="MagicArrowMasterySkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Magic Arrow Mastery der Klasse Runenmagier. Sie schießt einen Pfeil mehr, und jeder Pfeil trifft zweimal.</value>
+  </data>
+  <data name="PlasmaBallSkillPlugIn_Name" xml:space="preserve">
+    <value>Fähigkeit Plasma Ball</value>
+  </data>
+  <data name="PlasmaBallSkillPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Fähigkeit Plasma Ball der Klasse Runenmagier. Die Kugel entfernt sich langsam vom Anwender und trifft die nächsten Ziele um sich herum immer wieder.</value>
+  </data>
   <data name="NovaSkillStartPlugin_Name" xml:space="preserve">
     <value>Start der Fähigkeit Nova</value>
   </data>

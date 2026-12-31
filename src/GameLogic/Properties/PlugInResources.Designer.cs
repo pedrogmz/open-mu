@@ -6271,6 +6271,186 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Illusion Avatar Skill.
+        /// </summary>
+        public static string IllusionAvatarSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionAvatarSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the illusion avatar skill of the illusion knight class. It puts a copy of the player on the aimed tile, which fights with the damage and the life of the player.
+        /// </summary>
+        public static string IllusionAvatarSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionAvatarSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Avatar Strengthener Skill.
+        /// </summary>
+        public static string IllusionAvatarStrengthenerSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionAvatarStrengthenerSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the illusion avatar strengthener master skill of the illusion knight class. The copy of the player attacks from farther away.
+        /// </summary>
+        public static string IllusionAvatarStrengthenerSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionAvatarStrengthenerSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion avatar attacks the target of its owner.
+        /// </summary>
+        public static string IllusionAvatarTargetPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionAvatarTargetPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy of an illusion knight attacks the target which its owner hit, unless it is a player.
+        /// </summary>
+        public static string IllusionAvatarTargetPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionAvatarTargetPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Skill.
+        /// </summary>
+        public static string ChargeSlashSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ChargeSlashSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the charge slash skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.
+        /// </summary>
+        public static string ChargeSlashSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ChargeSlashSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Strengthener Skill.
+        /// </summary>
+        public static string ChargeSlashStrengthenerSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ChargeSlashStrengthenerSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the charge slash strengthener skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.
+        /// </summary>
+        public static string ChargeSlashStrengthenerSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ChargeSlashStrengthenerSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Slash Mastery Skill.
+        /// </summary>
+        public static string ChargeSlashMasterySkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ChargeSlashMasterySkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the charge slash mastery skill of the illusion knight class. It rushes to the target and hits up to eight targets within a fan.
+        /// </summary>
+        public static string ChargeSlashMasterySkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ChargeSlashMasterySkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Skill.
+        /// </summary>
+        public static string MagicArrowSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("MagicArrowSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the magic arrow skill of the rune wizard class. It shoots several arrows one after another, and each one hits the target and others at the same place.
+        /// </summary>
+        public static string MagicArrowSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("MagicArrowSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Strengthener Skill.
+        /// </summary>
+        public static string MagicArrowStrengthenerSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("MagicArrowStrengthenerSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the magic arrow strengthener skill of the rune wizard class.
+        /// </summary>
+        public static string MagicArrowStrengthenerSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("MagicArrowStrengthenerSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Arrow Mastery Skill.
+        /// </summary>
+        public static string MagicArrowMasterySkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("MagicArrowMasterySkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the magic arrow mastery skill of the rune wizard class. It shoots one more arrow, and each arrow hits twice.
+        /// </summary>
+        public static string MagicArrowMasterySkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("MagicArrowMasterySkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plasma Ball Skill.
+        /// </summary>
+        public static string PlasmaBallSkillPlugIn_Name {
+            get {
+                return ResourceManager.GetString("PlasmaBallSkillPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the plasma ball skill of the rune wizard class. The ball slowly moves away from the caster and strikes the nearest targets around it again and again.
+        /// </summary>
+        public static string PlasmaBallSkillPlugIn_Description {
+            get {
+                return ResourceManager.GetString("PlasmaBallSkillPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to NovaSkillStartPlugin.
         /// </summary>
         public static string NovaSkillStartPlugin_Name {
