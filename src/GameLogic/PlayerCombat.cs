@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic;
 using System.ComponentModel;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.GameLogic.PlugIns;
@@ -355,7 +356,7 @@ internal sealed class PlayerCombat
             await hitPlugInPoint.AttackableGotHitAsync(this._player, hit.Attacker, hitInfo).ConfigureAwait(false);
         }
 
-        if (commit.IsLethal)
+        if (commit.IsLethal && !await ItemRarityCombat.TryReviveAsync(this._player, vitals).ConfigureAwait(false))
         {
             await this.CompleteDeathAsync(vitals, hit.Attacker, hitInfo, hit.Skill?.Skill).ConfigureAwait(false);
         }

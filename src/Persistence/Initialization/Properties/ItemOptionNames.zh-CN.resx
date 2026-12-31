@@ -378,4 +378,7 @@
   <data name="WingsOfDisillusionOptions" xml:space="preserve">
     <value>幻灭之翼属性</value>
   </data>
+  <data name="Rarities" xml:space="preserve">
+    <value>稀有属性</value>
+  </data>
 </root>

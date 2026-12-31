@@ -2897,4 +2897,109 @@
   <data name="KingOfMuConfiguration_RewardedKings_Name" xml:space="preserve">
     <value>Number of rewarded kings</value>
   </data>
+  <data name="LuckJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Luck Consume Handler</value>
+  </data>
+  <data name="LuckJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the Jewel of Luck, which adds the luck option to a piece of equipment.</value>
+  </data>
+  <data name="ExcellentJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Excellent Consume Handler</value>
+  </data>
+  <data name="ExcellentJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the Jewel of Excellent, which adds a missing excellent option to a piece of equipment.</value>
+  </data>
+  <data name="SocketJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Socket Consume Handler</value>
+  </data>
+  <data name="SocketJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the Jewel of Socket, which adds an empty socket to a piece of equipment or a pet.</value>
+  </data>
+  <data name="LevelJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Level Consume Handler</value>
+  </data>
+  <data name="LevelJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the Jewel of Level, which raises the level of an item from +9 up to +15.</value>
+  </data>
+  <data name="MysteryJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Mystery Consume Handler</value>
+  </data>
+  <data name="MysteryJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the Jewel of Mystery, which adds a random rarity to a piece of equipment.</value>
+  </data>
+  <data name="RebirthJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Rebirth Consume Handler</value>
+  </data>
+  <data name="RebirthJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the Jewel of Rebirth, which rolls the value of the worst rarity of an item again.</value>
+  </data>
+  <data name="CleansingJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Cleansing Consume Handler</value>
+  </data>
+  <data name="CleansingJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the Jewel of Cleansing, which removes the worst rarity of an item.</value>
+  </data>
+  <data name="EquipmentJewelConfiguration_SuccessRatePercentage_Name" xml:space="preserve">
+    <value>Success rate (percent)</value>
+  </data>
+  <data name="EquipmentJewelConfiguration_SuccessRatePercentage_Description" xml:space="preserve">
+    <value>The jewel is also used up when it fails.</value>
+  </data>
+  <data name="EquipmentJewelWithLimitConfiguration_MaximumCount_Name" xml:space="preserve">
+    <value>Maximum per item</value>
+  </data>
+  <data name="EquipmentJewelWithLimitConfiguration_MaximumCount_Description" xml:space="preserve">
+    <value>When an item has this many already, the jewel cannot be used on it.</value>
+  </data>
+  <data name="ItemRarityFeaturePlugIn_Name" xml:space="preserve">
+    <value>Item rarities</value>
+  </data>
+  <data name="ItemRarityFeaturePlugIn_Description" xml:space="preserve">
+    <value>The effects of the rarities which are added by a Jewel of Mystery.</value>
+  </data>
+  <data name="ItemRarityConfiguration_MaximumChancePercentage_Name" xml:space="preserve">
+    <value>Maximum chance (percent)</value>
+  </data>
+  <data name="ItemRarityConfiguration_MaximumChancePercentage_Description" xml:space="preserve">
+    <value>The same rarity on several worn items adds up to at most this chance.</value>
+  </data>
+  <data name="ItemRarityConfiguration_MonsterCooldown_Name" xml:space="preserve">
+    <value>Cooldown against monsters</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerCooldown_Name" xml:space="preserve">
+    <value>Cooldown against players</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerEffectDurationPercentage_Name" xml:space="preserve">
+    <value>Effect duration on players (percent)</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerEffectDurationPercentage_Description" xml:space="preserve">
+    <value>How long freezing, stunning, sleep and similar effects last on players, compared to monsters. Effects with an icon last at least one second.</value>
+  </data>
+  <data name="ItemRarityConfiguration_PhoenixCooldown_Name" xml:space="preserve">
+    <value>Cooldown of Phoenix</value>
+  </data>
+  <data name="ItemRarityConfiguration_SuddenBerserkCooldown_Name" xml:space="preserve">
+    <value>Cooldown of Sudden Berserk</value>
+  </data>
+  <data name="ItemRarityConfiguration_BossNumbers_Name" xml:space="preserve">
+    <value>Boss monster numbers</value>
+  </data>
+  <data name="ItemRarityConfiguration_BossNumbers_Description" xml:space="preserve">
+    <value>Separated by commas. Bosses cannot be killed at once, frozen, stunned or put to sleep.</value>
+  </data>
+  <data name="ItemRarityConfiguration_ArenaMapNumber_Name" xml:space="preserve">
+    <value>Arena map number</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemGroup_Name" xml:space="preserve">
+    <value>Bounty Hunter: item group</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemNumber_Name" xml:space="preserve">
+    <value>Bounty Hunter: item number</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemLevel_Name" xml:space="preserve">
+    <value>Bounty Hunter: item level</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyVictimCooldown_Name" xml:space="preserve">
+    <value>Bounty Hunter: cooldown per victim</value>
+  </data>
 </root>

@@ -33,6 +33,15 @@ public class RemoveSeedSphereCrafting : SimpleItemCraftingHandler
     /// </remarks>
     protected override bool ChecksOnlyItsSettings => false;
 
+    /// <inheritdoc/>
+    protected override bool RequiredItemMatches(Item item, ItemCraftingRequiredItem requiredItem)
+    {
+        // An item with sockets of a jewel of socket isn't in the possible items of the configuration.
+        return requiredItem.Reference == SocketItemReference
+            ? item.SocketCount > 0 && item.Level >= requiredItem.MinimumItemLevel && item.Level <= requiredItem.MaximumItemLevel
+            : base.RequiredItemMatches(item, requiredItem);
+    }
+
     /// <inheritdoc />
     protected override async ValueTask<List<Item>> CreateOrModifyResultItemsAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte socketSlot, byte successRate)
     {

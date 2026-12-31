@@ -146,5 +146,8 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("WingOption", resourceCulture);
             }
         }
+
+        /// <summary>Gets the localized RarityOption text.</summary>
+        public static string RarityOption => ResourceManager.GetString("RarityOption", resourceCulture)!;
     }
 }

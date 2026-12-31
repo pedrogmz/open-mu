@@ -2343,4 +2343,25 @@
   <data name="MossStick" xml:space="preserve">
     <value>Zauberstab</value>
   </data>
+  <data name="JewelOfLuck" xml:space="preserve">
+    <value>Juwel des Glücks</value>
+  </data>
+  <data name="JewelOfExcellent" xml:space="preserve">
+    <value>Juwel der Exzellenz</value>
+  </data>
+  <data name="JewelOfSocket" xml:space="preserve">
+    <value>Juwel der Fassung</value>
+  </data>
+  <data name="JewelOfLevel" xml:space="preserve">
+    <value>Juwel der Stufe</value>
+  </data>
+  <data name="JewelOfMystery" xml:space="preserve">
+    <value>Juwel des Mysteriums</value>
+  </data>
+  <data name="JewelOfRebirth" xml:space="preserve">
+    <value>Juwel der Wiedergeburt</value>
+  </data>
+  <data name="JewelOfCleansing" xml:space="preserve">
+    <value>Juwel der Läuterung</value>
+  </data>
 </root>

@@ -32,7 +32,7 @@ public abstract class BaseConsumeHandlerPlugIn : IItemConsumeHandlerPlugIn
     /// </summary>
     /// <param name="player">The player.</param>
     /// <param name="item">The item.</param>
-    protected async ValueTask ConsumeSourceItemAsync(Player player, Item item)
+    protected virtual async ValueTask ConsumeSourceItemAsync(Player player, Item item)
     {
         if (item.Durability > 0)
         {

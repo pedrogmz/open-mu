@@ -11,6 +11,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.GuildWar;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.GameLogic.PlugIns;
@@ -113,6 +114,7 @@ public static class AttackableExtensions
         {
             var defenseAttribute = defender.GetDefenseAttribute(attacker);
             defense = (int)((defender.Attributes[defenseAttribute] + defender.Attributes[Stats.GreaterDefenseBonus]) * defender.Attributes[Stats.DefenseDecrement]);
+            defense = ItemRarityCombat.ModifyDefense(defender, defense);
             if (defense < 0)
             {
                 defense = 0;
@@ -329,6 +331,12 @@ public static class AttackableExtensions
                 // Further halve damage in Chaos Castle for classic PvP
                 dmg /= 2;
             }
+        }
+
+        dmg = ItemRarityCombat.ModifyDamage(attacker, defender, skill, dmg);
+        if (dmg <= 0)
+        {
+            return new HitInfo(0, 0, DamageAttributes.Undefined, 0, 0, skill);
         }
 
         return defender.GetHitInfo((uint)dmg, attributes, attacker, (uint)manaToll, skill, (uint)petDamage);
@@ -1148,7 +1156,7 @@ public static class AttackableExtensions
     /// <param name="duration">The duration.</param>
     /// <param name="hitInfo">The hit information.</param>
     /// <param name="powerUps">The power ups of the effect.</param>
-    private static async ValueTask ApplyMagicEffectAsync(this IAttackable target, IAttacker attacker, MagicEffectDefinition magicEffectDefinition, IElement duration, HitInfo? hitInfo, params (AttributeDefinition Target, IElement Boost)[] powerUps)
+    internal static async ValueTask ApplyMagicEffectAsync(this IAttackable target, IAttacker attacker, MagicEffectDefinition magicEffectDefinition, IElement duration, HitInfo? hitInfo, params (AttributeDefinition Target, IElement Boost)[] powerUps)
     {
         float finalDuration = duration.Value;
 

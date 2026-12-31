@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel.Attributes;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.ItemFormulas;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.Persistence;
 
 /// <summary>
@@ -275,6 +276,16 @@ public class ItemPowerUpFactory : IItemPowerUpFactory
             if (option is null)
             {
                 this._logger.LogWarning("Item {item} (id {itemId}) has ItemOptionLink ({optionLinkId}) without option.", item, item.GetId(), optionLink.GetId());
+                continue;
+            }
+
+            if (option.OptionType == ItemOptionTypes.Rarity)
+            {
+                foreach (var rarityPowerUp in ItemRarityPowerUps.GetPowerUps(optionLink, attributeHolder, this._gameConfiguration))
+                {
+                    yield return rarityPowerUp;
+                }
+
                 continue;
             }
 

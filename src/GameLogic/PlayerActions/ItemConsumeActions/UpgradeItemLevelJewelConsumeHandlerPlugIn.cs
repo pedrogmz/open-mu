@@ -7,6 +7,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
@@ -80,9 +81,14 @@ public abstract class UpgradeItemLevelJewelConsumeHandlerPlugIn<TConfig>
             percent += this.Configuration.SuccessRateBonusWithLuckPercentage;
         }
 
+        percent += this.GetRarityChanceBonus(item);
         if (this._randomizer.NextRandomBool(percent))
         {
             item.Level += (byte)levelAmount;
+        }
+        else if (this.KeepsLevelAfterFailure(item))
+        {
+            // The level stays as it is.
         }
         else if (item.Level >= this.Configuration.ResetToLevel0WhenFailMinLevel)
         {
@@ -96,6 +102,15 @@ public abstract class UpgradeItemLevelJewelConsumeHandlerPlugIn<TConfig>
         item.Durability = item.GetMaximumDurabilityOfOnePiece();
         return true; // true doesn't mean that it was successful, just that the consumption happened.
     }
+
+    /// <summary>
+    /// Determines whether the item keeps its level after a failed upgrade.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <returns><see langword="true"/> when it keeps its level.</returns>
+    protected virtual bool KeepsLevelAfterFailure(Item item)
+        => this.Key == ItemConstants.JewelOfSoul
+           && this._randomizer.NextRandomBool(item.GetRarityValue(ItemRarityKind.SecondChance) / 100.0);
 
     private static bool ItemHasLuck(Item item)
     {

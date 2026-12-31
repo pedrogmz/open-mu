@@ -97,8 +97,14 @@ public static class GameMasterItemFactory
 
     private static bool AreValidSockets(ItemDefinition definition, IncreasableItemOption[] options, IReadOnlyList<SocketSpecification?>? sockets)
         => sockets is null
-           || (sockets.Count <= definition.MaximumSockets
+           || (sockets.Count <= GetMaximumSockets(definition)
                && sockets.OfType<SocketSpecification>().All(s => options.Any(o => IsSocketOption(o, s) && o.LevelDependentOptions.Any(l => l.Level == s.Level))));
+
+    /// <summary>
+    /// Every piece of equipment can get empty sockets by a jewel of socket.
+    /// </summary>
+    private static int GetMaximumSockets(ItemDefinition definition)
+        => definition.ItemSlot is null || definition.IsAmmunition ? definition.MaximumSockets : Math.Max(definition.MaximumSockets, 5);
 
     private static bool IsSocketOption(IncreasableItemOption option, SocketSpecification socket)
         => option.OptionType == ItemOptionTypes.SocketOption && option.SubOptionType == socket.Element && option.Number == socket.Number;

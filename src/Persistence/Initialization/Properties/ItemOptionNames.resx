@@ -378,4 +378,7 @@
   <data name="WingsOfDisillusionOptions" xml:space="preserve">
     <value>Wings of Disillusion Options</value>
   </data>
+  <data name="Rarities" xml:space="preserve">
+    <value>Rarities</value>
+  </data>
 </root>

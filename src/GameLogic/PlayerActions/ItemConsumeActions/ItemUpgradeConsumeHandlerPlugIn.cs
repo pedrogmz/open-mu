@@ -8,6 +8,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
@@ -115,7 +116,7 @@ public abstract class ItemUpgradeConsumeHandlerPlugIn : ItemModifyConsumeHandler
             return false;
         }
 
-        if (Rand.NextRandomBool(this._configuration.SuccessChance))
+        if (Rand.NextRandomBool(this._configuration.SuccessChance + (this.GetRarityChanceBonus(item) / 100.0)))
         {
             itemOption.Level++;
         }
@@ -168,7 +169,7 @@ public abstract class ItemUpgradeConsumeHandlerPlugIn : ItemModifyConsumeHandler
             return false;
         }
 
-        if (Rand.NextRandomBool(this._configuration.SuccessChance))
+        if (Rand.NextRandomBool(this._configuration.SuccessChance + (this.GetRarityChanceBonus(item) / 100.0)))
         {
             var possibleOptions = item.Definition.PossibleItemOptions.
                 SelectMany(o => o.PossibleOptions).

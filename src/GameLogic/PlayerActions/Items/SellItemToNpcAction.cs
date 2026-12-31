@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
@@ -82,6 +83,7 @@ public class SellItemToNpcAction
     private async ValueTask<bool> SellItemAsync(Player player, Item item)
     {
         var sellingPrice = (int)new ItemPriceCalculator(player.GameContext.Configuration).CalculateSellingPrice(item, item.Durability());
+        sellingPrice = (int)Math.Min(int.MaxValue, sellingPrice * (1.0 + (player.ItemRarities[ItemRarityKind.Merchant] / 100)));
         player.Logger.LogDebug("Calculated selling price {0} for item {1}", sellingPrice, item);
         if (!player.TryAddMoney(sellingPrice))
         {

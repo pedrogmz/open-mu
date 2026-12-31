@@ -9,6 +9,7 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.ItemFormulas;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.Persistence;
 
 /// <summary>
@@ -39,6 +40,12 @@ public static class ItemExtensions
         { Stats.TotalEnergyRequirementValue, Stats.RequiredEnergyReduction },
         { Stats.TotalVitalityRequirementValue, Stats.RequiredVitalityReduction },
         { Stats.TotalLeadershipRequirementValue, Stats.RequiredLeadershipReduction },
+    };
+
+    private static readonly IDictionary<AttributeDefinition, ItemRarityKind> RequirementRarityMapping = new Dictionary<AttributeDefinition, ItemRarityKind>
+    {
+        { Stats.TotalStrengthRequirementValue, ItemRarityKind.Lightness },
+        { Stats.TotalAgilityRequirementValue, ItemRarityKind.Dexterity },
     };
 
     /// <summary>
@@ -584,6 +591,12 @@ public static class ItemExtensions
             {
                 value -= (int)reduction.Value;
             }
+        }
+
+        if (RequirementRarityMapping.TryGetValue(requirement.Attribute, out var rarity)
+            && (int)item.GetRarityValue(rarity) is > 0 and var rarityReduction)
+        {
+            value = Math.Max(0, value - rarityReduction);
         }
 
         return (totalAttribute, value);

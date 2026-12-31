@@ -10049,5 +10049,110 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized KingOfMuConfiguration_RewardedKings_Name text.</summary>
         public static string KingOfMuConfiguration_RewardedKings_Name => ResourceManager.GetString("KingOfMuConfiguration_RewardedKings_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized LuckJewelConsumeHandlerPlugIn_Name text.</summary>
+        public static string LuckJewelConsumeHandlerPlugIn_Name => ResourceManager.GetString("LuckJewelConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized LuckJewelConsumeHandlerPlugIn_Description text.</summary>
+        public static string LuckJewelConsumeHandlerPlugIn_Description => ResourceManager.GetString("LuckJewelConsumeHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ExcellentJewelConsumeHandlerPlugIn_Name text.</summary>
+        public static string ExcellentJewelConsumeHandlerPlugIn_Name => ResourceManager.GetString("ExcellentJewelConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ExcellentJewelConsumeHandlerPlugIn_Description text.</summary>
+        public static string ExcellentJewelConsumeHandlerPlugIn_Description => ResourceManager.GetString("ExcellentJewelConsumeHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized SocketJewelConsumeHandlerPlugIn_Name text.</summary>
+        public static string SocketJewelConsumeHandlerPlugIn_Name => ResourceManager.GetString("SocketJewelConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized SocketJewelConsumeHandlerPlugIn_Description text.</summary>
+        public static string SocketJewelConsumeHandlerPlugIn_Description => ResourceManager.GetString("SocketJewelConsumeHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized LevelJewelConsumeHandlerPlugIn_Name text.</summary>
+        public static string LevelJewelConsumeHandlerPlugIn_Name => ResourceManager.GetString("LevelJewelConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized LevelJewelConsumeHandlerPlugIn_Description text.</summary>
+        public static string LevelJewelConsumeHandlerPlugIn_Description => ResourceManager.GetString("LevelJewelConsumeHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MysteryJewelConsumeHandlerPlugIn_Name text.</summary>
+        public static string MysteryJewelConsumeHandlerPlugIn_Name => ResourceManager.GetString("MysteryJewelConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MysteryJewelConsumeHandlerPlugIn_Description text.</summary>
+        public static string MysteryJewelConsumeHandlerPlugIn_Description => ResourceManager.GetString("MysteryJewelConsumeHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized RebirthJewelConsumeHandlerPlugIn_Name text.</summary>
+        public static string RebirthJewelConsumeHandlerPlugIn_Name => ResourceManager.GetString("RebirthJewelConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized RebirthJewelConsumeHandlerPlugIn_Description text.</summary>
+        public static string RebirthJewelConsumeHandlerPlugIn_Description => ResourceManager.GetString("RebirthJewelConsumeHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized CleansingJewelConsumeHandlerPlugIn_Name text.</summary>
+        public static string CleansingJewelConsumeHandlerPlugIn_Name => ResourceManager.GetString("CleansingJewelConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized CleansingJewelConsumeHandlerPlugIn_Description text.</summary>
+        public static string CleansingJewelConsumeHandlerPlugIn_Description => ResourceManager.GetString("CleansingJewelConsumeHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized EquipmentJewelConfiguration_SuccessRatePercentage_Name text.</summary>
+        public static string EquipmentJewelConfiguration_SuccessRatePercentage_Name => ResourceManager.GetString("EquipmentJewelConfiguration_SuccessRatePercentage_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized EquipmentJewelConfiguration_SuccessRatePercentage_Description text.</summary>
+        public static string EquipmentJewelConfiguration_SuccessRatePercentage_Description => ResourceManager.GetString("EquipmentJewelConfiguration_SuccessRatePercentage_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized EquipmentJewelWithLimitConfiguration_MaximumCount_Name text.</summary>
+        public static string EquipmentJewelWithLimitConfiguration_MaximumCount_Name => ResourceManager.GetString("EquipmentJewelWithLimitConfiguration_MaximumCount_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized EquipmentJewelWithLimitConfiguration_MaximumCount_Description text.</summary>
+        public static string EquipmentJewelWithLimitConfiguration_MaximumCount_Description => ResourceManager.GetString("EquipmentJewelWithLimitConfiguration_MaximumCount_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityFeaturePlugIn_Name text.</summary>
+        public static string ItemRarityFeaturePlugIn_Name => ResourceManager.GetString("ItemRarityFeaturePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityFeaturePlugIn_Description text.</summary>
+        public static string ItemRarityFeaturePlugIn_Description => ResourceManager.GetString("ItemRarityFeaturePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_MaximumChancePercentage_Name text.</summary>
+        public static string ItemRarityConfiguration_MaximumChancePercentage_Name => ResourceManager.GetString("ItemRarityConfiguration_MaximumChancePercentage_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_MaximumChancePercentage_Description text.</summary>
+        public static string ItemRarityConfiguration_MaximumChancePercentage_Description => ResourceManager.GetString("ItemRarityConfiguration_MaximumChancePercentage_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_MonsterCooldown_Name text.</summary>
+        public static string ItemRarityConfiguration_MonsterCooldown_Name => ResourceManager.GetString("ItemRarityConfiguration_MonsterCooldown_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_PlayerCooldown_Name text.</summary>
+        public static string ItemRarityConfiguration_PlayerCooldown_Name => ResourceManager.GetString("ItemRarityConfiguration_PlayerCooldown_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_PlayerEffectDurationPercentage_Name text.</summary>
+        public static string ItemRarityConfiguration_PlayerEffectDurationPercentage_Name => ResourceManager.GetString("ItemRarityConfiguration_PlayerEffectDurationPercentage_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_PlayerEffectDurationPercentage_Description text.</summary>
+        public static string ItemRarityConfiguration_PlayerEffectDurationPercentage_Description => ResourceManager.GetString("ItemRarityConfiguration_PlayerEffectDurationPercentage_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_PhoenixCooldown_Name text.</summary>
+        public static string ItemRarityConfiguration_PhoenixCooldown_Name => ResourceManager.GetString("ItemRarityConfiguration_PhoenixCooldown_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_SuddenBerserkCooldown_Name text.</summary>
+        public static string ItemRarityConfiguration_SuddenBerserkCooldown_Name => ResourceManager.GetString("ItemRarityConfiguration_SuddenBerserkCooldown_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_BossNumbers_Name text.</summary>
+        public static string ItemRarityConfiguration_BossNumbers_Name => ResourceManager.GetString("ItemRarityConfiguration_BossNumbers_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_BossNumbers_Description text.</summary>
+        public static string ItemRarityConfiguration_BossNumbers_Description => ResourceManager.GetString("ItemRarityConfiguration_BossNumbers_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_ArenaMapNumber_Name text.</summary>
+        public static string ItemRarityConfiguration_ArenaMapNumber_Name => ResourceManager.GetString("ItemRarityConfiguration_ArenaMapNumber_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_BountyItemGroup_Name text.</summary>
+        public static string ItemRarityConfiguration_BountyItemGroup_Name => ResourceManager.GetString("ItemRarityConfiguration_BountyItemGroup_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_BountyItemNumber_Name text.</summary>
+        public static string ItemRarityConfiguration_BountyItemNumber_Name => ResourceManager.GetString("ItemRarityConfiguration_BountyItemNumber_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_BountyItemLevel_Name text.</summary>
+        public static string ItemRarityConfiguration_BountyItemLevel_Name => ResourceManager.GetString("ItemRarityConfiguration_BountyItemLevel_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemRarityConfiguration_BountyVictimCooldown_Name text.</summary>
+        public static string ItemRarityConfiguration_BountyVictimCooldown_Name => ResourceManager.GetString("ItemRarityConfiguration_BountyVictimCooldown_Name", resourceCulture)!;
     }
 }

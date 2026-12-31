@@ -12,6 +12,7 @@ using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.GuildWar;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.MiniGames;
 using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.NPC;
@@ -137,6 +138,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         this.MagicEffectList = new MagicEffectsList(this);
         this._appearanceData = new PlayerAppearanceData(this);
+        this.ItemRarities = new ItemRarityState(this);
         this.PlayerState.StateChanged += async args =>
         {
             // The game context counts its players first, so that the plugins already see the new numbers.
@@ -558,6 +560,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// Gets or sets the deserialized MU Helper player settings.
     /// </summary>
     public IMuHelperSettings? MuHelperSettings { get; set; }
+
+    /// <summary>
+    /// Gets the rarities of the equipped items.
+    /// </summary>
+    public ItemRarityState ItemRarities { get; }
 
     /// <summary>
     /// Gets the appearance data.
@@ -1180,7 +1187,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             return false;
         }
 
-        if (!this.CompliesRequirements(skill))
+        if (!this.CompliesRequirements(skill) && !this.ItemRarities.GrantsSkill(skill.Number))
         {
             return false;
         }

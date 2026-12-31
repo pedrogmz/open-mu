@@ -258,6 +258,30 @@ internal sealed class PlayerVitals
         });
 
     /// <summary>
+    /// Takes back a committed death which wasn't announced yet, and gives a part of the health.
+    /// </summary>
+    /// <param name="healthFraction">The part of the maximum health.</param>
+    /// <param name="changes">The changed attributes.</param>
+    /// <returns><see langword="true"/> when there was a death to take back.</returns>
+    public bool TryReviveInPlace(float healthFraction, out IReadOnlyList<IAttribute> changes)
+    {
+        var (revived, changed) = this.ExecuteDeferredCore(() =>
+        {
+            if (!this._deathOwned)
+            {
+                return false;
+            }
+
+            this._deathOwned = false;
+            this._attributes[Stats.CurrentHealth] = Math.Max(MinimumHealthWhileAlive, this._attributes[Stats.MaximumHealth] * healthFraction);
+            return true;
+        });
+
+        changes = changed;
+        return revived;
+    }
+
+    /// <summary>
     /// Gives up the ownership of the death without restoring the health, so that the next hit can
     /// retry it. It's used when the death couldn't be announced, e.g. because the player was in a
     /// state which couldn't advance to <see cref="PlayerState.Dead"/>.

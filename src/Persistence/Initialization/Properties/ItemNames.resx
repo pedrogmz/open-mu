@@ -2853,4 +2853,25 @@
   <data name="MossStick" xml:space="preserve">
     <value>Stick</value>
   </data>
+  <data name="JewelOfLuck" xml:space="preserve">
+    <value>Jewel of Luck</value>
+  </data>
+  <data name="JewelOfExcellent" xml:space="preserve">
+    <value>Jewel of Excellent</value>
+  </data>
+  <data name="JewelOfSocket" xml:space="preserve">
+    <value>Jewel of Socket</value>
+  </data>
+  <data name="JewelOfLevel" xml:space="preserve">
+    <value>Jewel of Level</value>
+  </data>
+  <data name="JewelOfMystery" xml:space="preserve">
+    <value>Jewel of Mystery</value>
+  </data>
+  <data name="JewelOfRebirth" xml:space="preserve">
+    <value>Jewel of Rebirth</value>
+  </data>
+  <data name="JewelOfCleansing" xml:space="preserve">
+    <value>Jewel of Cleansing</value>
+  </data>
 </root>

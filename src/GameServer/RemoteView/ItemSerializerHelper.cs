@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameServer.RemoteView;
 
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
@@ -178,12 +179,19 @@ public static class ItemSerializerHelper
     /// <param name="socketBytes">The socket byte.</param>
     /// <param name="persistenceContext">The persistence context.</param>
     /// <param name="item">The item.</param>
-    public static void ReadSockets(Span<byte> socketBytes, IContext persistenceContext, Item item)
+    /// <param name="gameConfiguration">
+    /// The game configuration, which has the socket options of the items which got their sockets by a jewel of socket.
+    /// Without it, such sockets are ignored.
+    /// </param>
+    public static void ReadSockets(Span<byte> socketBytes, IContext persistenceContext, Item item, GameConfiguration? gameConfiguration = null)
     {
-        if (item.Definition!.MaximumSockets == 0)
+        var isSocketItem = item.Definition!.MaximumSockets > 0;
+        if (!isSocketItem && gameConfiguration is null)
         {
             return;
         }
+
+        var possibleOptions = isSocketItem ? item.Definition.PossibleItemOptions : gameConfiguration!.ItemOptions;
 
         var numberOfSockets = 0;
         for (int i = 0; i < socketBytes.Length; i++)
@@ -206,7 +214,7 @@ public static class ItemSerializerHelper
             var elementType = Array.IndexOf(SocketOptionIndexOffsets, indexOffset);
             var optionNumber = optionIndex - indexOffset;
 
-            var socketOption = item.Definition.PossibleItemOptions
+            var socketOption = possibleOptions
                                    .SelectMany(o => o.PossibleOptions
                                        .Where(p => p.OptionType == ItemOptionTypes.SocketOption
                                                    && p.SubOptionType == elementType

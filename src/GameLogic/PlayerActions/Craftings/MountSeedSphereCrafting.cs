@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.GameLogic.ItemRarities;
 using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.Views.NPC;
 
@@ -51,13 +52,17 @@ public class MountSeedSphereCrafting : SimpleItemCraftingHandler
         // We need to check, if the seed sphere can be mounted on the item.
         // Weapons: Fire, Lightning, Ice
         // Armors: Water, Earth, Wind
+        // The definitions of the socket items know which ones fit. All other items got their sockets by a jewel of socket.
         var seedSphere = items.Single(i => i.ItemRequirement.Reference == SeedSphereReference).Items.Single();
         var socketItem = items.Single(i => i.ItemRequirement.Reference == SocketItemReference).Items.Single();
         seedSphere.ThrowNotInitializedProperty(seedSphere.Definition is null, nameof(seedSphere.Definition));
         socketItem.ThrowNotInitializedProperty(socketItem.Definition is null, nameof(socketItem.Definition));
 
         var seedOption = seedSphere.Definition.PossibleItemOptions.Single();
-        if (socketItem.Definition.PossibleItemOptions.All(iod => iod != seedOption))
+        var fitsItem = socketItem.Definition.MaximumSockets > 0
+            ? socketItem.Definition.PossibleItemOptions.Contains(seedOption)
+            : seedOption.PossibleOptions.Any(option => IsWeaponElement(option.SubOptionType)) == (socketItem.GetRarityTarget() == ItemRarityTargets.Weapon);
+        if (!fitsItem)
         {
             return CraftingResult.IncorrectMixItems;
         }
@@ -78,6 +83,15 @@ public class MountSeedSphereCrafting : SimpleItemCraftingHandler
     internal static int GetSphereLevel(ItemDefinition seedSphereDefinition)
     {
         return ((seedSphereDefinition.Number - SeedSphereCrafting.SeedSphereNumberStart) / SeedSphereCrafting.SeedTypes) + 1;
+    }
+
+    /// <inheritdoc/>
+    protected override bool RequiredItemMatches(Item item, ItemCraftingRequiredItem requiredItem)
+    {
+        // An item with sockets of a jewel of socket isn't in the possible items of the configuration.
+        return requiredItem.Reference == SocketItemReference
+            ? item.SocketCount > 0 && item.Level >= requiredItem.MinimumItemLevel && item.Level <= requiredItem.MaximumItemLevel
+            : base.RequiredItemMatches(item, requiredItem);
     }
 
     /// <inheritdoc />
@@ -119,4 +133,7 @@ public class MountSeedSphereCrafting : SimpleItemCraftingHandler
 
         return new List<Item> { socketItem };
     }
+
+    private static bool IsWeaponElement(int subOptionType)
+        => (SocketSubOptionType)subOptionType is SocketSubOptionType.Fire or SocketSubOptionType.Ice or SocketSubOptionType.Lightning;
 }

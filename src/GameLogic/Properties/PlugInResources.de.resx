@@ -2568,4 +2568,109 @@
   <data name="KingOfMuConfiguration_RewardedKings_Name" xml:space="preserve">
     <value>Anzahl belohnter Könige</value>
   </data>
+  <data name="LuckJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Verbrauch: Juwel des Glücks</value>
+  </data>
+  <data name="LuckJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet das Juwel des Glücks. Es fügt einem Ausrüstungsteil die Glücksoption hinzu.</value>
+  </data>
+  <data name="ExcellentJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Verbrauch: Juwel der Exzellenz</value>
+  </data>
+  <data name="ExcellentJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet das Juwel der Exzellenz. Es fügt einem Ausrüstungsteil eine fehlende exzellente Option hinzu.</value>
+  </data>
+  <data name="SocketJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Verbrauch: Juwel der Fassung</value>
+  </data>
+  <data name="SocketJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet das Juwel der Fassung. Es fügt einem Ausrüstungsteil oder Begleiter eine leere Fassung hinzu.</value>
+  </data>
+  <data name="LevelJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Verbrauch: Juwel der Stufe</value>
+  </data>
+  <data name="LevelJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet das Juwel der Stufe. Es erhöht die Stufe eines Gegenstands von +9 bis +15.</value>
+  </data>
+  <data name="MysteryJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Verbrauch: Juwel des Mysteriums</value>
+  </data>
+  <data name="MysteryJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet das Juwel des Mysteriums. Es fügt einem Ausrüstungsteil eine zufällige Seltenheit hinzu.</value>
+  </data>
+  <data name="RebirthJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Verbrauch: Juwel der Wiedergeburt</value>
+  </data>
+  <data name="RebirthJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet das Juwel der Wiedergeburt. Es würfelt den Wert der schlechtesten Seltenheit neu aus.</value>
+  </data>
+  <data name="CleansingJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Verbrauch: Juwel der Läuterung</value>
+  </data>
+  <data name="CleansingJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet das Juwel der Läuterung. Es entfernt die schlechteste Seltenheit eines Gegenstands.</value>
+  </data>
+  <data name="EquipmentJewelConfiguration_SuccessRatePercentage_Name" xml:space="preserve">
+    <value>Erfolgschance (Prozent)</value>
+  </data>
+  <data name="EquipmentJewelConfiguration_SuccessRatePercentage_Description" xml:space="preserve">
+    <value>Das Juwel wird auch bei einem Fehlschlag verbraucht.</value>
+  </data>
+  <data name="EquipmentJewelWithLimitConfiguration_MaximumCount_Name" xml:space="preserve">
+    <value>Maximum pro Gegenstand</value>
+  </data>
+  <data name="EquipmentJewelWithLimitConfiguration_MaximumCount_Description" xml:space="preserve">
+    <value>Hat ein Gegenstand bereits so viele, kann das Juwel nicht verwendet werden.</value>
+  </data>
+  <data name="ItemRarityFeaturePlugIn_Name" xml:space="preserve">
+    <value>Seltenheiten von Gegenständen</value>
+  </data>
+  <data name="ItemRarityFeaturePlugIn_Description" xml:space="preserve">
+    <value>Die Effekte der Seltenheiten, die ein Juwel des Mysteriums hinzufügt.</value>
+  </data>
+  <data name="ItemRarityConfiguration_MaximumChancePercentage_Name" xml:space="preserve">
+    <value>Maximale Chance (Prozent)</value>
+  </data>
+  <data name="ItemRarityConfiguration_MaximumChancePercentage_Description" xml:space="preserve">
+    <value>Dieselbe Seltenheit auf mehreren Gegenständen ergibt höchstens diese Chance.</value>
+  </data>
+  <data name="ItemRarityConfiguration_MonsterCooldown_Name" xml:space="preserve">
+    <value>Abklingzeit gegen Monster</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerCooldown_Name" xml:space="preserve">
+    <value>Abklingzeit gegen Spieler</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerEffectDurationPercentage_Name" xml:space="preserve">
+    <value>Effektdauer bei Spielern (Prozent)</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerEffectDurationPercentage_Description" xml:space="preserve">
+    <value>Wie lange Einfrieren, Betäuben, Schlaf und ähnliche Effekte bei Spielern im Vergleich zu Monstern dauern. Effekte mit Symbol dauern mindestens eine Sekunde.</value>
+  </data>
+  <data name="ItemRarityConfiguration_PhoenixCooldown_Name" xml:space="preserve">
+    <value>Abklingzeit von Phönix</value>
+  </data>
+  <data name="ItemRarityConfiguration_SuddenBerserkCooldown_Name" xml:space="preserve">
+    <value>Abklingzeit von Plötzlicher Berserker</value>
+  </data>
+  <data name="ItemRarityConfiguration_BossNumbers_Name" xml:space="preserve">
+    <value>Nummern der Bossmonster</value>
+  </data>
+  <data name="ItemRarityConfiguration_BossNumbers_Description" xml:space="preserve">
+    <value>Durch Kommas getrennt. Bosse können nicht sofort getötet, eingefroren, betäubt oder eingeschläfert werden.</value>
+  </data>
+  <data name="ItemRarityConfiguration_ArenaMapNumber_Name" xml:space="preserve">
+    <value>Kartennummer der Arena</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemGroup_Name" xml:space="preserve">
+    <value>Kopfgeldjäger: Gegenstandsgruppe</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemNumber_Name" xml:space="preserve">
+    <value>Kopfgeldjäger: Gegenstandsnummer</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemLevel_Name" xml:space="preserve">
+    <value>Kopfgeldjäger: Gegenstandsstufe</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyVictimCooldown_Name" xml:space="preserve">
+    <value>Kopfgeldjäger: Abklingzeit pro Opfer</value>
+  </data>
 </root>

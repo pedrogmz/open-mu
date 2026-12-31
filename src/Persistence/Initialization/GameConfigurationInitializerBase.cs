@@ -271,6 +271,7 @@ public abstract class GameConfigurationInitializerBase : InitializerBase
                 "Jewel of Harmony Option" => LocalizedString.FromResource(() => ItemOptionTypeNames.JewelOfHarmonyOption),
                 "Luck (Critical Damage Chance 5%)" => LocalizedString.FromResource(() => ItemOptionTypeNames.LuckCriticalDamageChance5),
                 "Option" => LocalizedString.FromResource(() => ItemOptionTypeNames.Option),
+                "Rarity Option" => LocalizedString.FromResource(() => ItemOptionTypeNames.RarityOption),
                 "Socket Bonus Option" => LocalizedString.FromResource(() => ItemOptionTypeNames.SocketBonusOption),
                 "Socket Option" => LocalizedString.FromResource(() => ItemOptionTypeNames.SocketOption),
                 "Wing Option" => LocalizedString.FromResource(() => ItemOptionTypeNames.WingOption),

@@ -2338,4 +2338,109 @@
   <data name="KingOfMuConfiguration_RewardedKings_Name" xml:space="preserve">
     <value>获奖国王数量</value>
   </data>
+  <data name="LuckJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>幸运宝石使用</value>
+  </data>
+  <data name="LuckJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理幸运宝石：为装备添加幸运属性。</value>
+  </data>
+  <data name="ExcellentJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>卓越宝石使用</value>
+  </data>
+  <data name="ExcellentJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理卓越宝石：为装备添加缺少的卓越属性。</value>
+  </data>
+  <data name="SocketJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>镶嵌宝石使用</value>
+  </data>
+  <data name="SocketJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理镶嵌宝石：为装备或宠物添加一个空镶嵌孔。</value>
+  </data>
+  <data name="LevelJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>等级宝石使用</value>
+  </data>
+  <data name="LevelJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理等级宝石：将物品从 +9 提升至 +15。</value>
+  </data>
+  <data name="MysteryJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>神秘宝石使用</value>
+  </data>
+  <data name="MysteryJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理神秘宝石：为装备添加随机稀有属性。</value>
+  </data>
+  <data name="RebirthJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>重生宝石使用</value>
+  </data>
+  <data name="RebirthJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理重生宝石：重新随机最低稀有属性的数值。</value>
+  </data>
+  <data name="CleansingJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>净化宝石使用</value>
+  </data>
+  <data name="CleansingJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理净化宝石：移除最低的稀有属性。</value>
+  </data>
+  <data name="EquipmentJewelConfiguration_SuccessRatePercentage_Name" xml:space="preserve">
+    <value>成功率（百分比）</value>
+  </data>
+  <data name="EquipmentJewelConfiguration_SuccessRatePercentage_Description" xml:space="preserve">
+    <value>失败时也会消耗宝石。</value>
+  </data>
+  <data name="EquipmentJewelWithLimitConfiguration_MaximumCount_Name" xml:space="preserve">
+    <value>每件物品的上限</value>
+  </data>
+  <data name="EquipmentJewelWithLimitConfiguration_MaximumCount_Description" xml:space="preserve">
+    <value>物品达到此数量后无法再使用该宝石。</value>
+  </data>
+  <data name="ItemRarityFeaturePlugIn_Name" xml:space="preserve">
+    <value>物品稀有属性</value>
+  </data>
+  <data name="ItemRarityFeaturePlugIn_Description" xml:space="preserve">
+    <value>神秘宝石添加的稀有属性的效果。</value>
+  </data>
+  <data name="ItemRarityConfiguration_MaximumChancePercentage_Name" xml:space="preserve">
+    <value>最大几率（百分比）</value>
+  </data>
+  <data name="ItemRarityConfiguration_MaximumChancePercentage_Description" xml:space="preserve">
+    <value>多件装备上相同稀有属性的几率总和上限。</value>
+  </data>
+  <data name="ItemRarityConfiguration_MonsterCooldown_Name" xml:space="preserve">
+    <value>对怪物的冷却时间</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerCooldown_Name" xml:space="preserve">
+    <value>对玩家的冷却时间</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerEffectDurationPercentage_Name" xml:space="preserve">
+    <value>对玩家的效果时长（百分比）</value>
+  </data>
+  <data name="ItemRarityConfiguration_PlayerEffectDurationPercentage_Description" xml:space="preserve">
+    <value>冰冻、眩晕、睡眠等效果对玩家相对于怪物的持续时间。带图标的效果至少持续一秒。</value>
+  </data>
+  <data name="ItemRarityConfiguration_PhoenixCooldown_Name" xml:space="preserve">
+    <value>凤凰的冷却时间</value>
+  </data>
+  <data name="ItemRarityConfiguration_SuddenBerserkCooldown_Name" xml:space="preserve">
+    <value>突然狂暴的冷却时间</value>
+  </data>
+  <data name="ItemRarityConfiguration_BossNumbers_Name" xml:space="preserve">
+    <value>首领怪物编号</value>
+  </data>
+  <data name="ItemRarityConfiguration_BossNumbers_Description" xml:space="preserve">
+    <value>以逗号分隔。首领不会被秒杀、冰冻、眩晕或催眠。</value>
+  </data>
+  <data name="ItemRarityConfiguration_ArenaMapNumber_Name" xml:space="preserve">
+    <value>竞技场地图编号</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemGroup_Name" xml:space="preserve">
+    <value>赏金猎人：物品组</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemNumber_Name" xml:space="preserve">
+    <value>赏金猎人：物品编号</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyItemLevel_Name" xml:space="preserve">
+    <value>赏金猎人：物品等级</value>
+  </data>
+  <data name="ItemRarityConfiguration_BountyVictimCooldown_Name" xml:space="preserve">
+    <value>赏金猎人：每个目标的冷却时间</value>
+  </data>
 </root>

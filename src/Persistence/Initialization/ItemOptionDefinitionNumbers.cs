@@ -224,4 +224,9 @@ internal static class ItemOptionDefinitionNumbers
     /// Gets the dark horse option number.
     /// </summary>
     public static short Horse => 0x82;
+
+    /// <summary>
+    /// Gets the number of the options with the rarities, which are added by a jewel of mystery.
+    /// </summary>
+    public static short Rarities => 0x90;
 }
