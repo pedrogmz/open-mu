@@ -238,6 +238,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Active and inactive.
+        /// </summary>
+        public static string ActiveAndInactive {
+            get {
+                return ResourceManager.GetString("ActiveAndInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} of {1} active.
         /// </summary>
         public static string ActiveCountFormat {
@@ -445,6 +454,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All classes.
+        /// </summary>
+        public static string AllCharacterClasses {
+            get {
+                return ResourceManager.GetString("AllCharacterClasses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All.
         /// </summary>
         public static string AllEntries {
@@ -468,6 +486,33 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string Alliance {
             get {
                 return ResourceManager.GetString("Alliance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All features.
+        /// </summary>
+        public static string AllItemFeatures {
+            get {
+                return ResourceManager.GetString("AllItemFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With and without restrictions.
+        /// </summary>
+        public static string AllItemRestrictions {
+            get {
+                return ResourceManager.GetString("AllItemRestrictions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All types.
+        /// </summary>
+        public static string AllItemTypes {
+            get {
+                return ResourceManager.GetString("AllItemTypes", resourceCulture);
             }
         }
         
@@ -3168,6 +3213,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string CheckRecipients {
             get {
                 return ResourceManager.GetString("CheckRecipients", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear filters.
+        /// </summary>
+        public static string ClearFilters {
+            get {
+                return ResourceManager.GetString("ClearFilters", resourceCulture);
             }
         }
         
@@ -6316,6 +6370,24 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Only exclusive.
+        /// </summary>
+        public static string ExclusiveItems {
+            get {
+                return ResourceManager.GetString("ExclusiveItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only items which no other class line can use..
+        /// </summary>
+        public static string ExclusiveItemsHint {
+            get {
+                return ResourceManager.GetString("ExclusiveItemsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export CSV.
         /// </summary>
         public static string ExportCsv {
@@ -7059,6 +7131,276 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string Inactive {
             get {
                 return ResourceManager.GetString("Inactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ammunition.
+        /// </summary>
+        public static string ItemFeatureAmmunition {
+            get {
+                return ResourceManager.GetString("ItemFeatureAmmunition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With ancient set.
+        /// </summary>
+        public static string ItemFeatureAncient {
+            get {
+                return ResourceManager.GetString("ItemFeatureAncient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Features.
+        /// </summary>
+        public static string ItemFeatures {
+            get {
+                return ResourceManager.GetString("ItemFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With skill.
+        /// </summary>
+        public static string ItemFeatureSkill {
+            get {
+                return ResourceManager.GetString("ItemFeatureSkill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With sockets.
+        /// </summary>
+        public static string ItemFeatureSockets {
+            get {
+                return ResourceManager.GetString("ItemFeatureSockets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Armors.
+        /// </summary>
+        public static string ItemGroupArmors {
+            get {
+                return ResourceManager.GetString("ItemGroupArmors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Axes.
+        /// </summary>
+        public static string ItemGroupAxes {
+            get {
+                return ResourceManager.GetString("ItemGroupAxes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Boots.
+        /// </summary>
+        public static string ItemGroupBoots {
+            get {
+                return ResourceManager.GetString("ItemGroupBoots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bows and crossbows.
+        /// </summary>
+        public static string ItemGroupBows {
+            get {
+                return ResourceManager.GetString("ItemGroupBows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gloves.
+        /// </summary>
+        public static string ItemGroupGloves {
+            get {
+                return ResourceManager.GetString("ItemGroupGloves", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helmets.
+        /// </summary>
+        public static string ItemGroupHelms {
+            get {
+                return ResourceManager.GetString("ItemGroupHelms", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewels, potions and others.
+        /// </summary>
+        public static string ItemGroupJewels {
+            get {
+                return ResourceManager.GetString("ItemGroupJewels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maces and scepters.
+        /// </summary>
+        public static string ItemGroupMaces {
+            get {
+                return ResourceManager.GetString("ItemGroupMaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group {0}.
+        /// </summary>
+        public static string ItemGroupOtherFormat {
+            get {
+                return ResourceManager.GetString("ItemGroupOtherFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pants.
+        /// </summary>
+        public static string ItemGroupPants {
+            get {
+                return ResourceManager.GetString("ItemGroupPants", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pets, rings, pendants and others.
+        /// </summary>
+        public static string ItemGroupPets {
+            get {
+                return ResourceManager.GetString("ItemGroupPets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scrolls.
+        /// </summary>
+        public static string ItemGroupScrolls {
+            get {
+                return ResourceManager.GetString("ItemGroupScrolls", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shields.
+        /// </summary>
+        public static string ItemGroupShields {
+            get {
+                return ResourceManager.GetString("ItemGroupShields", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spears.
+        /// </summary>
+        public static string ItemGroupSpears {
+            get {
+                return ResourceManager.GetString("ItemGroupSpears", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Staffs, sticks and books.
+        /// </summary>
+        public static string ItemGroupStaffs {
+            get {
+                return ResourceManager.GetString("ItemGroupStaffs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Swords.
+        /// </summary>
+        public static string ItemGroupSwords {
+            get {
+                return ResourceManager.GetString("ItemGroupSwords", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wings, orbs and others.
+        /// </summary>
+        public static string ItemGroupWings {
+            get {
+                return ResourceManager.GetString("ItemGroupWings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bound to the character.
+        /// </summary>
+        public static string ItemRestrictionBoundToCharacter {
+            get {
+                return ResourceManager.GetString("ItemRestrictionBoundToCharacter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot be dropped.
+        /// </summary>
+        public static string ItemRestrictionNotDroppable {
+            get {
+                return ResourceManager.GetString("ItemRestrictionNotDroppable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not sellable in a personal store.
+        /// </summary>
+        public static string ItemRestrictionNotSellableInStore {
+            get {
+                return ResourceManager.GetString("ItemRestrictionNotSellableInStore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not sellable to an NPC.
+        /// </summary>
+        public static string ItemRestrictionNotSellableToNpc {
+            get {
+                return ResourceManager.GetString("ItemRestrictionNotSellableToNpc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not storable in the vault.
+        /// </summary>
+        public static string ItemRestrictionNotStorable {
+            get {
+                return ResourceManager.GetString("ItemRestrictionNotStorable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not tradable.
+        /// </summary>
+        public static string ItemRestrictionNotTradable {
+            get {
+                return ResourceManager.GetString("ItemRestrictionNotTradable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quest item.
+        /// </summary>
+        public static string ItemRestrictionQuestItem {
+            get {
+                return ResourceManager.GetString("ItemRestrictionQuestItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restrictions.
+        /// </summary>
+        public static string ItemRestrictions {
+            get {
+                return ResourceManager.GetString("ItemRestrictions", resourceCulture);
             }
         }
         
@@ -8431,6 +8773,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to More filters.
+        /// </summary>
+        public static string MoreFilters {
+            get {
+                return ResourceManager.GetString("MoreFilters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Move character.
         /// </summary>
         public static string MoveCharacter {
@@ -8571,6 +8922,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string NoCampaigns {
             get {
                 return ResourceManager.GetString("NoCampaigns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Does not drop from monsters.
+        /// </summary>
+        public static string NoDropFromMonsters {
+            get {
+                return ResourceManager.GetString("NoDropFromMonsters", resourceCulture);
             }
         }
         
@@ -9615,6 +9975,24 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string RandomlyDroppedItemsDescription {
             get {
                 return ResourceManager.GetString("RandomlyDroppedItemsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From.
+        /// </summary>
+        public static string RangeFrom {
+            get {
+                return ResourceManager.GetString("RangeFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To.
+        /// </summary>
+        public static string RangeTo {
+            get {
+                return ResourceManager.GetString("RangeTo", resourceCulture);
             }
         }
         
@@ -11730,6 +12108,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string WhoHasItem {
             get {
                 return ResourceManager.GetString("WhoHasItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With and without drop.
+        /// </summary>
+        public static string WithAndWithoutDrop {
+            get {
+                return ResourceManager.GetString("WithAndWithoutDrop", resourceCulture);
             }
         }
         

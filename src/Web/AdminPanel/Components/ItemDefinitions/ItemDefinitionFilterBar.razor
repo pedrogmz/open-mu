@@ -1,0 +1,74 @@
+@using MUnique.OpenMU.Persistence
+@using MUnique.OpenMU.Web.AdminPanel.Properties
+
+<select class="form-select w-auto" aria-label="@Resources.CharacterClass" value="@(ItemDefinitionFilter.Format(this.Value.ClassNumber))" @onchange="@this.OnClassChangedAsync">
+    <option value="">@Resources.AllCharacterClasses</option>
+    @foreach (var line in this._lines)
+    {
+        <optgroup label="@line.Classes[0].GetName()">
+            @foreach (var characterClass in line.Classes)
+            {
+                <option value="@characterClass.Number">@characterClass.GetName()</option>
+            }
+        </optgroup>
+    }
+</select>
+@if (this.Value.ClassNumber is not null)
+{
+    <div class="form-check mb-0">
+        <input class="form-check-input" type="checkbox" id="item-filter-exclusive" checked="@this.Value.IsExclusive" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { IsExclusive = args.Value is true }))" />
+        <label class="form-check-label" for="item-filter-exclusive" title="@Resources.ExclusiveItemsHint">@Resources.ExclusiveItems</label>
+    </div>
+}
+<select class="form-select w-auto" aria-label="@Resources.ItemType" value="@(ItemDefinitionFilter.Format(this.Value.Group))" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { Group = ItemDefinitionFilter.ParseNumber(args.Value?.ToString()) }))">
+    <option value="">@Resources.AllItemTypes</option>
+    @foreach (var group in this.Groups)
+    {
+        <option value="@group">@GetGroupName(group)</option>
+    }
+</select>
+<select class="form-select w-auto" aria-label="@Resources.Status" value="@(ItemDefinitionFilter.Format(this.Value.IsActive))" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { IsActive = ItemDefinitionFilter.ParseBool(args.Value?.ToString()) }))">
+    <option value="">@Resources.ActiveAndInactive</option>
+    <option value="true">@Resources.Active</option>
+    <option value="false">@Resources.Inactive</option>
+</select>
+<button type="button" class="btn btn-secondary" aria-expanded="@(this._isExpanded ? "true" : "false")" aria-controls="item-filter-additional" @onclick="@(() => this._isExpanded = !this._isExpanded)">
+    @Resources.MoreFilters
+    @if (this.Value.AdditionalCount > 0)
+    {
+        <span class="badge text-bg-primary ms-1">@this.Value.AdditionalCount</span>
+    }
+</button>
+@if (this.Value != ItemDefinitionFilter.None)
+{
+    <button type="button" class="btn btn-secondary" @onclick="@(() => this.ValueChanged.InvokeAsync(ItemDefinitionFilter.None))">@Resources.ClearFilters</button>
+}
+@if (this._isExpanded)
+{
+    <div class="d-flex flex-wrap align-items-center gap-2 w-100" id="item-filter-additional">
+        <select class="form-select w-auto" aria-label="@Resources.DropsFromMonsters" value="@(ItemDefinitionFilter.Format(this.Value.DropsFromMonsters))" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { DropsFromMonsters = ItemDefinitionFilter.ParseBool(args.Value?.ToString()) }))">
+            <option value="">@Resources.WithAndWithoutDrop</option>
+            <option value="true">@Resources.DropsFromMonsters</option>
+            <option value="false">@Resources.NoDropFromMonsters</option>
+        </select>
+        <select class="form-select w-auto" aria-label="@Resources.ItemFeatures" value="@(this.Value.Feature?.ToString())" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { Feature = ItemDefinitionFilter.ParseEnum<ItemFeature>(args.Value?.ToString()) }))">
+            <option value="">@Resources.AllItemFeatures</option>
+            @foreach (var value in Enum.GetValues<ItemFeature>())
+            {
+                <option value="@value">@GetCaption(value)</option>
+            }
+        </select>
+        <select class="form-select w-auto" aria-label="@Resources.ItemRestrictions" value="@(this.Value.Restriction?.ToString())" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { Restriction = ItemDefinitionFilter.ParseEnum<ItemRestriction>(args.Value?.ToString()) }))">
+            <option value="">@Resources.AllItemRestrictions</option>
+            @foreach (var value in Enum.GetValues<ItemRestriction>())
+            {
+                <option value="@value">@GetCaption(value)</option>
+            }
+        </select>
+        <div class="input-group w-auto flex-nowrap">
+            <span class="input-group-text">@Resources.DropLevel</span>
+            <input type="number" class="form-control drop-level" min="0" max="255" placeholder="@Resources.RangeFrom" aria-label="@($"{Resources.DropLevel}: {Resources.RangeFrom}")" value="@(ItemDefinitionFilter.Format(this.Value.MinimumDropLevel))" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { MinimumDropLevel = ItemDefinitionFilter.ParseNumber(args.Value?.ToString()) }))" />
+            <input type="number" class="form-control drop-level" min="0" max="255" placeholder="@Resources.RangeTo" aria-label="@($"{Resources.DropLevel}: {Resources.RangeTo}")" value="@(ItemDefinitionFilter.Format(this.Value.MaximumDropLevel))" @onchange="@(args => this.ValueChanged.InvokeAsync(this.Value with { MaximumDropLevel = ItemDefinitionFilter.ParseNumber(args.Value?.ToString()) }))" />
+        </div>
+    </div>
+}

@@ -13,11 +13,14 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
+using MUnique.OpenMU.Web.AdminPanel.Components.ItemDefinitions;
 using MUnique.OpenMU.Web.AdminPanel.Properties;
 using MUnique.OpenMU.Web.AdminPanel.Services;
 using MUnique.OpenMU.Web.Shared;
+using MUnique.OpenMU.Web.Shared.Components;
 using MUnique.OpenMU.Web.Shared.Components.Modal;
 using MUnique.OpenMU.Web.Shared.Components.Toast;
 using MUnique.OpenMU.Web.Shared.Services;
@@ -27,18 +30,90 @@ using MUnique.OpenMU.Web.Shared.Services;
 /// </summary>
 public partial class EditConfigGrid : ComponentBase, IAsyncDisposable
 {
+    private const string SearchKey = "search";
+
     private readonly PaginationState _pagination = new() { ItemsPerPage = 20 };
+
+    private readonly Debouncer _searchDebouncer = new(300);
 
     private Task? _loadTask;
     private CancellationTokenSource? _disposeCts;
 
     private List<ViewModel>? _viewModels;
 
+    private string? _previousSearchQuery;
+    private ItemDefinitionFilter _itemFilter = ItemDefinitionFilter.None;
+    private IReadOnlyList<CharacterClass> _characterClasses = [];
+    private IReadOnlyList<byte> _itemGroups = [];
+
     /// <summary>
     /// Gets or sets the <see cref="Type.FullName"/> of the object which should be edited.
     /// </summary>
     [Parameter]
     public string TypeString { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the text of the search by name.
+    /// </summary>
+    /// <remarks>
+    /// The search and the filters are part of the address, so that they are still selected when the user returns from editing an entry.
+    /// </remarks>
+    [SupplyParameterFromQuery(Name = SearchKey)]
+    public string? SearchQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.ClassNumber"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.ClassKey)]
+    public string? ClassQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.IsExclusive"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.ExclusiveKey)]
+    public string? ExclusiveQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.Group"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.GroupKey)]
+    public string? GroupQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.IsActive"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.ActiveKey)]
+    public string? ActiveQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.DropsFromMonsters"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.DropsKey)]
+    public string? DropsQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.MinimumDropLevel"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.MinimumDropLevelKey)]
+    public string? MinimumDropLevelQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.MaximumDropLevel"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.MaximumDropLevelKey)]
+    public string? MaximumDropLevelQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.Feature"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.FeatureKey)]
+    public string? FeatureQuery { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text of <see cref="ItemDefinitionFilter.Restriction"/>. Only applies to item definitions.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = ItemDefinitionFilter.RestrictionKey)]
+    public string? RestrictionQuery { get; set; }
 
     /// <summary>
     /// Gets or sets the guard which checks the permission of the current user before saving.
@@ -103,18 +178,24 @@ public partial class EditConfigGrid : ComponentBase, IAsyncDisposable
     {
         get
         {
-            if (string.IsNullOrWhiteSpace(this.NameFilter))
+            IEnumerable<ViewModel>? result = this._viewModels;
+            if (!string.IsNullOrWhiteSpace(this.NameFilter))
             {
-                return this._viewModels?.AsQueryable();
+                result = result?.Where(vm => vm.Name.Contains(this.NameFilter.Trim(), StringComparison.InvariantCultureIgnoreCase));
             }
 
-            return this._viewModels?
-                .Where(vm => vm.Name.Contains(this.NameFilter.Trim(), StringComparison.InvariantCultureIgnoreCase))
-                .AsQueryable();
+            if (this.IsItemGrid && this._itemFilter != ItemDefinitionFilter.None)
+            {
+                result = result is null ? null : this._itemFilter.Apply(result, vm => vm.Parent as ItemDefinition, this._characterClasses);
+            }
+
+            return result?.AsQueryable();
         }
     }
 
     private string NameFilter { get; set; } = string.Empty;
+
+    private bool IsItemGrid => this.Type == typeof(ItemDefinition);
 
     /// <summary>
     /// Gets a value indicating whether at least one entry has a number which can be displayed and used for sorting.
@@ -125,6 +206,7 @@ public partial class EditConfigGrid : ComponentBase, IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         this.CreationPanelService.ItemCreated -= this.OnItemCreatedAsync;
+        this._searchDebouncer.Dispose();
 
         await (this._disposeCts?.CancelAsync() ?? Task.CompletedTask).ConfigureAwait(false);
         this._disposeCts?.Dispose();
@@ -154,8 +236,39 @@ public partial class EditConfigGrid : ComponentBase, IAsyncDisposable
     /// <inheritdoc />
     protected override async Task OnParametersSetAsync()
     {
-        this.NameFilter = string.Empty;
-        this.Type = this.DetermineTypeByTypeString();
+        var type = this.DetermineTypeByTypeString();
+        var itemFilter = ItemDefinitionFilter.FromQuery(new Dictionary<string, string?>
+        {
+            [ItemDefinitionFilter.ClassKey] = this.ClassQuery,
+            [ItemDefinitionFilter.ExclusiveKey] = this.ExclusiveQuery,
+            [ItemDefinitionFilter.GroupKey] = this.GroupQuery,
+            [ItemDefinitionFilter.ActiveKey] = this.ActiveQuery,
+            [ItemDefinitionFilter.DropsKey] = this.DropsQuery,
+            [ItemDefinitionFilter.MinimumDropLevelKey] = this.MinimumDropLevelQuery,
+            [ItemDefinitionFilter.MaximumDropLevelKey] = this.MaximumDropLevelQuery,
+            [ItemDefinitionFilter.FeatureKey] = this.FeatureQuery,
+            [ItemDefinitionFilter.RestrictionKey] = this.RestrictionQuery,
+        });
+        var isSearchChanged = this.SearchQuery != this._previousSearchQuery;
+        var isOnlyQueryChanged = type is not null && type == this.Type && (isSearchChanged || itemFilter != this._itemFilter);
+        this._previousSearchQuery = this.SearchQuery;
+        this._itemFilter = itemFilter;
+        if (isOnlyQueryChanged)
+        {
+            // The search text is usually already set, because the address just follows the input. It must not be overwritten,
+            // because the user may have typed more in the meantime. Only a link without a search, e.g. of the menu, clears it.
+            if (isSearchChanged && this.SearchQuery is null)
+            {
+                this.NameFilter = string.Empty;
+            }
+
+            await this._pagination.SetCurrentPageIndexAsync(0).ConfigureAwait(true);
+            return;
+        }
+
+        this._searchDebouncer.Cancel();
+        this.NameFilter = this.SearchQuery ?? string.Empty;
+        this.Type = type;
         var cts = new CancellationTokenSource();
         this._disposeCts = cts;
         this._loadTask = Task.Run(() => this.LoadDataAsync(cts.Token), cts.Token);
@@ -192,6 +305,8 @@ public partial class EditConfigGrid : ComponentBase, IAsyncDisposable
             .ThenBy(o => o.Number)
             .ThenBy(o => o.Name)
             .ToList();
+        this._characterClasses = gameConfiguration.CharacterClasses.ToList();
+        this._itemGroups = this._viewModels.Select(vm => vm.Parent).OfType<ItemDefinition>().Select(item => item.Group).Distinct().Order().ToList();
 
         await this.InvokeAsync(async () =>
         {
@@ -204,6 +319,29 @@ public partial class EditConfigGrid : ComponentBase, IAsyncDisposable
     {
         return AppDomain.CurrentDomain.GetAssemblies().Where(assembly => assembly.FullName?.StartsWith(nameof(MUnique)) ?? false)
             .Select(assembly => assembly.GetType(this.TypeString)).FirstOrDefault(t => t != null);
+    }
+
+    private void OnItemFilterChanged(ItemDefinitionFilter filter)
+    {
+        this._searchDebouncer.Cancel();
+        this.UpdateAddress(filter);
+    }
+
+    private void OnNameFilterChanged(string nameFilter)
+    {
+        this.NameFilter = nameFilter;
+        _ = this._searchDebouncer.DebounceAsync(() => this.InvokeAsync(() => this.UpdateAddress(this._itemFilter)));
+    }
+
+    private void UpdateAddress(ItemDefinitionFilter filter)
+    {
+        var query = filter.ToQuery().ToDictionary(entry => entry.Key, entry => (object?)entry.Value);
+        query[SearchKey] = string.IsNullOrWhiteSpace(this.NameFilter) ? null : this.NameFilter.Trim();
+        var uri = this.NavigationManager.GetUriWithQueryParameters(query);
+        if (uri != this.NavigationManager.Uri)
+        {
+            this.NavigationManager.NavigateTo(uri, replace: true);
+        }
     }
 
     private async Task OnDeleteButtonClickAsync(ViewModel viewModel)

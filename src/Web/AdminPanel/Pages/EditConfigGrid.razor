@@ -2,6 +2,7 @@
 @attribute [Authorize(Policy = AdminPolicies.Administrator)]
 
 @using MUnique.OpenMU.DataModel
+@using MUnique.OpenMU.Web.AdminPanel.Components.ItemDefinitions
 @using MUnique.OpenMU.Web.AdminPanel.Properties
 @using Microsoft.AspNetCore.Components.QuickGrid
 
@@ -19,7 +20,13 @@
     return;
 }
 
-<SearchInput Class="grid-search mb-2" @bind-Value="this.NameFilter" AutoFocus="true" />
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <SearchInput Class="grid-search" Value="@this.NameFilter" ValueChanged="@this.OnNameFilterChanged" AutoFocus="true" />
+    @if (this.IsItemGrid)
+    {
+        <ItemDefinitionFilterBar Value="@this._itemFilter" ValueChanged="@this.OnItemFilterChanged" Classes="@this._characterClasses" Groups="@this._itemGroups" />
+    }
+</div>
 
 <GridPager State="@_pagination" />
 

@@ -4057,4 +4057,133 @@
   <data name="MarketTransactionTotals" xml:space="preserve">
     <value>Transaktionen: {0:N0}. Verkäufe: {1:N0}, für insgesamt {2:N0} {3}, mit einer Provision von {4:N0}.</value>
   </data>
+  <data name="AllCharacterClasses" xml:space="preserve">
+    <value>Alle Klassen</value>
+  </data>
+  <data name="AllItemTypes" xml:space="preserve">
+    <value>Alle Typen</value>
+  </data>
+  <data name="ActiveAndInactive" xml:space="preserve">
+    <value>Aktive und inaktive</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Filter zurücksetzen</value>
+  </data>
+  <data name="ItemGroupOtherFormat" xml:space="preserve">
+    <value>Gruppe {0}</value>
+  </data>
+  <data name="ItemGroupSwords" xml:space="preserve">
+    <value>Schwerter</value>
+  </data>
+  <data name="ItemGroupAxes" xml:space="preserve">
+    <value>Äxte</value>
+  </data>
+  <data name="ItemGroupMaces" xml:space="preserve">
+    <value>Streitkolben und Zepter</value>
+  </data>
+  <data name="ItemGroupSpears" xml:space="preserve">
+    <value>Speere</value>
+  </data>
+  <data name="ItemGroupBows" xml:space="preserve">
+    <value>Bögen und Armbrüste</value>
+  </data>
+  <data name="ItemGroupStaffs" xml:space="preserve">
+    <value>Stäbe, Stöcke und Bücher</value>
+  </data>
+  <data name="ItemGroupShields" xml:space="preserve">
+    <value>Schilde</value>
+  </data>
+  <data name="ItemGroupHelms" xml:space="preserve">
+    <value>Helme</value>
+  </data>
+  <data name="ItemGroupArmors" xml:space="preserve">
+    <value>Rüstungen</value>
+  </data>
+  <data name="ItemGroupPants" xml:space="preserve">
+    <value>Hosen</value>
+  </data>
+  <data name="ItemGroupGloves" xml:space="preserve">
+    <value>Handschuhe</value>
+  </data>
+  <data name="ItemGroupBoots" xml:space="preserve">
+    <value>Stiefel</value>
+  </data>
+  <data name="ItemGroupWings" xml:space="preserve">
+    <value>Flügel, Orbs und anderes</value>
+  </data>
+  <data name="ItemGroupPets" xml:space="preserve">
+    <value>Begleiter, Ringe, Anhänger und anderes</value>
+  </data>
+  <data name="ItemGroupJewels" xml:space="preserve">
+    <value>Juwelen, Tränke und anderes</value>
+  </data>
+  <data name="ItemGroupScrolls" xml:space="preserve">
+    <value>Schriftrollen</value>
+  </data>
+  <data name="ExclusiveItems" xml:space="preserve">
+    <value>Nur exklusive</value>
+  </data>
+  <data name="ExclusiveItemsHint" xml:space="preserve">
+    <value>Nur Gegenstände, die keine andere Klassenlinie benutzen kann.</value>
+  </data>
+  <data name="MoreFilters" xml:space="preserve">
+    <value>Weitere Filter</value>
+  </data>
+  <data name="WithAndWithoutDrop" xml:space="preserve">
+    <value>Mit und ohne Drop</value>
+  </data>
+  <data name="NoDropFromMonsters" xml:space="preserve">
+    <value>Wird nicht von Monstern fallen gelassen</value>
+  </data>
+  <data name="RangeFrom" xml:space="preserve">
+    <value>Von</value>
+  </data>
+  <data name="RangeTo" xml:space="preserve">
+    <value>Bis</value>
+  </data>
+  <data name="ItemFeatures" xml:space="preserve">
+    <value>Eigenschaften</value>
+  </data>
+  <data name="AllItemFeatures" xml:space="preserve">
+    <value>Alle Eigenschaften</value>
+  </data>
+  <data name="ItemFeatureSockets" xml:space="preserve">
+    <value>Mit Sockeln</value>
+  </data>
+  <data name="ItemFeatureAncient" xml:space="preserve">
+    <value>Mit antikem Set</value>
+  </data>
+  <data name="ItemFeatureSkill" xml:space="preserve">
+    <value>Mit Fertigkeit</value>
+  </data>
+  <data name="ItemFeatureAmmunition" xml:space="preserve">
+    <value>Munition</value>
+  </data>
+  <data name="ItemRestrictions" xml:space="preserve">
+    <value>Einschränkungen</value>
+  </data>
+  <data name="AllItemRestrictions" xml:space="preserve">
+    <value>Mit und ohne Einschränkungen</value>
+  </data>
+  <data name="ItemRestrictionNotTradable" xml:space="preserve">
+    <value>Nicht handelbar</value>
+  </data>
+  <data name="ItemRestrictionNotDroppable" xml:space="preserve">
+    <value>Nicht ablegbar</value>
+  </data>
+  <data name="ItemRestrictionNotStorable" xml:space="preserve">
+    <value>Nicht im Lager verstaubar</value>
+  </data>
+  <data name="ItemRestrictionNotSellableToNpc" xml:space="preserve">
+    <value>Nicht an NPCs verkaufbar</value>
+  </data>
+  <data name="ItemRestrictionNotSellableInStore" xml:space="preserve">
+    <value>Nicht im persönlichen Laden verkaufbar</value>
+  </data>
+  <data name="ItemRestrictionBoundToCharacter" xml:space="preserve">
+    <value>An den Charakter gebunden</value>
+  </data>
+  <data name="ItemRestrictionQuestItem" xml:space="preserve">
+    <value>Questgegenstand</value>
+  </data>
 </root>
