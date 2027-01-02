@@ -660,4 +660,133 @@
   <data name="NoOrphanedPlugInData" xml:space="preserve">
     <value>Ingen forældreløse plugin-data eller konfigurationer.</value>
   </data>
+  <data name="AllCharacterClasses" xml:space="preserve">
+    <value>Alle klasser</value>
+  </data>
+  <data name="AllItemTypes" xml:space="preserve">
+    <value>Alle typer</value>
+  </data>
+  <data name="ActiveAndInactive" xml:space="preserve">
+    <value>Aktive og inaktive</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Ryd filtre</value>
+  </data>
+  <data name="ItemGroupOtherFormat" xml:space="preserve">
+    <value>Gruppe {0}</value>
+  </data>
+  <data name="ItemGroupSwords" xml:space="preserve">
+    <value>Sværd</value>
+  </data>
+  <data name="ItemGroupAxes" xml:space="preserve">
+    <value>Økser</value>
+  </data>
+  <data name="ItemGroupMaces" xml:space="preserve">
+    <value>Køller og sceptre</value>
+  </data>
+  <data name="ItemGroupSpears" xml:space="preserve">
+    <value>Spyd</value>
+  </data>
+  <data name="ItemGroupBows" xml:space="preserve">
+    <value>Buer og armbrøster</value>
+  </data>
+  <data name="ItemGroupStaffs" xml:space="preserve">
+    <value>Stave, stokke og bøger</value>
+  </data>
+  <data name="ItemGroupShields" xml:space="preserve">
+    <value>Skjolde</value>
+  </data>
+  <data name="ItemGroupHelms" xml:space="preserve">
+    <value>Hjelme</value>
+  </data>
+  <data name="ItemGroupArmors" xml:space="preserve">
+    <value>Rustninger</value>
+  </data>
+  <data name="ItemGroupPants" xml:space="preserve">
+    <value>Bukser</value>
+  </data>
+  <data name="ItemGroupGloves" xml:space="preserve">
+    <value>Handsker</value>
+  </data>
+  <data name="ItemGroupBoots" xml:space="preserve">
+    <value>Støvler</value>
+  </data>
+  <data name="ItemGroupWings" xml:space="preserve">
+    <value>Vinger, orber og andet</value>
+  </data>
+  <data name="ItemGroupPets" xml:space="preserve">
+    <value>Kæledyr, ringe, vedhæng og andet</value>
+  </data>
+  <data name="ItemGroupJewels" xml:space="preserve">
+    <value>Juveler, eliksirer og andet</value>
+  </data>
+  <data name="ItemGroupScrolls" xml:space="preserve">
+    <value>Skriftruller</value>
+  </data>
+  <data name="ExclusiveItems" xml:space="preserve">
+    <value>Kun eksklusive</value>
+  </data>
+  <data name="ExclusiveItemsHint" xml:space="preserve">
+    <value>Kun genstande, som ingen anden klasselinje kan bruge.</value>
+  </data>
+  <data name="MoreFilters" xml:space="preserve">
+    <value>Flere filtre</value>
+  </data>
+  <data name="WithAndWithoutDrop" xml:space="preserve">
+    <value>Med og uden drop</value>
+  </data>
+  <data name="NoDropFromMonsters" xml:space="preserve">
+    <value>Tabes ikke af monstre</value>
+  </data>
+  <data name="RangeFrom" xml:space="preserve">
+    <value>Fra</value>
+  </data>
+  <data name="RangeTo" xml:space="preserve">
+    <value>Til</value>
+  </data>
+  <data name="ItemFeatures" xml:space="preserve">
+    <value>Egenskaber</value>
+  </data>
+  <data name="AllItemFeatures" xml:space="preserve">
+    <value>Alle egenskaber</value>
+  </data>
+  <data name="ItemFeatureSockets" xml:space="preserve">
+    <value>Med sokler</value>
+  </data>
+  <data name="ItemFeatureAncient" xml:space="preserve">
+    <value>Med ancient-sæt</value>
+  </data>
+  <data name="ItemFeatureSkill" xml:space="preserve">
+    <value>Med færdighed</value>
+  </data>
+  <data name="ItemFeatureAmmunition" xml:space="preserve">
+    <value>Ammunition</value>
+  </data>
+  <data name="ItemRestrictions" xml:space="preserve">
+    <value>Begrænsninger</value>
+  </data>
+  <data name="AllItemRestrictions" xml:space="preserve">
+    <value>Med og uden begrænsninger</value>
+  </data>
+  <data name="ItemRestrictionNotTradable" xml:space="preserve">
+    <value>Kan ikke handles</value>
+  </data>
+  <data name="ItemRestrictionNotDroppable" xml:space="preserve">
+    <value>Kan ikke smides</value>
+  </data>
+  <data name="ItemRestrictionNotStorable" xml:space="preserve">
+    <value>Kan ikke gemmes i boksen</value>
+  </data>
+  <data name="ItemRestrictionNotSellableToNpc" xml:space="preserve">
+    <value>Kan ikke sælges til en NPC</value>
+  </data>
+  <data name="ItemRestrictionNotSellableInStore" xml:space="preserve">
+    <value>Kan ikke sælges i personlig butik</value>
+  </data>
+  <data name="ItemRestrictionBoundToCharacter" xml:space="preserve">
+    <value>Bundet til karakteren</value>
+  </data>
+  <data name="ItemRestrictionQuestItem" xml:space="preserve">
+    <value>Questgenstand</value>
+  </data>
 </root>

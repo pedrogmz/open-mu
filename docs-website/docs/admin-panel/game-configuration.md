@@ -272,6 +272,28 @@ Item definitions with their requirements, level tables, possible options, socket
 and the classes which may equip them. Items use a dedicated editor with a
 graphical representation instead of the plain generic form.
 
+Besides the search by name, the list can be filtered by:
+
+* **Class** — the items which this class can use. An evolved class can also use
+  the items of its previous classes, so select the last evolution to get all
+  items of a class. With **Only exclusive**, the items which another class line
+  can use as well are hidden.
+* **Type** — the item group, e.g. swords, armors or wings.
+* **Status** — active or inactive items.
+
+**More filters** shows the less common ones:
+
+* **Drops from monsters** — whether monsters can drop the item at all.
+* **Features** — items with sockets, with an ancient set, with a skill, or
+  ammunition.
+* **Restrictions** — e.g. items which can't be traded, stored or sold, and
+  quest items.
+* **Drop level** — the range of the drop level of the item, which is the minimum
+  level of a monster which drops it.
+
+The filters can be combined. They and the search are part of the address, so
+they are still selected when you go back from editing an item.
+
 ### Socket count of dropped items
 
 A socket item can have up to its **maximum sockets**. How many sockets a dropped
