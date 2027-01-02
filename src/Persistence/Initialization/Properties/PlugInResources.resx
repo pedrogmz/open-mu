@@ -631,4 +631,10 @@
   <data name="AddOxQuizUpdatePlugIn_Description" xml:space="preserve">
     <value>This update adds the definition of the OX event, its guards in Lorencia and in the arena, and the coliseum to the terrain of the arena.</value>
   </data>
+  <data name="UseOfficialItemNamesUpdatePlugIn_Name" xml:space="preserve">
+    <value>Use the Official Item Names</value>
+  </data>
+  <data name="UseOfficialItemNamesUpdatePlugIn_Description" xml:space="preserve">
+    <value>Gives items and armor sets whose names differ from the official game client their official English names, e.g. Steel Cloak, Pitch Black Cloak and Cloak of Sacrifice for the cloaks of the Illusion Knight. Names which were changed in the configuration are kept.</value>
+  </data>
 </root>

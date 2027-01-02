@@ -364,10 +364,13 @@
     <value>Chamer (Ancient Set)</value>
   </data>
   <data name="IronCloakOptions" xml:space="preserve">
-    <value>Iron Cloak Options</value>
+    <value>Steel Cloak Options</value>
   </data>
   <data name="BlackCloakOptions" xml:space="preserve">
-    <value>Black Cloak Options</value>
+    <value>Pitch Black Cloak Options</value>
+  </data>
+  <data name="CloakOfSacrificeOptions" xml:space="preserve">
+    <value>Cloak of Sacrifice Options</value>
   </data>
   <data name="CloakOfLimitOptions" xml:space="preserve">
     <value>Cloak of Limit Options</value>

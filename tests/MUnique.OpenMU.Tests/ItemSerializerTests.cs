@@ -395,7 +395,7 @@ public class ItemSerializerTests<T>
     {
         using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
         var item = context.CreateNew<Item>();
-        item.Definition = this._gameConfiguration.Items.First(i => i.Name.ValueInNeutralLanguage == "Lighting Sword");
+        item.Definition = this._gameConfiguration.Items.First(i => i.Name.ValueInNeutralLanguage == "Lightning Sword");
         item.Level = 15;
         item.Durability = 100;
         item.HasSkill = true;

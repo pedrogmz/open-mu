@@ -22,7 +22,7 @@
     <value>Rapier</value>
   </data>
   <data name="Katache" xml:space="preserve">
-    <value>Katache</value>
+    <value>Katana</value>
   </data>
   <data name="SwordOfAssassin" xml:space="preserve">
     <value>Sword of Assassin</value>
@@ -55,7 +55,7 @@
     <value>Double Blade</value>
   </data>
   <data name="LightingSword" xml:space="preserve">
-    <value>Lighting Sword</value>
+    <value>Lightning Sword</value>
   </data>
   <data name="GiantSword" xml:space="preserve">
     <value>Giant Sword</value>
@@ -91,13 +91,13 @@
     <value>Sword Dancer</value>
   </data>
   <data name="Flamberge" xml:space="preserve">
-    <value>Flamberge</value>
+    <value>Flameberge</value>
   </data>
   <data name="SwordBreaker" xml:space="preserve">
     <value>Sword Breaker</value>
   </data>
   <data name="ImperialSword" xml:space="preserve">
-    <value>Imperial Sword</value>
+    <value>Rune Bastard Sword</value>
   </data>
   <data name="RuneBlade" xml:space="preserve">
     <value>Rune Blade</value>
@@ -133,7 +133,7 @@
     <value>Battle Axe</value>
   </data>
   <data name="NikkeaAxe" xml:space="preserve">
-    <value>Nikkea Axe</value>
+    <value>Nikea Axe</value>
   </data>
   <data name="LarkanAxe" xml:space="preserve">
     <value>Larkan Axe</value>
@@ -304,7 +304,7 @@
     <value>Albatross Bow</value>
   </data>
   <data name="StingerBow" xml:space="preserve">
-    <value>Stinger Bow</value>
+    <value>Dark Stinger</value>
   </data>
   <data name="AirLynBow" xml:space="preserve">
     <value>Aileen Bow</value>
@@ -349,7 +349,7 @@
     <value>Grand Viper Staff</value>
   </data>
   <data name="PlatinaStaff" xml:space="preserve">
-    <value>Platina Staff</value>
+    <value>Platina Wing Staff</value>
   </data>
   <data name="MisteryStick" xml:space="preserve">
     <value>Mistery Stick</value>
@@ -388,7 +388,7 @@
     <value>Imperial Staff</value>
   </data>
   <data name="ChromaticStaff" xml:space="preserve">
-    <value>Chromatic Staff</value>
+    <value>Chrome Staff</value>
   </data>
   <data name="RavenStick" xml:space="preserve">
     <value>Raven Stick</value>
@@ -427,7 +427,7 @@
     <value>Plate Shield</value>
   </data>
   <data name="BigRoundShield" xml:space="preserve">
-    <value>Big Round Shield</value>
+    <value>Large Round Shield</value>
   </data>
   <data name="SerpentShield" xml:space="preserve">
     <value>Serpent Shield</value>
@@ -517,7 +517,7 @@
     <value>Grand Soul Helm</value>
   </data>
   <data name="DivineHelm" xml:space="preserve">
-    <value>Divine Helm</value>
+    <value>Holy Spirit Helm</value>
   </data>
   <data name="GreatDragonHelm" xml:space="preserve">
     <value>Great Dragon Helm</value>
@@ -592,7 +592,7 @@
     <value>Seraphim Helm</value>
   </data>
   <data name="FaithHelm" xml:space="preserve">
-    <value>Faith Helm</value>
+    <value>Divine Helm</value>
   </data>
   <data name="PaewangMask" xml:space="preserve">
     <value>Paewang Mask</value>
@@ -670,7 +670,7 @@
     <value>Grand Soul Armor</value>
   </data>
   <data name="DivineArmor" xml:space="preserve">
-    <value>Divine Armor</value>
+    <value>Holy Spirit Armor</value>
   </data>
   <data name="ThunderHawkArmor" xml:space="preserve">
     <value>Thunder Hawk Armor</value>
@@ -685,7 +685,7 @@
     <value>Hurricane Armor</value>
   </data>
   <data name="RedSpritArmor" xml:space="preserve">
-    <value>Red Sprit Armor</value>
+    <value>Red Spirit Armor</value>
   </data>
   <data name="LightPlateArmor" xml:space="preserve">
     <value>Light Plate Armor</value>
@@ -763,7 +763,7 @@
     <value>Seraphim Armor</value>
   </data>
   <data name="FaithArmor" xml:space="preserve">
-    <value>Faith Armor</value>
+    <value>Divine Armor</value>
   </data>
   <data name="PaewangArmor" xml:space="preserve">
     <value>Paewang Armor</value>
@@ -841,7 +841,7 @@
     <value>Grand Soul Pants</value>
   </data>
   <data name="DivinePants" xml:space="preserve">
-    <value>Divine Pants</value>
+    <value>Holy Spirit Pants</value>
   </data>
   <data name="ThunderHawkPants" xml:space="preserve">
     <value>Thunder Hawk Pants</value>
@@ -934,7 +934,7 @@
     <value>Seraphim Pants</value>
   </data>
   <data name="FaithPants" xml:space="preserve">
-    <value>Faith Pants</value>
+    <value>Divine Pants</value>
   </data>
   <data name="PaewangPants" xml:space="preserve">
     <value>Paewang Pants</value>
@@ -1012,7 +1012,7 @@
     <value>Grand Soul Gloves</value>
   </data>
   <data name="DivineGloves" xml:space="preserve">
-    <value>Divine Gloves</value>
+    <value>Holy Spirit Gloves</value>
   </data>
   <data name="ThunderHawkGloves" xml:space="preserve">
     <value>Thunder Hawk Gloves</value>
@@ -1105,7 +1105,7 @@
     <value>Seraphim Gloves</value>
   </data>
   <data name="FaithGloves" xml:space="preserve">
-    <value>Faith Gloves</value>
+    <value>Divine Gloves</value>
   </data>
   <data name="PaewangGloves" xml:space="preserve">
     <value>Paewang Gloves</value>
@@ -1171,7 +1171,7 @@
     <value>Grand Soul Boots</value>
   </data>
   <data name="DivineBoots" xml:space="preserve">
-    <value>Divine Boots</value>
+    <value>Holy Spirit Boots</value>
   </data>
   <data name="ThunderHawkBoots" xml:space="preserve">
     <value>Thunder Hawk Boots</value>
@@ -1264,7 +1264,7 @@
     <value>Seraphim Boots</value>
   </data>
   <data name="FaithBoots" xml:space="preserve">
-    <value>Faith Boots</value>
+    <value>Divine Boots</value>
   </data>
   <data name="PhaewangBoots" xml:space="preserve">
     <value>Phaewang Boots</value>
@@ -1597,7 +1597,7 @@
     <value>Life Stone</value>
   </data>
   <data name="PendantOfLighting" xml:space="preserve">
-    <value>Pendant of Lighting</value>
+    <value>Pendant of Lightning</value>
   </data>
   <data name="PendantOfFire" xml:space="preserve">
     <value>Pendant of Fire</value>
@@ -1711,7 +1711,7 @@
     <value>Spirit of Guardian</value>
   </data>
   <data name="PetRudolf" xml:space="preserve">
-    <value>Pet Rudolf</value>
+    <value>Pet Rudolph</value>
   </data>
   <data name="SnowmanTransformationRing" xml:space="preserve">
     <value>Snowman Transformation Ring</value>
@@ -2416,7 +2416,7 @@
     <value>Silver Blade</value>
   </data>
   <data name="XenoBlade" xml:space="preserve">
-    <value>Xeno Blade</value>
+    <value>Zeno Blade</value>
   </data>
   <data name="DragonBlade" xml:space="preserve">
     <value>Dragon Blade</value>
@@ -2428,13 +2428,13 @@
     <value>Elemental Rune Mace</value>
   </data>
   <data name="ElHazardMace" xml:space="preserve">
-    <value>El Hazard Mace</value>
+    <value>El Haz Rune Mace</value>
   </data>
   <data name="FrostRuneMace" xml:space="preserve">
     <value>Frost Rune Mace</value>
   </data>
   <data name="LightRoadRunicMace" xml:space="preserve">
-    <value>Light Road Runic Mace</value>
+    <value>Light Lord Rune Mace</value>
   </data>
   <data name="LapidLance" xml:space="preserve">
     <value>Lapid Lance</value>
@@ -2479,7 +2479,7 @@
     <value>Constant Shield</value>
   </data>
   <data name="ElHazardShield" xml:space="preserve">
-    <value>El Hazard Shield</value>
+    <value>El Haz Shield</value>
   </data>
   <data name="RobustHelmet" xml:space="preserve">
     <value>Robust Helmet</value>
@@ -2500,19 +2500,19 @@
     <value>Rune Pad Helm</value>
   </data>
   <data name="RuneSpinkMask" xml:space="preserve">
-    <value>Rune Spink Mask</value>
+    <value>Rune Sphinx Mask</value>
   </data>
   <data name="RuneLegendaryHelmet" xml:space="preserve">
     <value>Rune Legendary Helmet</value>
   </data>
   <data name="KanazHood" xml:space="preserve">
-    <value>Kanaz Hood</value>
+    <value>Kenaz Hood</value>
   </data>
   <data name="RuneDivineHelmet" xml:space="preserve">
     <value>Rune Divine Helmet</value>
   </data>
   <data name="RuneLightHelmet" xml:space="preserve">
-    <value>Rune Light Helmet</value>
+    <value>Light Lord Rune Helm</value>
   </data>
   <data name="GraceHelm" xml:space="preserve">
     <value>Grace Helm</value>
@@ -2557,19 +2557,19 @@
     <value>Rune Pad Armor</value>
   </data>
   <data name="RuneSpinkArmor" xml:space="preserve">
-    <value>Rune Spink Armor</value>
+    <value>Rune Sphinx Armor</value>
   </data>
   <data name="RuneLegendaryArmor" xml:space="preserve">
     <value>Rune Legendary Armor</value>
   </data>
   <data name="KanazArmor" xml:space="preserve">
-    <value>Kanaz Armor</value>
+    <value>Kenaz Armor</value>
   </data>
   <data name="RuneDivineArmor" xml:space="preserve">
     <value>Rune Divine Armor</value>
   </data>
   <data name="RuneLightArmor" xml:space="preserve">
-    <value>Rune Light Armor</value>
+    <value>Light Lord Rune Armor</value>
   </data>
   <data name="GraceArmor" xml:space="preserve">
     <value>Grace Armor</value>
@@ -2614,19 +2614,19 @@
     <value>Rune Pad Pants</value>
   </data>
   <data name="RuneSpinkPants" xml:space="preserve">
-    <value>Rune Spink Pants</value>
+    <value>Rune Sphinx Pants</value>
   </data>
   <data name="RuneLegendaryPants" xml:space="preserve">
     <value>Rune Legendary Pants</value>
   </data>
   <data name="KanazPants" xml:space="preserve">
-    <value>Kanaz Pants</value>
+    <value>Kenaz Pants</value>
   </data>
   <data name="RuneDivinePants" xml:space="preserve">
     <value>Rune Divine Pants</value>
   </data>
   <data name="RuneLightPants" xml:space="preserve">
-    <value>Rune Light Pants</value>
+    <value>Light Lord Rune Pants</value>
   </data>
   <data name="GracePants" xml:space="preserve">
     <value>Grace Pants</value>
@@ -2671,19 +2671,19 @@
     <value>Rune Pad Gloves</value>
   </data>
   <data name="RuneSpinkGloves" xml:space="preserve">
-    <value>Rune Spink Gloves</value>
+    <value>Rune Sphinx Gloves</value>
   </data>
   <data name="RuneLegendaryGloves" xml:space="preserve">
     <value>Rune Legendary Gloves</value>
   </data>
   <data name="KanazGloves" xml:space="preserve">
-    <value>Kanaz Gloves</value>
+    <value>Kenaz Gloves</value>
   </data>
   <data name="RuneDivineGloves" xml:space="preserve">
     <value>Rune Divine Gloves</value>
   </data>
   <data name="RuneLightGloves" xml:space="preserve">
-    <value>Rune Light Gloves</value>
+    <value>Light Lord Rune Gloves</value>
   </data>
   <data name="GraceGloves" xml:space="preserve">
     <value>Grace Gloves</value>
@@ -2728,19 +2728,19 @@
     <value>Rune Pad Boots</value>
   </data>
   <data name="RuneSpinkBoots" xml:space="preserve">
-    <value>Rune Spink Boots</value>
+    <value>Rune Sphinx Boots</value>
   </data>
   <data name="RuneLegendaryBoots" xml:space="preserve">
     <value>Rune Legendary Boots</value>
   </data>
   <data name="KanazBoots" xml:space="preserve">
-    <value>Kanaz Boots</value>
+    <value>Kenaz Boots</value>
   </data>
   <data name="RuneDivineBoots" xml:space="preserve">
     <value>Rune Divine Boots</value>
   </data>
   <data name="RuneLightBoots" xml:space="preserve">
-    <value>Rune Light Boots</value>
+    <value>Light Lord Rune Boots</value>
   </data>
   <data name="GraceBoots" xml:space="preserve">
     <value>Grace Boots</value>
@@ -2767,10 +2767,13 @@
     <value>Apex Boots</value>
   </data>
   <data name="IronCloak" xml:space="preserve">
-    <value>Iron Cloak</value>
+    <value>Steel Cloak</value>
   </data>
   <data name="BlackCloak" xml:space="preserve">
-    <value>Black Cloak</value>
+    <value>Pitch Black Cloak</value>
+  </data>
+  <data name="CloakOfSacrifice" xml:space="preserve">
+    <value>Cloak of Sacrifice</value>
   </data>
   <data name="CloakOfLimit" xml:space="preserve">
     <value>Cloak of Limit</value>

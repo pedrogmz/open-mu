@@ -116,7 +116,7 @@ public sealed class EconomyOperationsTests
         this._now = this._now.AddMinutes(4);
         var last = await this._operations.FindDuplicatesAsync(4, 4, 2, default).ConfigureAwait(false);
         Assert.That((first.Identical.Count, last.Identical.Count, last.IdenticalTotal), Is.EqualTo((2, 1, 5)));
-        Assert.That(last.Identical[0].Items[0].Description.Name, Is.EqualTo("Katache+5"));
+        Assert.That(last.Identical[0].Items[0].Description.Name, Is.EqualTo("Katana+5"));
         this._repository.Verify(r => r.FindDuplicatesAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<Guid>(), 4, 0, 500, It.IsAny<CancellationToken>()), Times.Once);
 
         this._now = this._now.AddMinutes(2);
@@ -190,7 +190,7 @@ public sealed class EconomyOperationsTests
         this._repository.Setup(r => r.FindItemsAsync(sword.GetId(), 5, 0, 50, It.IsAny<CancellationToken>())).ReturnsAsync(new StoredItemPage([stored], 1, 20));
         var holders = await this._operations.FindHoldersAsync(0, 3, 5, 0, 50, default).ConfigureAwait(false);
         var item = holders.Items.Single();
-        Assert.That(item.Description.Name, Is.EqualTo("Katache+9"));
+        Assert.That(item.Description.Name, Is.EqualTo("Katana+9"));
         Assert.That(item.Description.Options, Has.Some.Contains("Luck"));
         Assert.That((item.CharacterName, item.Pieces, holders.Pieces), Is.EqualTo(("Hero", (int?)null, (long?)null)));
         Assert.That(async () => await this._operations.FindHoldersAsync(0, 999, 0, 0, 50, default).ConfigureAwait(false), Throws.InstanceOf<AdminOperationException>());

@@ -96,9 +96,9 @@ are left out and fall back to the neutral name.
 
 Where the neutral name of an item differs from the client's English name for the
 same group and number, the German name follows the client. For example, the
-armor sets 39, 42, 43, 44, 50, 51 and 59–61 (*Mistery*, *Black Rose*, *Aura*,
-*Lilium*, *Faith*, *Paewang*, *Sacred*, *Storm Hard*, *Piercing*) are called
-*Violent Wind*, *Demonic*, *Storm Blitz*, *Eternal Wing*, *Divine*, *Royal*,
+armor sets 39, 42, 43, 44, 51 and 59–61 (*Mistery*, *Black Rose*, *Aura*,
+*Lilium*, *Paewang*, *Sacred*, *Storm Hard*, *Piercing*) are called
+*Violent Wind*, *Demonic*, *Storm Blitz*, *Eternal Wing*, *Royal*,
 *Sacred Fire*, *Storm Jahad* and *Piercing Groove* in the client, and get the
 German names of those (e.g. *Sturmwindhelm*). The sets 47 and 48 had the
 neutral names of each other (and the spelling *Destory*); they are now called
@@ -124,3 +124,15 @@ Conventions:
 These set names are provisional and open for review: *Großseelen-* (18),
 *Tapfer* (46), *Ewigschwingen-* (44), *Heiligfeuer-* (59), *Sturm-Jahad-* (60)
 and *Durchbohrer-* (61).
+
+## Official English names
+
+Some items had names of their own, or the machine translated names of a server emulator. They now have the English names
+of the official client (season 21/22), checked against the Korean names of its `item.bmd`. For example, the cloaks of the
+Illusion Knight (12/173, 12/174, 12/176) are the *Steel Cloak* (강철의망토), the *Pitch Black Cloak* (칠흑의망토) and the
+*Cloak of Sacrifice* (결사의망토). The last one was called *Cloak of Death*, like the item 12/262 (죽음의망토).
+The armor sets 19 and 50 are *Holy Spirit* and *Divine*.
+
+The resource keys keep the previous names, because configurations store them as source keys. Existing configurations
+get the names with the update *Use the Official Item Names*, which lists all of them
+(`UseOfficialItemNamesUpdatePlugIn.cs`). Names which were changed in the configuration are kept.

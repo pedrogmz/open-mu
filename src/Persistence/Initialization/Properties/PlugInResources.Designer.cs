@@ -3319,5 +3319,11 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized AddOxQuizUpdatePlugIn_Description text.</summary>
         public static string AddOxQuizUpdatePlugIn_Description => ResourceManager.GetString("AddOxQuizUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized UseOfficialItemNamesUpdatePlugIn_Name text.</summary>
+        public static string UseOfficialItemNamesUpdatePlugIn_Name => ResourceManager.GetString("UseOfficialItemNamesUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized UseOfficialItemNamesUpdatePlugIn_Description text.</summary>
+        public static string UseOfficialItemNamesUpdatePlugIn_Description => ResourceManager.GetString("UseOfficialItemNamesUpdatePlugIn_Description", resourceCulture)!;
     }
 }

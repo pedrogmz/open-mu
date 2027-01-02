@@ -178,7 +178,7 @@ public class MarketPageTests
         using (var setup = persistence.CreateNewContext())
         {
             var configuration = setup.CreateNew<GameConfiguration>();
-            foreach (var name in new[] { BlessName, "Katache" })
+            foreach (var name in new[] { BlessName, "Katana" })
             {
                 var item = setup.CreateNew<ItemDefinition>();
                 (item.Group, item.Number, item.Name) = (14, (short)(13 + configuration.Items.Count), name);

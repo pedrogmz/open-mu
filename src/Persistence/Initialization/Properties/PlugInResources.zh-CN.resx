@@ -618,4 +618,10 @@
   <data name="AddOxQuizUpdatePlugIn_Description" xml:space="preserve">
     <value>此更新添加OX活动的定义、罗兰和竞技场的守卫，以及竞技场地形中的角斗场。</value>
   </data>
+  <data name="UseOfficialItemNamesUpdatePlugIn_Name" xml:space="preserve">
+    <value>使用官方物品名称</value>
+  </data>
+  <data name="UseOfficialItemNamesUpdatePlugIn_Description" xml:space="preserve">
+    <value>为名称与官方游戏客户端不同的物品和铠甲套装使用官方英文名称，例如幻影骑士披风的 Steel Cloak、Pitch Black Cloak 和 Cloak of Sacrifice。在配置中修改过的名称会保留。</value>
+  </data>
 </root>
