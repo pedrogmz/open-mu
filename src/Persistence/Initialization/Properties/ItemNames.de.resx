@@ -499,7 +499,7 @@
     <value>Großseelenhelm</value>
   </data>
   <data name="DivineHelm" xml:space="preserve">
-    <value>Göttlicher Helm</value>
+    <value>Helm des Heiligen Geistes</value>
   </data>
   <data name="GreatDragonHelm" xml:space="preserve">
     <value>Großartiger Drachenhelm</value>
@@ -574,7 +574,7 @@
     <value>Seraphim-Helm</value>
   </data>
   <data name="FaithHelm" xml:space="preserve">
-    <value>Glaubenshelm</value>
+    <value>Göttlicher Helm</value>
   </data>
   <data name="PaewangMask" xml:space="preserve">
     <value>Königliche Maske</value>
@@ -652,7 +652,7 @@
     <value>Großseelenrüstung</value>
   </data>
   <data name="DivineArmor" xml:space="preserve">
-    <value>Göttliche Rüstung</value>
+    <value>Rüstung des Heiligen Geistes</value>
   </data>
   <data name="ThunderHawkArmor" xml:space="preserve">
     <value>Donnerfalkenrüstung</value>
@@ -745,7 +745,7 @@
     <value>Seraphim-Rüstung</value>
   </data>
   <data name="FaithArmor" xml:space="preserve">
-    <value>Glaubensrüstung</value>
+    <value>Göttliche Rüstung</value>
   </data>
   <data name="PaewangArmor" xml:space="preserve">
     <value>Königliche Rüstung</value>
@@ -823,7 +823,7 @@
     <value>Großseelenhose</value>
   </data>
   <data name="DivinePants" xml:space="preserve">
-    <value>Göttliche Hose</value>
+    <value>Hose des Heiligen Geistes</value>
   </data>
   <data name="ThunderHawkPants" xml:space="preserve">
     <value>Donnerfalkenhose</value>
@@ -916,7 +916,7 @@
     <value>Seraphim-Hose</value>
   </data>
   <data name="FaithPants" xml:space="preserve">
-    <value>Glaubenshose</value>
+    <value>Göttliche Hose</value>
   </data>
   <data name="PaewangPants" xml:space="preserve">
     <value>Königliche Hose</value>
@@ -994,7 +994,7 @@
     <value>Großseelenhandschuhe</value>
   </data>
   <data name="DivineGloves" xml:space="preserve">
-    <value>Göttliche Handschuhe</value>
+    <value>Handschuhe des Heiligen Geistes</value>
   </data>
   <data name="ThunderHawkGloves" xml:space="preserve">
     <value>Donnerfalkenhandschuhe</value>
@@ -1087,7 +1087,7 @@
     <value>Seraphim-Handschuhe</value>
   </data>
   <data name="FaithGloves" xml:space="preserve">
-    <value>Glaubenshandschuhe</value>
+    <value>Göttliche Handschuhe</value>
   </data>
   <data name="PaewangGloves" xml:space="preserve">
     <value>Königliche Handschuhe</value>
@@ -1153,7 +1153,7 @@
     <value>Großseelenstiefel</value>
   </data>
   <data name="DivineBoots" xml:space="preserve">
-    <value>Göttliche Stiefel</value>
+    <value>Stiefel des Heiligen Geistes</value>
   </data>
   <data name="ThunderHawkBoots" xml:space="preserve">
     <value>Donnerfalkenstiefel</value>
@@ -1246,7 +1246,7 @@
     <value>Seraphim-Stiefel</value>
   </data>
   <data name="FaithBoots" xml:space="preserve">
-    <value>Glaubensstiefel</value>
+    <value>Göttliche Stiefel</value>
   </data>
   <data name="PhaewangBoots" xml:space="preserve">
     <value>Königliche Stiefel</value>

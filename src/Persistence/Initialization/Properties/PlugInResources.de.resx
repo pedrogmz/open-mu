@@ -1157,4 +1157,10 @@
   <data name="AddOxQuizUpdatePlugIn_Description" xml:space="preserve">
     <value>Dieses Update fügt die Definition des OX-Events, seine Wachen in Lorencia und in der Arena sowie das Kolosseum im Gelände der Arena hinzu.</value>
   </data>
+  <data name="UseOfficialItemNamesUpdatePlugIn_Name" xml:space="preserve">
+    <value>Offizielle Gegenstandsnamen verwenden</value>
+  </data>
+  <data name="UseOfficialItemNamesUpdatePlugIn_Description" xml:space="preserve">
+    <value>Gibt Gegenständen und Rüstungssets, deren Namen vom offiziellen Spielclient abweichen, ihre offiziellen englischen Namen, z. B. Steel Cloak, Pitch Black Cloak und Cloak of Sacrifice für die Umhänge des Illusion Knight. In der Konfiguration geänderte Namen bleiben erhalten.</value>
+  </data>
 </root>

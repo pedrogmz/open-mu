@@ -369,6 +369,9 @@
   <data name="BlackCloakOptions" xml:space="preserve">
     <value>漆黑披风属性</value>
   </data>
+  <data name="CloakOfSacrificeOptions" xml:space="preserve">
+    <value>决死披风属性</value>
+  </data>
   <data name="CloakOfLimitOptions" xml:space="preserve">
     <value>极限披风属性</value>
   </data>

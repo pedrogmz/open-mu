@@ -118,7 +118,7 @@ internal class MossMerchantDataTest
         var expected = new (ItemIdentifier Item, string Name)[]
         {
             (MossMerchantItemConstants.Brova, "Brova"),
-            (MossMerchantItemConstants.ChromaticStaff, "Chromatic Staff"),
+            (MossMerchantItemConstants.ChromaticStaff, "Chrome Staff"),
             (MossMerchantItemConstants.AileenBow, "Aileen Bow"),
             (MossMerchantItemConstants.StrikerScepter, "Striker Scepter"),
             (MossMerchantItemConstants.RavenStick, "Raven Stick"),

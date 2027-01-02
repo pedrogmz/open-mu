@@ -6485,6 +6485,13 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
             }
         }
 
+        /// <summary>Gets CloakOfSacrifice from the configuration name resources.</summary>
+        public static string CloakOfSacrifice {
+            get {
+                return ResourceManager.GetString("CloakOfSacrifice", resourceCulture);
+            }
+        }
+
         /// <summary>Gets CloakOfLimit from the configuration name resources.</summary>
         public static string CloakOfLimit {
             get {

@@ -412,25 +412,25 @@
     <value>Grand Defense Bonus (Level 15)</value>
   </data>
   <data name="DivineArmorDefenseRateBonus" xml:space="preserve">
-    <value>Divine Defense Rate Bonus</value>
+    <value>Holy Defense Rate Bonus</value>
   </data>
   <data name="DivineArmorDefenseBonusLevel10" xml:space="preserve">
-    <value>Divine Defense Bonus (Level 10)</value>
+    <value>Holy Defense Bonus (Level 10)</value>
   </data>
   <data name="DivineArmorDefenseBonusLevel11" xml:space="preserve">
-    <value>Divine Defense Bonus (Level 11)</value>
+    <value>Holy Defense Bonus (Level 11)</value>
   </data>
   <data name="DivineArmorDefenseBonusLevel12" xml:space="preserve">
-    <value>Divine Defense Bonus (Level 12)</value>
+    <value>Holy Defense Bonus (Level 12)</value>
   </data>
   <data name="DivineArmorDefenseBonusLevel13" xml:space="preserve">
-    <value>Divine Defense Bonus (Level 13)</value>
+    <value>Holy Defense Bonus (Level 13)</value>
   </data>
   <data name="DivineArmorDefenseBonusLevel14" xml:space="preserve">
-    <value>Divine Defense Bonus (Level 14)</value>
+    <value>Holy Defense Bonus (Level 14)</value>
   </data>
   <data name="DivineArmorDefenseBonusLevel15" xml:space="preserve">
-    <value>Divine Defense Bonus (Level 15)</value>
+    <value>Holy Defense Bonus (Level 15)</value>
   </data>
   <data name="ThunderHawkArmorDefenseRateBonus" xml:space="preserve">
     <value>Thunder Defense Rate Bonus</value>
@@ -1063,25 +1063,25 @@
     <value>Seraphim Defense Bonus (Level 15)</value>
   </data>
   <data name="FaithArmorDefenseRateBonus" xml:space="preserve">
-    <value>Faith Defense Rate Bonus</value>
+    <value>Divine Defense Rate Bonus</value>
   </data>
   <data name="FaithArmorDefenseBonusLevel10" xml:space="preserve">
-    <value>Faith Defense Bonus (Level 10)</value>
+    <value>Divine Defense Bonus (Level 10)</value>
   </data>
   <data name="FaithArmorDefenseBonusLevel11" xml:space="preserve">
-    <value>Faith Defense Bonus (Level 11)</value>
+    <value>Divine Defense Bonus (Level 11)</value>
   </data>
   <data name="FaithArmorDefenseBonusLevel12" xml:space="preserve">
-    <value>Faith Defense Bonus (Level 12)</value>
+    <value>Divine Defense Bonus (Level 12)</value>
   </data>
   <data name="FaithArmorDefenseBonusLevel13" xml:space="preserve">
-    <value>Faith Defense Bonus (Level 13)</value>
+    <value>Divine Defense Bonus (Level 13)</value>
   </data>
   <data name="FaithArmorDefenseBonusLevel14" xml:space="preserve">
-    <value>Faith Defense Bonus (Level 14)</value>
+    <value>Divine Defense Bonus (Level 14)</value>
   </data>
   <data name="FaithArmorDefenseBonusLevel15" xml:space="preserve">
-    <value>Faith Defense Bonus (Level 15)</value>
+    <value>Divine Defense Bonus (Level 15)</value>
   </data>
   <data name="PaewangArmorDefenseRateBonus" xml:space="preserve">
     <value>Paewang Defense Rate Bonus</value>
@@ -1378,25 +1378,25 @@
     <value>Rune Defense Bonus (Level 15)</value>
   </data>
   <data name="KanazArmorDefenseRateBonus" xml:space="preserve">
-    <value>Kanaz Defense Rate Bonus</value>
+    <value>Kenaz Defense Rate Bonus</value>
   </data>
   <data name="KanazArmorDefenseBonusLevel10" xml:space="preserve">
-    <value>Kanaz Defense Bonus (Level 10)</value>
+    <value>Kenaz Defense Bonus (Level 10)</value>
   </data>
   <data name="KanazArmorDefenseBonusLevel11" xml:space="preserve">
-    <value>Kanaz Defense Bonus (Level 11)</value>
+    <value>Kenaz Defense Bonus (Level 11)</value>
   </data>
   <data name="KanazArmorDefenseBonusLevel12" xml:space="preserve">
-    <value>Kanaz Defense Bonus (Level 12)</value>
+    <value>Kenaz Defense Bonus (Level 12)</value>
   </data>
   <data name="KanazArmorDefenseBonusLevel13" xml:space="preserve">
-    <value>Kanaz Defense Bonus (Level 13)</value>
+    <value>Kenaz Defense Bonus (Level 13)</value>
   </data>
   <data name="KanazArmorDefenseBonusLevel14" xml:space="preserve">
-    <value>Kanaz Defense Bonus (Level 14)</value>
+    <value>Kenaz Defense Bonus (Level 14)</value>
   </data>
   <data name="KanazArmorDefenseBonusLevel15" xml:space="preserve">
-    <value>Kanaz Defense Bonus (Level 15)</value>
+    <value>Kenaz Defense Bonus (Level 15)</value>
   </data>
   <data name="RuneDivineArmorDefenseRateBonus" xml:space="preserve">
     <value>Rune Defense Rate Bonus</value>
@@ -1420,25 +1420,25 @@
     <value>Rune Defense Bonus (Level 15)</value>
   </data>
   <data name="RuneLightArmorDefenseRateBonus" xml:space="preserve">
-    <value>Rune Defense Rate Bonus</value>
+    <value>Light Defense Rate Bonus</value>
   </data>
   <data name="RuneLightArmorDefenseBonusLevel10" xml:space="preserve">
-    <value>Rune Defense Bonus (Level 10)</value>
+    <value>Light Defense Bonus (Level 10)</value>
   </data>
   <data name="RuneLightArmorDefenseBonusLevel11" xml:space="preserve">
-    <value>Rune Defense Bonus (Level 11)</value>
+    <value>Light Defense Bonus (Level 11)</value>
   </data>
   <data name="RuneLightArmorDefenseBonusLevel12" xml:space="preserve">
-    <value>Rune Defense Bonus (Level 12)</value>
+    <value>Light Defense Bonus (Level 12)</value>
   </data>
   <data name="RuneLightArmorDefenseBonusLevel13" xml:space="preserve">
-    <value>Rune Defense Bonus (Level 13)</value>
+    <value>Light Defense Bonus (Level 13)</value>
   </data>
   <data name="RuneLightArmorDefenseBonusLevel14" xml:space="preserve">
-    <value>Rune Defense Bonus (Level 14)</value>
+    <value>Light Defense Bonus (Level 14)</value>
   </data>
   <data name="RuneLightArmorDefenseBonusLevel15" xml:space="preserve">
-    <value>Rune Defense Bonus (Level 15)</value>
+    <value>Light Defense Bonus (Level 15)</value>
   </data>
   <data name="GraceArmorDefenseRateBonus" xml:space="preserve">
     <value>Grace Defense Rate Bonus</value>
