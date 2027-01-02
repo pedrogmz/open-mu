@@ -898,6 +898,12 @@
   <data name="FixMurenRingOfFireBonusPlugIn_Description" xml:space="preserve">
     <value>Gibt dem Feuerring des antiken Sets Muren seinen Energie-Bonus, der als Vitalität initialisiert wurde.</value>
   </data>
+  <data name="AlignItemNamesWithClientPlugIn_Name" xml:space="preserve">
+    <value>Gegenstandsnamen an den Client angleichen</value>
+  </data>
+  <data name="AlignItemNamesWithClientPlugIn_Description" xml:space="preserve">
+    <value>Gibt den Rüstungssets 39, 42, 43, 44 (Summoner), 51 (Dark Lord) und 59, 60, 61 (Rage Fighter), ihren Set-Boni sowie dem Mysterienstock, dem Buch von Samut und der Heiligen Sturmklaue die englischen Namen des Spielclients. In der Konfiguration geänderte Namen bleiben erhalten.</value>
+  </data>
   <data name="FixDestroyPhantomArmorNamesPlugIn_Name" xml:space="preserve">
     <value>Namen der Rüstungssets Zerstörer und Phantom korrigieren</value>
   </data>

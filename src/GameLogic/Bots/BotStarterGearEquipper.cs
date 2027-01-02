@@ -28,7 +28,7 @@ internal sealed class BotStarterGearEquipper
 
     /// <summary>
     /// Armor set numbers tried in thematic order; the first the class is qualified for (by its chest piece)
-    /// is used: 5 Leather (warriors), 2 Pad (wizards), 10 Vine (elves), 39 Mistery (summoners), then fallbacks.
+    /// is used: 5 Leather (warriors), 2 Pad (wizards), 10 Vine (elves), 39 Violent Wind (summoners), then fallbacks.
     /// </summary>
     private static readonly byte[] ArmorSetCandidates = { 5, 2, 10, 39, 6, 0, 4, 8 };
 
@@ -107,7 +107,7 @@ internal sealed class BotStarterGearEquipper
         // DropLevel; its NUMBER identifies the set, and the equipment type is the GROUP (7 helm, 8 armor,
         // 9 pants, 10 gloves, 11 boots).
         // Choose a thematically appropriate armor set the class can wear, tried in order (warriors -> Leather,
-        // wizards -> Pad, elves -> Vine, summoners -> Mistery, then fallbacks). Each piece is added only if the
+        // wizards -> Pad, elves -> Vine, summoners -> Violent Wind, then fallbacks). Each piece is added only if the
         // class is qualified for it, so e.g. the Magic Gladiator keeps the set but skips the helm it can't wear.
         foreach (var set in ArmorSetCandidates)
         {

@@ -106,7 +106,7 @@
     <value>Sacred Glove</value>
   </data>
   <data name="StormHardGlove" xml:space="preserve">
-    <value>Storm Hard Glove</value>
+    <value>Holy Storm Claws</value>
   </data>
   <data name="PiercingBladeGlove" xml:space="preserve">
     <value>Piercing Blade Glove</value>
@@ -352,7 +352,7 @@
     <value>Platina Staff</value>
   </data>
   <data name="MisteryStick" xml:space="preserve">
-    <value>Mistery Stick</value>
+    <value>Mystery Stick</value>
   </data>
   <data name="ViolentWindStick" xml:space="preserve">
     <value>Violent Wind Stick</value>
@@ -373,7 +373,7 @@
     <value>Eternal Wing Stick</value>
   </data>
   <data name="BookOfSahamutt" xml:space="preserve">
-    <value>Book of Sahamutt</value>
+    <value>Book of Samut</value>
   </data>
   <data name="BookOfNeil" xml:space="preserve">
     <value>Book of Neil</value>
@@ -565,7 +565,7 @@
     <value>Glorious Mask</value>
   </data>
   <data name="MisteryHelm" xml:space="preserve">
-    <value>Mistery Helm</value>
+    <value>Violent Wind Helm</value>
   </data>
   <data name="RedWingHelm" xml:space="preserve">
     <value>Red Wing Helm</value>
@@ -574,13 +574,13 @@
     <value>Ancient Helm</value>
   </data>
   <data name="BlackRoseHelm" xml:space="preserve">
-    <value>Black Rose Helm</value>
+    <value>Demonic Helm</value>
   </data>
   <data name="AuraHelm" xml:space="preserve">
-    <value>Aura Helm</value>
+    <value>Storm Blitz Helm</value>
   </data>
   <data name="LiliumHelm" xml:space="preserve">
-    <value>Lilium Helm</value>
+    <value>Eternal Wing Helm</value>
   </data>
   <data name="TitanHelm" xml:space="preserve">
     <value>Titan Helm</value>
@@ -595,19 +595,19 @@
     <value>Faith Helm</value>
   </data>
   <data name="PaewangMask" xml:space="preserve">
-    <value>Paewang Mask</value>
+    <value>Royal Mask</value>
   </data>
   <data name="HadesHelm" xml:space="preserve">
     <value>Hades Helm</value>
   </data>
   <data name="SacredHelm" xml:space="preserve">
-    <value>Sacred Helm</value>
+    <value>Sacred Fire Helm</value>
   </data>
   <data name="StormHardHelm" xml:space="preserve">
-    <value>Storm Hard Helm</value>
+    <value>Storm Jahad Helm</value>
   </data>
   <data name="PiercingHelm" xml:space="preserve">
-    <value>Piercing Helm</value>
+    <value>Piercing Groove Helm</value>
   </data>
   <data name="PhoenixSoulHelmet" xml:space="preserve">
     <value>Phoenix Soul Helmet</value>
@@ -730,7 +730,7 @@
     <value>Glorious Armor</value>
   </data>
   <data name="MisteryArmor" xml:space="preserve">
-    <value>Mistery Armor</value>
+    <value>Violent Wind Armor</value>
   </data>
   <data name="RedWingArmor" xml:space="preserve">
     <value>Red Wing Armor</value>
@@ -739,13 +739,13 @@
     <value>Ancient Armor</value>
   </data>
   <data name="BlackRoseArmor" xml:space="preserve">
-    <value>Black Rose Armor</value>
+    <value>Demonic Armor</value>
   </data>
   <data name="AuraArmor" xml:space="preserve">
-    <value>Aura Armor</value>
+    <value>Storm Blitz Armor</value>
   </data>
   <data name="LiliumArmor" xml:space="preserve">
-    <value>Lilium Armor</value>
+    <value>Eternal Wing Armor</value>
   </data>
   <data name="TitanArmor" xml:space="preserve">
     <value>Titan Armor</value>
@@ -766,19 +766,19 @@
     <value>Faith Armor</value>
   </data>
   <data name="PaewangArmor" xml:space="preserve">
-    <value>Paewang Armor</value>
+    <value>Royal Armor</value>
   </data>
   <data name="HadesArmor" xml:space="preserve">
     <value>Hades Armor</value>
   </data>
   <data name="SacredArmor" xml:space="preserve">
-    <value>Sacred Armor</value>
+    <value>Sacred Fire Armor</value>
   </data>
   <data name="StormHardArmor" xml:space="preserve">
-    <value>Storm Hard Armor</value>
+    <value>Storm Jahad Armor</value>
   </data>
   <data name="PiercingArmor" xml:space="preserve">
-    <value>Piercing Armor</value>
+    <value>Piercing Groove Armor</value>
   </data>
   <data name="PhoenixSoulArmor" xml:space="preserve">
     <value>Phoenix Soul Armor</value>
@@ -901,7 +901,7 @@
     <value>Glorious Pants</value>
   </data>
   <data name="MisteryPants" xml:space="preserve">
-    <value>Mistery Pants</value>
+    <value>Violent Wind Pants</value>
   </data>
   <data name="RedWingPants" xml:space="preserve">
     <value>Red Wing Pants</value>
@@ -910,13 +910,13 @@
     <value>Ancient Pants</value>
   </data>
   <data name="BlackRosePants" xml:space="preserve">
-    <value>Black Rose Pants</value>
+    <value>Demonic Pants</value>
   </data>
   <data name="AuraPants" xml:space="preserve">
-    <value>Aura Pants</value>
+    <value>Storm Blitz Pants</value>
   </data>
   <data name="LiliumPants" xml:space="preserve">
-    <value>Lilium Pants</value>
+    <value>Eternal Wing Pants</value>
   </data>
   <data name="TitanPants" xml:space="preserve">
     <value>Titan Pants</value>
@@ -937,19 +937,19 @@
     <value>Faith Pants</value>
   </data>
   <data name="PaewangPants" xml:space="preserve">
-    <value>Paewang Pants</value>
+    <value>Royal Pants</value>
   </data>
   <data name="HadesPants" xml:space="preserve">
     <value>Hades Pants</value>
   </data>
   <data name="SacredPants" xml:space="preserve">
-    <value>Sacred Pants</value>
+    <value>Sacred Fire Pants</value>
   </data>
   <data name="StormHardPants" xml:space="preserve">
-    <value>Storm Hard Pants</value>
+    <value>Storm Jahad Pants</value>
   </data>
   <data name="PiercingPants" xml:space="preserve">
-    <value>Piercing Pants</value>
+    <value>Piercing Groove Pants</value>
   </data>
   <data name="PhoenixSoulPants" xml:space="preserve">
     <value>Phoenix Soul Pants</value>
@@ -1072,7 +1072,7 @@
     <value>Glorious Gloves</value>
   </data>
   <data name="MisteryGloves" xml:space="preserve">
-    <value>Mistery Gloves</value>
+    <value>Violent Wind Gloves</value>
   </data>
   <data name="RedWingGloves" xml:space="preserve">
     <value>Red Wing Gloves</value>
@@ -1081,13 +1081,13 @@
     <value>Ancient Gloves</value>
   </data>
   <data name="BlackRoseGloves" xml:space="preserve">
-    <value>Black Rose Gloves</value>
+    <value>Demonic Gloves</value>
   </data>
   <data name="AuraGloves" xml:space="preserve">
-    <value>Aura Gloves</value>
+    <value>Storm Blitz Gloves</value>
   </data>
   <data name="LiliumGloves" xml:space="preserve">
-    <value>Lilium Gloves</value>
+    <value>Eternal Wing Gloves</value>
   </data>
   <data name="TitanGloves" xml:space="preserve">
     <value>Titan Gloves</value>
@@ -1108,7 +1108,7 @@
     <value>Faith Gloves</value>
   </data>
   <data name="PaewangGloves" xml:space="preserve">
-    <value>Paewang Gloves</value>
+    <value>Royal Gloves</value>
   </data>
   <data name="HadesGloves" xml:space="preserve">
     <value>Hades Gloves</value>
@@ -1231,7 +1231,7 @@
     <value>Glorious Boots</value>
   </data>
   <data name="MisteryBoots" xml:space="preserve">
-    <value>Mistery Boots</value>
+    <value>Violent Wind Boots</value>
   </data>
   <data name="RedWingBoots" xml:space="preserve">
     <value>Red Wing Boots</value>
@@ -1240,13 +1240,13 @@
     <value>Ancient Boots</value>
   </data>
   <data name="BlackRoseBoots" xml:space="preserve">
-    <value>Black Rose Boots</value>
+    <value>Demonic Boots</value>
   </data>
   <data name="AuraBoots" xml:space="preserve">
-    <value>Aura Boots</value>
+    <value>Storm Blitz Boots</value>
   </data>
   <data name="LiliumBoots" xml:space="preserve">
-    <value>Lilium Boots</value>
+    <value>Eternal Wing Boots</value>
   </data>
   <data name="TitanBoots" xml:space="preserve">
     <value>Titan Boots</value>
@@ -1267,19 +1267,19 @@
     <value>Faith Boots</value>
   </data>
   <data name="PhaewangBoots" xml:space="preserve">
-    <value>Phaewang Boots</value>
+    <value>Royal Boots</value>
   </data>
   <data name="HadesBoots" xml:space="preserve">
     <value>Hades Boots</value>
   </data>
   <data name="SacredBoots" xml:space="preserve">
-    <value>Sacred Boots</value>
+    <value>Sacred Fire Boots</value>
   </data>
   <data name="StormHardBoots" xml:space="preserve">
-    <value>Storm Hard Boots</value>
+    <value>Storm Jahad Boots</value>
   </data>
   <data name="PiercingBoots" xml:space="preserve">
-    <value>Piercing Boots</value>
+    <value>Piercing Groove Boots</value>
   </data>
   <data name="PhoenixSoulBoots" xml:space="preserve">
     <value>Phoenix Soul Boots</value>

@@ -197,7 +197,7 @@ internal class GoblinBoxItems : InitializerBase
         this.TryAddDropItem(excellent, 4, 13); // Bluewing Crossbow
         this.TryAddDropItem(excellent, 5, 7); // Chaos Lightning Staff
         this.TryAddDropItem(excellent, 5, 23); // Book of Lagle
-        this.TryAddDropItem(excellent, 0, 33); // Holy Storm Claw
+        this.TryAddDropItem(excellent, 0, 33); // Holy Storm Claws
         this.AddArmorSet(excellent, 16); // Black Dragon
         this.AddArmorSet(excellent, 18); // Grand Soul
         this.AddArmorSet(excellent, 19); // Divine

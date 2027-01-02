@@ -350,10 +350,10 @@ public static class IntroducedGameVersions
         (5, 11, 11, GameVersion.Version099GPlus), // Staff of Kundun
         (5, 12, 12, GameVersion.Season1), // Grand Viper Staff
         (5, 13, 13, GameVersion.Season2), // Platina Staff
-        (5, 14, 17, GameVersion.Season3Episode1), // Mistery Stick - Ancient Stick
+        (5, 14, 17, GameVersion.Season3Episode1), // Mystery Stick - Ancient Stick
         (5, 18, 19, GameVersion.Season4Episode1), // Demonic Stick - Storm Blitz Stick
         (5, 20, 20, GameVersion.Season6Episode2), // Eternal Wing Stick
-        (5, 21, 22, GameVersion.Season3Episode1), // Book of Sahamutt - Book of Neil
+        (5, 21, 22, GameVersion.Season3Episode1), // Book of Samut - Book of Neil
         (5, 23, 23, GameVersion.Season4Episode1), // Book of Lagle
         (5, 30, 31, GameVersion.Season4Episode1), // Deadly Staff - Imperial Staff
         (5, 33, 34, GameVersion.Season4Episode2), // Chromatic Staff - Raven Stick
@@ -374,12 +374,12 @@ public static class IntroducedGameVersions
         (7, 33, 33, GameVersion.Season1), // Sunlight Mask
         (7, 34, 36, GameVersion.Season2), // Ashcrow Helm - Iris Helm
         (7, 38, 38, GameVersion.Season2), // Glorious Mask
-        (7, 39, 41, GameVersion.Season3Episode1), // Mistery Helm - Ancient Helm
-        (7, 42, 43, GameVersion.Season4Episode1), // Black Rose Helm - Aura Helm
-        (7, 44, 44, GameVersion.Season6Episode2), // Lilium Helm
+        (7, 39, 41, GameVersion.Season3Episode1), // Violent Wind Helm - Ancient Helm
+        (7, 42, 43, GameVersion.Season4Episode1), // Demonic Helm - Storm Blitz Helm
+        (7, 44, 44, GameVersion.Season6Episode2), // Eternal Wing Helm
         (7, 45, 46, GameVersion.Season4Episode1), // Titan Helm - Brave Helm
         (7, 49, 52, GameVersion.Season4Episode1), // Seraphim Helm - Hades Helm
-        (7, 59, 61, GameVersion.Season6Episode1), // Sacred Helm - Piercing Helm
+        (7, 59, 61, GameVersion.Season6Episode1), // Sacred Fire Helm - Piercing Groove Helm
         (7, 73, 73, GameVersion.Season6Episode2), // Phoenix Soul Helmet
         (8, 0, 0, GameVersion.Version075), // Bronze Armor
         (8, 1, 1, GameVersion.Version045), // Dragon Armor
@@ -394,11 +394,11 @@ public static class IntroducedGameVersions
         (8, 21, 28, GameVersion.Version099GPlus), // Great Dragon Armor - Dark Master Armor
         (8, 29, 33, GameVersion.Season1), // Dragon Knight Armor - Sunlight Armor
         (8, 34, 38, GameVersion.Season2), // Ashcrow Armor - Glorious Armor
-        (8, 39, 41, GameVersion.Season3Episode1), // Mistery Armor - Ancient Armor
-        (8, 42, 43, GameVersion.Season4Episode1), // Black Rose Armor - Aura Armor
-        (8, 44, 44, GameVersion.Season6Episode2), // Lilium Armor
+        (8, 39, 41, GameVersion.Season3Episode1), // Violent Wind Armor - Ancient Armor
+        (8, 42, 43, GameVersion.Season4Episode1), // Demonic Armor - Storm Blitz Armor
+        (8, 44, 44, GameVersion.Season6Episode2), // Eternal Wing Armor
         (8, 45, 52, GameVersion.Season4Episode1), // Titan Armor - Hades Armor
-        (8, 59, 61, GameVersion.Season6Episode1), // Sacred Armor - Piercing Armor
+        (8, 59, 61, GameVersion.Season6Episode1), // Sacred Fire Armor - Piercing Groove Armor
         (8, 73, 73, GameVersion.Season6Episode2), // Phoenix Soul Armor
         (9, 0, 0, GameVersion.Version075), // Bronze Pants
         (9, 1, 1, GameVersion.Version045), // Dragon Pants
@@ -411,11 +411,11 @@ public static class IntroducedGameVersions
         (9, 21, 28, GameVersion.Version099GPlus), // Great Dragon Pants - Dark Master Pants
         (9, 29, 33, GameVersion.Season1), // Dragon Knight Pants - Sunlight Pants
         (9, 34, 38, GameVersion.Season2), // Ashcrow Pants - Glorious Pants
-        (9, 39, 41, GameVersion.Season3Episode1), // Mistery Pants - Ancient Pants
-        (9, 42, 43, GameVersion.Season4Episode1), // Black Rose Pants - Aura Pants
-        (9, 44, 44, GameVersion.Season6Episode2), // Lilium Pants
+        (9, 39, 41, GameVersion.Season3Episode1), // Violent Wind Pants - Ancient Pants
+        (9, 42, 43, GameVersion.Season4Episode1), // Demonic Pants - Storm Blitz Pants
+        (9, 44, 44, GameVersion.Season6Episode2), // Eternal Wing Pants
         (9, 45, 52, GameVersion.Season4Episode1), // Titan Pants - Hades Pants
-        (9, 59, 61, GameVersion.Season6Episode1), // Sacred Pants - Piercing Pants
+        (9, 59, 61, GameVersion.Season6Episode1), // Sacred Fire Pants - Piercing Groove Pants
         (9, 73, 73, GameVersion.Season6Episode2), // Phoenix Soul Pants
         (10, 0, 9, GameVersion.Version075), // Bronze Gloves - Plate Gloves
         (10, 10, 13, GameVersion.Version034), // Vine Gloves - Spirit Gloves
@@ -426,9 +426,9 @@ public static class IntroducedGameVersions
         (10, 21, 28, GameVersion.Version099GPlus), // Great Dragon Gloves - Dark Master Gloves
         (10, 29, 33, GameVersion.Season1), // Dragon Knight Gloves - Sunlight Gloves
         (10, 34, 38, GameVersion.Season2), // Ashcrow Gloves - Glorious Gloves
-        (10, 39, 41, GameVersion.Season3Episode1), // Mistery Gloves - Ancient Gloves
-        (10, 42, 43, GameVersion.Season4Episode1), // Black Rose Gloves - Aura Gloves
-        (10, 44, 44, GameVersion.Season6Episode2), // Lilium Gloves
+        (10, 39, 41, GameVersion.Season3Episode1), // Violent Wind Gloves - Ancient Gloves
+        (10, 42, 43, GameVersion.Season4Episode1), // Demonic Gloves - Storm Blitz Gloves
+        (10, 44, 44, GameVersion.Season6Episode2), // Eternal Wing Gloves
         (10, 45, 52, GameVersion.Season4Episode1), // Titan Gloves - Hades Gloves
         (11, 0, 9, GameVersion.Version075), // Bronze Boots - Plate Boots
         (11, 10, 13, GameVersion.Version034), // Vine Boots - Spirit Boots
@@ -439,11 +439,11 @@ public static class IntroducedGameVersions
         (11, 21, 28, GameVersion.Version099GPlus), // Great Dragon Boots - Dark Master Boots
         (11, 29, 33, GameVersion.Season1), // Dragon Knight Boots - Sunlight Boots
         (11, 34, 38, GameVersion.Season2), // Ashcrow Boots - Glorious Boots
-        (11, 39, 41, GameVersion.Season3Episode1), // Mistery Boots - Ancient Boots
-        (11, 42, 43, GameVersion.Season4Episode1), // Black Rose Boots - Aura Boots
-        (11, 44, 44, GameVersion.Season6Episode2), // Lilium Boots
+        (11, 39, 41, GameVersion.Season3Episode1), // Violent Wind Boots - Ancient Boots
+        (11, 42, 43, GameVersion.Season4Episode1), // Demonic Boots - Storm Blitz Boots
+        (11, 44, 44, GameVersion.Season6Episode2), // Eternal Wing Boots
         (11, 45, 52, GameVersion.Season4Episode1), // Titan Boots - Hades Boots
-        (11, 59, 61, GameVersion.Season6Episode1), // Sacred Boots - Piercing Boots
+        (11, 59, 61, GameVersion.Season6Episode1), // Sacred Fire Boots - Piercing Groove Boots
         (11, 73, 73, GameVersion.Season6Episode2), // Phoenix Soul Boots
         (12, 0, 2, GameVersion.Version075), // Wings of Elf - Wings of Satan
         (12, 3, 6, GameVersion.Version095k), // Wings of Spirits - Wings of Darkness

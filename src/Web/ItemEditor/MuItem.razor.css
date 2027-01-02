@@ -39,6 +39,18 @@
     background-color: greenyellow;
 }
 
+.missing-picture {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    color: wheat;
+    border: 1px dashed wheat;
+    font-size: 10px;
+    line-height: 1.1;
+    text-align: center;
+}
+
 .item-amount-label {
     opacity: 0.9;
     color: wheat;

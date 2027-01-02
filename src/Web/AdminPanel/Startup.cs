@@ -112,6 +112,7 @@ public class Startup
 
         app.UseHttpsRedirection();
         app.UseStaticFiles();
+        app.UseAdditionalItemPictures();
 
         app.UseRouting();
         app.UseAdminPanelAuth();

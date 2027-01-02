@@ -67,6 +67,16 @@ detection have no end. They also record who issued them.
 everything that belongs to it: the characters with their stats, inventory and
 skills, the vault, and the account's settings.
 
+Items without a picture of their own are shown with their name. To add pictures,
+e.g. of custom items, put them in a folder and set `AdminPanel:ItemPicturesFolder`
+to it (`AdminPanel__ItemPicturesFolder` as an environment variable, the folder
+mounted into the container). They are named like the included ones:
+`item_<group>_<number>_<level>.png`, with `_e` before the extension for excellent
+and `_a` for ancient items. The level is 0, 3, 5, 7, 9, 11, 13 or 15; a missing
+look falls back to `item_<group>_<number>_0.png`. The cells of the item,
+42 x 42 pixels each, start 38 pixels from the left and 42 pixels from the top of
+the picture; the margin is for what stands out of them.
+
 The item editor of a worn item has **Time-limited** and **Expires at (UTC)**: a
 time-limited item stops working at that time, like a pet rented in the cash shop
 (see [time-limited items](../server-features/cash-shop.md#time-limited-items)).

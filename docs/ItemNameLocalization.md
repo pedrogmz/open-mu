@@ -95,12 +95,16 @@ and in the client. Names which are equal in German (e.g. *Kris*, *Zen*, *Rena*)
 are left out and fall back to the neutral name.
 
 Where the neutral name of an item differs from the client's English name for the
-same group and number, the German name follows the client. For example, the
-armor sets 39, 42, 43, 44, 50, 51 and 59–61 (*Mistery*, *Black Rose*, *Aura*,
-*Lilium*, *Faith*, *Paewang*, *Sacred*, *Storm Hard*, *Piercing*) are called
-*Violent Wind*, *Demonic*, *Storm Blitz*, *Eternal Wing*, *Divine*, *Royal*,
-*Sacred Fire*, *Storm Jahad* and *Piercing Groove* in the client, and get the
-German names of those (e.g. *Sturmwindhelm*). The sets 47 and 48 had the
+same group and number, the German name follows the client. The armor sets 39,
+42, 43, 44, 51 and 59–61 had other neutral names (*Mistery*, *Black Rose*,
+*Aura*, *Lilium*, *Paewang*, *Sacred*, *Storm Hard*, *Piercing*); they are now
+called like in the client, *Violent Wind*, *Demonic*, *Storm Blitz*,
+*Eternal Wing*, *Royal*, *Sacred Fire*, *Storm Jahad* and *Piercing Groove*.
+The same goes for the *Mystery Stick*, the *Book of Samut* and the
+*Holy Storm Claws*. Their resource keys keep the previous names, because
+configurations store them as source keys. Existing configurations get these
+names with the update *Align Item Names with the Client*. The sets 47
+and 48 had the
 neutral names of each other (and the spelling *Destory*); they are now called
 like in the client, *Phantom* (47, *Phantom-Rüstung*) and *Destroy* (48,
 *Zerstörerrüstung*). Existing configurations get these names with the update

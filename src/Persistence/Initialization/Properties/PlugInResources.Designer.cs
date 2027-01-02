@@ -1911,6 +1911,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Gives the armor sets 39, 42, 43, 44 (Summoner), 51 (Dark Lord) and 59, 60, 61 (Rage Fighter), their set bonuses, and the Mystery Stick, the Book of Samut and the Holy Storm Claws the English names of the game client. Names which were changed in the configuration are kept..
+        /// </summary>
+        public static string AlignItemNamesWithClientPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AlignItemNamesWithClientPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Align Item Names with the Client.
+        /// </summary>
+        public static string AlignItemNamesWithClientPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AlignItemNamesWithClientPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Swaps the names of the Phantom (47) and Destroy (48) armor sets and of their set bonuses, which were initialized with each other&apos;s name, and corrects the spelling &quot;Destory&quot;..
         /// </summary>
         public static string FixDestroyPhantomArmorNamesPlugIn_Description {
