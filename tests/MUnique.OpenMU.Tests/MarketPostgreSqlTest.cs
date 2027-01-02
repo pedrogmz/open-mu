@@ -651,7 +651,10 @@ internal class MarketPostgreSqlTest
             await using var transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false);
             await context.Database.ExecuteSqlAsync($"""DELETE FROM data."MarketListing" WHERE "Id" = {listingId}""").ConfigureAwait(false);
             var purchase = Task.Run(async () => await this._actions.BuyItemAsync(buyer, listingId).ConfigureAwait(false));
-            await Task.Delay(1000).ConfigureAwait(false);
+
+            // Longer than the deadlock_timeout of PostgreSQL (1 s). So if the purchase locked the item before the listing,
+            // the commit would always be the one which is cancelled because of the deadlock.
+            await Task.Delay(2000).ConfigureAwait(false);
             Assert.That(purchase.IsCompleted, Is.False);
             await transaction.CommitAsync().ConfigureAwait(false);
             Assert.That(await purchase.ConfigureAwait(false), Is.EqualTo(MarketResult.ListingNotFound));

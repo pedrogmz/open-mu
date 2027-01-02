@@ -391,6 +391,16 @@ internal class EntityFrameworkContextBase : IContext, IConfigurationEditContext,
     }
 
     /// <summary>
+    /// Writes the tracked changes to the database, while the lock of this context is held.
+    /// </summary>
+    /// <param name="acceptChanges">If set to <c>true</c>, the changes are accepted after they're written.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    protected virtual async ValueTask WriteChangesAsync(bool acceptChanges, CancellationToken cancellationToken)
+    {
+        await this.Context.SaveChangesAsync(acceptChanges, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
     /// <param name="dispose"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
@@ -532,7 +542,7 @@ internal class EntityFrameworkContextBase : IContext, IConfigurationEditContext,
         {
             try
             {
-                await this.Context.SaveChangesAsync(acceptChanges, cancellationToken).ConfigureAwait(false);
+                await this.WriteChangesAsync(acceptChanges, cancellationToken).ConfigureAwait(false);
                 if (this._configurationEditTransaction is { } editTransaction)
                 {
                     // Notify caches and game servers only after the serializable transaction commits.

@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Persistence.EntityFramework;
 
+using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -1177,6 +1178,38 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
             character.RawAttributes.Where(a => a.DefinitionId == resetsAttributeId).Select(a => a.Value).FirstOrDefault()));
     }
 
+    /// <inheritdoc />
+    protected override async ValueTask WriteChangesAsync(bool acceptChanges, CancellationToken cancellationToken)
+    {
+        var listingIds = this.GetModifiedMarketListingIds();
+        if (listingIds.Length == 0)
+        {
+            await base.WriteChangesAsync(acceptChanges, cancellationToken).ConfigureAwait(false);
+            return;
+        }
+
+        // The deletion of a listing locks the listing first, and its item at the end of the transaction. The update statements
+        // of a purchase come in the opposite order, which would be a deadlock. So the listings are locked before anything else.
+        await using var transaction = await this.Context.Database.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+        var locked = await this.Context.Database
+            .SqlQuery<Guid>($"""SELECT "Id" AS "Value" FROM data."MarketListing" WHERE "Id" = ANY ({listingIds}) ORDER BY "Id" FOR UPDATE""")
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+        if (locked.Count != listingIds.Length)
+        {
+            // Nothing is written then, so neither the coins nor the item change their owner.
+            throw new PersistenceConflictException(new DBConcurrencyException("A market listing was deleted meanwhile."));
+        }
+
+        // Accepted after the commit, because that can be rejected, too.
+        await base.WriteChangesAsync(false, cancellationToken).ConfigureAwait(false);
+        await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
+        if (acceptChanges)
+        {
+            this.Context.ChangeTracker.AcceptAllChanges();
+        }
+    }
+
     /// <summary>
     /// Creates the query of the characters which can be ranked: not of bots, templates and game masters.
     /// </summary>
@@ -1188,5 +1221,29 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
             .Where(account => !account.IsBot && !account.IsTemplate)
             .SelectMany(account => account.RawCharacters)
             .Where(character => character.CharacterStatus == DataModel.Entities.CharacterStatus.Normal);
+    }
+
+    private Guid[] GetModifiedMarketListingIds()
+    {
+        // Only an action on the market tracks a listing. All other saves are spared from a second detection of the changes.
+        var tracker = this.Context.ChangeTracker;
+        var detectsChanges = tracker.AutoDetectChangesEnabled;
+        tracker.AutoDetectChangesEnabled = false;
+        try
+        {
+            if (!tracker.Entries<MarketListing>().Any())
+            {
+                return [];
+            }
+        }
+        finally
+        {
+            tracker.AutoDetectChangesEnabled = detectsChanges;
+        }
+
+        return tracker.Entries<MarketListing>()
+            .Where(entry => entry.State == EntityState.Modified)
+            .Select(entry => entry.Entity.Id)
+            .ToArray();
     }
 }
