@@ -75,6 +75,7 @@ public static class WebApplicationExtensions
         services.AddAdminPanelControllers();
 
         services.AddToasts();
+        services.AddItemPictures();
 
         services.AddMemoryCache();
 
@@ -155,6 +156,7 @@ public static class WebApplicationExtensions
         }
 
         app.UseStaticFiles();
+        app.UseAdditionalItemPictures();
 
         app.UseRouting();
         app.UseAdminPanelAuth();

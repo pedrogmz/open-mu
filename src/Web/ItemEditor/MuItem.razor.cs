@@ -58,6 +58,9 @@ public partial class MuItem
     [Parameter]
     public bool IsSelected { get; set; }
 
+    [Inject]
+    private ItemPictures Pictures { get; set; } = null!;
+
     private int TotalRows => this.Model.Parent?.Rows ?? 0;
     private int Height => this.Model.Item.Definition?.Height ?? 1;
     private int Width => this.Model.Item.Definition?.Width ?? 1;
